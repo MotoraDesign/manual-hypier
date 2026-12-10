@@ -57,6 +57,7 @@ Ordem de carregamento no `index.html`: brand.js → wf-lib.js → sections-* →
 ## Regras fixas (valem para todas as marcas)
 
 - **Cantos de 16px** em todos os boxes, que é a variável `--radius` em `engine/styles.css`. Não sobrescreva por marca.
+- **Contornos:** `ui.line` em `brand.js` (ou o campo *Contornos* em Dados da marca, no painel) define a cor dos contornos de boxes e tabelas. Vazio = automático: o motor reforça o contorno quando o fundo é escuro.
 - **Cores sempre com copiar.** Toda cor entra como objeto `{ name, hex, rgb, cmyk, pantone?, use? }` e é exibida com `T.color()`, `T.colors()` ou `T.swatch()`. Isso gera os botões HEX, RGB e CMYK, que copiam ao clicar.
 - **Grafia oficial.** `brand.name` é escrito exatamente como a marca se grafa (minúsculas propositais etc.). Com `boldNameInText: true`, o motor deixa o nome em negrito no texto corrido. Para impedir isso num trecho, use `<span class="no-bold">`.
 - **Nomes de arquivo sem acento e sem espaço**, como `logo-fundo-claro.svg` e `foto-01.jpg`.

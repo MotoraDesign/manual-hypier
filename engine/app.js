@@ -63,6 +63,15 @@
   setVar('--paper', ui.paper);
   if (ui.primary) setVar('--on-primary', window.isDark(ui.primary) ? '#fff' : '#111');
   if (ui.accent) setVar('--on-accent', window.isDark(ui.accent) ? '#fff' : '#111');
+  /* contornos de boxes e tabelas: ui.line definido = usa essa cor;
+     vazio = automático, mais forte em fundo escuro (14% some no preto) */
+  if (ui.line) {
+    setVar('--line', ui.line);
+    setVar('--line-2', 'color-mix(in oklch, ' + ui.line + ' 70%, var(--primary))');
+  } else if (ui.paper && window.isDark(ui.paper)) {
+    setVar('--line', 'color-mix(in oklch, var(--primary) 30%, var(--paper))');
+    setVar('--line-2', 'color-mix(in oklch, var(--primary) 45%, var(--paper))');
+  }
 
   const fontCss = [];
   ['display', 'text', 'sub'].forEach((k) => {

@@ -23,6 +23,7 @@ window.BRAND = {
     accent: '#E2725B',    // rótulos, destaques, crumb
     ink: '#FFFFFF',       // texto
     paper: '#000000',     // fundo
+    line: '',           // contornos de boxes e tabelas. Vazio = automático (ajusta ao fundo)
   },
 
   /* ---- paleta (HEX/RGB/CMYK — sempre com copiar) ---- */
