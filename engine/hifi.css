@@ -422,3 +422,10 @@ body.adm [data-tip]:hover::after{ display:none; }
 .adm-imp{ width:100%; min-height:220px; border:1px solid var(--line); border-radius:12px; padding:12px 14px; font:13px/1.5 var(--font-text); resize:vertical; background:var(--paper); color:var(--ink); }
 .adm-imp-list{ list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; max-height:36vh; overflow:auto; }
 .adm-imp-list li{ display:flex; flex-direction:column; gap:2px; padding:8px 12px; border:1px solid var(--line); border-radius:12px; }
+
+/* tag (part-tag) seguida de texto: o margin:0 do .copytext anulava o respiro do .flow */
+.flow > .part-tag + *{ margin-top:16px; }
+/* trio de imagens: grande à esquerda (2 linhas), duas menores à direita */
+.trio{ display:grid; grid-template-columns:2fr 1fr; gap:var(--gap); }
+.trio > :first-child{ grid-row:span 2; }
+@media (max-width:760px){ .trio{ grid-template-columns:1fr 1fr; } .trio > :first-child{ grid-column:1 / -1; grid-row:auto; } }

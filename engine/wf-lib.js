@@ -192,6 +192,8 @@
     /* imagem sem legenda (diagramas, exemplos, peças) */
     pic: (src, alt, h = 200) =>
       `<div class="box flush"><img src="${src}" alt="${alt || ''}" data-ph="${(alt || 'imagem')} · ${src}" style="width:100%; height:${h}px; object-fit:cover; display:block" onerror="T.__missing(this, ${h})"></div>`,
+    /* trio: 1 imagem grande + 2 menores empilhadas ao lado. items = [{ src, alt }] (3 itens) */
+    trio: (items, h = 200) => `<div class="trio">${items.map((it, i) => T.pic(it.src, it.alt, i ? h : h * 2 + 24)).join('')}</div>`,
     /* carrossel: imagem grande com setas + miniaturas. items = [{ src, cap }] */
     carousel(items, h = 520) {
       const ph = (src) => `<div class="car-ph">imagem · ${src}</div>`;

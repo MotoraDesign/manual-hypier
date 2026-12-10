@@ -1,0 +1,7 @@
+Estratégia → Cliente ideal. Três fotos por público (JPG, < 1 MB, sem acento). Substitua mantendo os nomes.
+
+<publico>-persona.jpg ...... foto grande que representa a pessoa (vertical ou quadrada, ~1200px)
+<publico>-universo-01.jpg .. imagem do universo dela: rotina, lugares, interesses (~900×600)
+<publico>-universo-02.jpg .. idem
+
+<publico> = primario
