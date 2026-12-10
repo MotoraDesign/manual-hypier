@@ -595,7 +595,14 @@
       store.gh = v; m.remove(); bar();
     });
   }
-  async function gh(path, body) {
+  /* erro temporário do GitHub (5xx) ou conflito de versão (409): tenta de novo, com a versão mais recente do arquivo */
+  async function gh(path, body, tries = 3) {
+    for (let i = 1; ; i++) {
+      try { return await gh1(path, body); }
+      catch (err) { if (i >= tries || !/GitHub (5\d\d|409)/.test(err.message)) throw err; await new Promise((r) => setTimeout(r, 1500 * i)); }
+    }
+  }
+  async function gh1(path, body) {
     const g = store.gh, url = `https://api.github.com/repos/${g.repo}/contents/${g.path || ''}${path}`;
     const h = { Authorization: `Bearer ${g.token}`, Accept: 'application/vnd.github+json' };
     let sha;
