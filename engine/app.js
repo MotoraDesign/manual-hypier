@@ -138,6 +138,7 @@
   let OFF = new Set([...(B.modulesOff || []), ...(((window.OVERRIDES || {}).modulesOff) || [])]);
   const isOff = (id) => OFF.has(id) && !document.body.classList.contains('adm');
   function applyModules() {
+    document.querySelectorAll('[data-opt]').forEach((el) => el.classList.toggle('opt-off', OFF.has('opt:' + el.dataset.opt)));
     document.querySelectorAll('.nav button[data-id]').forEach((b) => {
       const off = OFF.has(b.dataset.id);
       b.classList.toggle('off', off);
@@ -161,6 +162,7 @@
     parts: () => PARTS,
     base: () => [...(B.modulesOff || [])],
     off: () => [...OFF],
+    optionals: () => (window.T.__opts || []).filter((o, i, a) => a.findIndex((x) => x.id === o.id) === i),
     set(list) { OFF = new Set([...(B.modulesOff || []), ...(list || [])]); applyModules(); },
   };
   const nav = $('nav'), panels = $('panels');
@@ -187,6 +189,7 @@
       nav.appendChild(b);
       const p = document.createElement('section');
       p.className = 'panel'; p.dataset.id = s.id; p.dataset.screenLabel = s.label;
+      T.__sec = s;
       try { p.innerHTML = highlightTodo(s.render()); }
       catch (e) { p.innerHTML = `<div class="box"><p class="copytext">Erro ao montar esta seção: ${e.message}</p></div>`; console.error(s.id, e); }
       if (s.copyText) addTextCopy(p);

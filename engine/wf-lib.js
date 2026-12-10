@@ -27,6 +27,13 @@
       return `<span class="info" tabindex="0" role="button" aria-label="Sobre este texto"><span class="info-i" aria-hidden="true">i</span><span class="info-pop" role="tooltip">${row('O que é esse texto?', info.what)}${row('Para que serve?', info.why)}</span></span>`;
     },
     hint: (t) => `<div class="hint">${t}</div>`,
+    /* "da Hypier" / "do Nubank" / "de Motora": usa brand.article ('a', 'o' ou vazio) */
+    de: () => { const B = window.BRAND || {}; return ({ a: 'da ', o: 'do ' }[B.article] || 'de ') + B.name; },
+    /* bloco opcional: pode ser ocultado em "Módulos do projeto" (fica salvo como opt:<id>) */
+    opt(id, label, html) {
+      (T.__opts = T.__opts || []).push({ id, label, page: T.__sec ? T.__sec.label : '' });
+      return `<div data-opt="${id}">${html}</div>`;
+    },
     tag: (t, muted) => `<span class="part-tag${muted ? ' muted' : ''}">${t}</span>`,
     chips: (arr) => `<div class="chips">${arr.map((t) => `<span class="chip">${t}</span>`).join('')}</div>`,
 
@@ -246,7 +253,7 @@
 
     /* ---- certo / errado ---- */
     dd: (ok, title, inner = '') =>
-      `<div class="dd ${ok ? 'ok' : 'no'}"><div class="hd"><span class="badge">${ok ? '✓' : '✕'}</span> ${title}</div>${inner}</div>`,
+      `<div class="dd ${ok ? 'ok' : 'no'}"><div class="hd"><span class="badge">${ok ? '✓' : '✕'}</span> <span class="dd-t">${title}</span></div>${inner}</div>`,
     beforeAfter(before, after, labelB = 'Evite', labelA) {
       labelA = labelA || `${B().name} diz`;
       return `<div class="grid cols-2" style="align-items:stretch">

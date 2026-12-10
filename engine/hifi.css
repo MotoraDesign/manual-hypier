@@ -430,3 +430,11 @@ body.adm [data-tip]:hover::after{ display:none; }
 .trio{ display:grid; grid-template-columns:2fr 1fr; gap:var(--gap); }
 .trio > :first-child{ grid-row:span 2; }
 @media (max-width:760px){ .trio{ grid-template-columns:1fr 1fr; } .trio > :first-child{ grid-column:1 / -1; grid-row:auto; } }
+
+/* blocos opcionais ocultos: somem para o visitante; no modo edição aparecem apagados */
+[data-opt].opt-off{ display:none; }
+body.adm [data-opt].opt-off{ display:block; opacity:.4; }
+/* blocos adicionados pelo modo edição: mesmo respiro dos blocos do manual */
+.panel > .adm-added:not(:empty){ margin-top:18px; }
+body.adm .adm-added [data-ph]:empty{ min-height:1.4em; }
+body.adm .adm-added [data-ph]:empty::before{ content:attr(data-ph); opacity:.4; }

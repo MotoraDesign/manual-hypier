@@ -110,7 +110,7 @@
     const out = { texts: {}, added: [], sub: null, filled: 0, extra: 0, notes: [] };
     if (!panel) return out;
     const all = [...panel.querySelectorAll('[data-kt]')].filter((el) => !el.closest('.adm-added'));
-    const labels = all.filter((el) => el.classList.contains('lbl'));
+    const labels = all.filter((el) => el.classList.contains('lbl') || el.classList.contains('dd-t'));
     const free = (el) => !used.has(el.dataset.kt);
     const put = (el, html) => { out.texts[el.dataset.kt] = html; used.add(el.dataset.kt); out.filled++; };
     const fillBox = (box, paras, labelEl) => {

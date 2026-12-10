@@ -165,7 +165,7 @@
           { name: 'marca de negócio', hasOwn: true, by: 'logo', logo: 'assets/submarcas/marca-de-negocio-logo.svg', note: `${P} quando e onde a assinatura aparece.` },
           { name: 'submarca', hasOwn: false, by: 'icone', colors: [B.themes[1] ? B.themes[1].color : B.ui.accent], note: `${P} ícone da marca-mãe na cor da iniciativa + nome.` },
           { name: 'linha temática', hasOwn: false, by: 'cores', colors: B.themes[2] ? [B.themes[2].color, B.themes[2].palette[1] && B.themes[2].palette[1].hex] : [B.ui.accent], note: `${P} identificada apenas por um conjunto de cores.` },
-          { name: 'marca de produto', hasOwn: false, by: 'nome', note: `${P} só o nome, sempre acompanhado de ${B.name}.` },
+          { name: 'marca de produto', hasOwn: false, by: 'nome', note: `${P} só o nome, sempre acompanhado ${T.de()}.` },
         ];
         const BY = { logo: 'Logo próprio', icone: 'Ícone', cores: 'Conjunto de cores', nome: 'Só o nome' };
         const identArt = (it) => {
@@ -249,7 +249,7 @@
     },
     {
       id: 'pos-historia', label: 'História', group: '04 · Cultura',
-      crumb: 'Cultura', title: `História de ${B.name}`,
+      crumb: 'Cultura', title: `História ${T.de()}`,
       sub: 'Origem e marcos da marca.',
       render: () => `<div class="box flow">
         ${T.body(`${P} Como tudo começou.`)}
@@ -266,7 +266,7 @@
           ${T.lbl(`0${i}. Valor ${i}`)}
           ${T.lead(`${P} Breve descritivo do valor.`)}
           <div>
-            <div class="hint" style="margin:0 0 4px; font-weight:700; color:var(--ink-soft)">Dentro da ${B.name}:</div>
+            <div class="hint" style="margin:0 0 4px; font-weight:700; color:var(--ink-soft)">Dentro ${T.de()}:</div>
             ${T.body(`${P} Ações, práticas, condutas, como o time interage, como lida com situações…`)}
           </div>
         </div>`).join('')}</div>`,
@@ -336,8 +336,8 @@
           ${T.body(`Escrevemos <b>${B.name}</b> sempre com a grafia oficial: “a Hypier”. Em textos, nos referimos à marca como “O braço digital da Connect2B” ou “A digital spin-off from Connect2B”.`)}
         </div>
         <div class="box flow">
-          ${T.tag(`A voz de ${B.name} É`)}
-          <div class="grid cols-3">${[["Ousada e provocativa, mas realista","Falamos de forma direta, sem rodeios e sem medo de propor ideias inusitadas. Questionamos o óbvio, puxamos a conversa pra frente e evitamos qualquer linguagem genérica. Nossa ousadia vem da segurança sobre o nosso bom trabalho, não do exagero."],["Segura, mas próxima e presente","Falamos como parceiros, não como consultores distantes. Usamos “a gente”, fazemos perguntas e mostramos que estamos acompanhando de perto. Explicamos ideias ousadas de forma didática, nunca técnicos ou distantes demais. Nos posicionamos como especialistas, não como autoridade. Nossa conversa é horizontal, de igual para igual."],["Viva e em movimento, mas objetiva","Nossa linguagem acompanha o fluxo do digital e se parece com uma conversa casual. Variamos o ritmo do texto, alternamos frases curtas e médias e usamos palavras que sugerem ação, tempo e movimento, como beat, buzz, batida, compasso e bastidor. A gente usa imagens e analogias para dar ritmo à conversa, mas evita excessos ou construções rebuscadas. Podemos viajar na linguagem, mas nunca para soar enigmáticos."]].map(([t, d]) => `<div class="flow">${T.lbl(t)}${T.body(d)}</div>`).join('')}</div>
+          ${T.tag(`A voz ${T.de()} É`)}
+          <div class="flow">${[["Ousada e provocativa, mas realista","Falamos de forma direta, sem rodeios e sem medo de propor ideias inusitadas. Questionamos o óbvio, puxamos a conversa pra frente e evitamos qualquer linguagem genérica. Nossa ousadia vem da segurança sobre o nosso bom trabalho, não do exagero."],["Segura, mas próxima e presente","Falamos como parceiros, não como consultores distantes. Usamos “a gente”, fazemos perguntas e mostramos que estamos acompanhando de perto. Explicamos ideias ousadas de forma didática, nunca técnicos ou distantes demais. Nos posicionamos como especialistas, não como autoridade. Nossa conversa é horizontal, de igual para igual."],["Viva e em movimento, mas objetiva","Nossa linguagem acompanha o fluxo do digital e se parece com uma conversa casual. Variamos o ritmo do texto, alternamos frases curtas e médias e usamos palavras que sugerem ação, tempo e movimento, como beat, buzz, batida, compasso e bastidor. A gente usa imagens e analogias para dar ritmo à conversa, mas evita excessos ou construções rebuscadas. Podemos viajar na linguagem, mas nunca para soar enigmáticos."]].map(([t, d]) => T.dd(true, t, T.body(d))).join('')}</div>
           ${T.lbl('Exemplos')}
           ${[["Nossa estratégia gera buzz e engajamento de forma inovadora.","Nossa estratégia gera buzz e engajamento com emoção!"],["Nosso diferencial é uma abordagem 360°.","A gente muda o caminho antes de qualquer assunto ficar batido."],["Criamos conteúdo disruptivo para as redes sociais.","Nada de criar no automático! A gente produz os conteúdos que gostaríamos de ver."],["Essa abordagem é mais criativa.","Essa ideia já vem com identidade própria."],["Trabalhamos de forma colaborativa.","Aqui ninguém tá sozinho."],["Oferecemos suporte ao longo do projeto.","Estamos o tempo todo do seu lado."],["Nos adaptamos a diferentes demandas.","A gente sente que cada projeto pede um ritmo."],["Esse conteúdo precisa ser aprimorado.","Esse conteúdo pede mais sincronia."],["Nosso principal canal de atuação são as redes sociais.","Nosso palco vai além do feed."],["Buscamos antecipar tendências antes que elas se consolidem.","A gente sente o hype antes de virar trend."],["Criamos engajamento de forma estratégica.","A gente puxa conversa, não força o buzz."]].map(([n, y]) => T.beforeAfter(n, y)).join('')}
         </div>
@@ -345,6 +345,7 @@
           <span class="part-tag" style="color:var(--no); border-color:var(--no); background:transparent">A voz NÃO é</span>
           ${[["Corporativa","Evitamos o tom corporativo engessado. Não falamos em fonte Arial 12 nem usamos linguagem burocrática nas trocas do dia a dia. Nossa comunicação precisa soar viva, humana e natural, como numa conversa. Mesmo quando tratamos de estratégia e negócio, escolhemos palavras que circulam no digital e criam proximidade. A marca fala com clareza e atitude, não com formalidade ou frieza.",[["Alinhamos internamente e retornamos com os próximos passos.","A gente alinhou por aqui e já temos os próximos passos."],["O objetivo desta entrega é otimizar resultados de comunicação.","Essa entrega é pra gerar hype."]]],["Exagerada","Evitamos o exagero que confunde ou cansa. Nosso impacto não vem de gritar mais alto, mas de uma personalidade autêntica e consistente. Cada provocação, metáfora ou escolha de palavras é feita com intenção e leitura de contexto. A força da Hypier está no recorte inteligente, no timing certo e na clareza da ideia. A marca chama atenção pelo que faz pensar, não pelo excesso de estímulo.",[["Essa campanha vai explodir a internet com uma estratégia extremamente disruptiva e inovadora!!!","A ideia tem ritmo e é pensada pra gerar hype onde importa."],["Essa campanha vai transformar completamente a presença digital da marca!!!","A campanha entra em sintonia com o canal onde a conversa acontece."]]],["Explicativa demais","Evitamos explicações longas e monótonas. Não transformamos nossas mensagens em aulas, nem sobrecarregamos o texto com justificativas. Preferimos clareza, síntese e fluidez. Quando explicamos, é para destravar o entendimento, não para cansar. A marca fala de forma inteligente, direta e fácil de acompanhar.",[["Optamos por essa abordagem estratégica porque ela dialoga com diversos aspectos do comportamento digital contemporâneo…","Essa abordagem funciona porque conversa direto com o agora."],["A escolha do formato se dá a partir da análise de múltiplas variáveis…","O formato entra bem no mood do feed."]]]].map(([t, d, e]) => `<div class="flow">${T.dd(false, t, T.body(d))}${e.map(([n, y]) => T.beforeAfter(n, y)).join('')}</div>`).join('')}
         </div>
+        ${T.opt('grafias', 'Grafias autorais', `
         <div class="box flow">
           ${T.lbl('Grafias autorais', INFO.grafias)}
           ${T.body(`${P} Regra geral: a grafia do logo nem sempre se transfere para o texto corrido. Liste aqui os termos com escrita própria.`)}
@@ -353,6 +354,7 @@
             ['<span class="nt-name">Connect2B</span>', 'Connect2B', 'marca-mãe', P],
           ], '1.1fr 1fr .8fr 1.4fr')}
         </div>
+        `)}
         <div class="grid cols-2">
           <div class="box flow">${T.lbl('Palavras que combinam conosco')}${T.hint('Algumas palavras e grafias fazem parte do nosso vocabulário de marca e têm um significado especial para nós.')}${T.chips(["Dança","movimentar","sentir","criar","entrar junto","entrar no ar","inventar","ensaiar","parceria","timing","ideias","hype","ritmo","rolê","bastidor","flow","fluxo","passo","inspirar","emoção","despertar","arrepiar","pincelada","traço","mood","expressão"])}</div>
           <div class="box flow">${T.lbl('Palavras que evitamos')}<div class="chips">${["Explodir","mensurar","otimizar","abordagem 360°","metodologicamente","eventualmente","prezado","inovadora"].map((t) => `<span class="chip" style="color:var(--no); border-color:color-mix(in oklch, var(--no) 35%, var(--line)); background:color-mix(in oklch, var(--no) 5%, transparent); text-decoration:line-through">${t}</span>`).join('')}</div></div>
@@ -367,6 +369,7 @@
         <div>${T.lbl('Situações')}</div>
         <div class="grid cols-3">${[["Saudação",["E aí, gente! Como estão?","Fala, pessoal, como estão as coisas por aí?","Hello!"]],["Solução de problemas",["Vamos simplificar pra mensagem funcionar melhor.","Quem sabe marcamos um meet pra todo mundo ficar no mesmo ritmo?","A ideia é boa, só precisa entrar na hora certa.","Agora entra no timing certo."]],["Agradecimentos",["Valeu pela confiança no processo.","Valeu demais, seguimos juntos.","Obrigado por topar e seguir junto.","Boa provocação, ajudou a clarear."]]].map(([t, l]) => `<div class="box flow">${T.lbl(t)}${l.map((x) => T.body(`“${x}”`)).join('')}</div>`).join('')}</div>
         <div style="margin-top:12px">${T.lbl('Linguagem digital', INFO.digital)}</div>
+        ${T.opt('hashtags', 'Hashtags', `
         <div class="box flow">
           ${T.lbl('Hashtags', INFO.hashtags)}
           ${T.body(`${P} Regra geral: quantas usar, onde posicionar, maiúsculas/minúsculas.`)}
@@ -374,6 +377,7 @@
             [`<span class="nt-name no-bold">#${B.name}</span>`, `${P} hashtag institucional`],
           ], '1fr 2fr')}
         </div>
+        `)}
         <div class="box flow">
           ${T.lbl('Emojis', INFO.emojis)}
           ${T.table(['Emoji', 'Quando usar'], [["🎬","Ao falar de produção audiovisual"],["🖍️","Ao falar de criação ou criatividade"],["🤯","Ao falar de ideias e inovação"],["🕺","Ao falar usando trocadilho com dança ou movimento"],["💥","Ao falar de lançamento de case"],["🫂","Ao falar sobre parcerias e clientes"],["🇧 🇾  🇭 🇾 🇵 🇮 🇪 🇷","Como assinatura na legenda de cases"]].map(([e, d]) => [`<span style="font-size:22px">${e}</span>`, d]), '1fr 2fr')}
@@ -409,7 +413,7 @@
       crumb: 'Experiência', title: 'Manifesto de marca',
       sub: 'O que inspira a todos. Colaboradores, parceiros e clientes.',
       render: () => `<div class="box flow manifesto">
-        ${T.body(`${P} Parágrafo de abertura: a origem da ideia por trás de ${B.name}.`)}
+        ${T.body(`${P} Parágrafo de abertura: a origem da ideia por trás ${T.de()}.`)}
         ${T.body(`${P} Parágrafo de contexto: o mundo em que a marca atua e o que está em jogo.`)}
         ${T.body(`${P} Parágrafo de compromisso: o que ${B.name} faz a respeito.`)}
         ${T.body(`${P} Parágrafo de fechamento: a missão em tom inspirador.`)}
@@ -470,7 +474,7 @@
       crumb: 'Experiência', title: 'Direcionamento arquitetônico',
       sub: 'Materiais, cores e acabamentos que fazem sentido no universo da marca.',
       render: () => `<div class="flow">
-        <div class="box flow">${T.body(`${P} A sensação que os espaços de ${B.name} devem transmitir.`)}</div>
+        <div class="box flow">${T.body(`${P} A sensação que os espaços ${T.de()} devem transmitir.`)}</div>
         ${T.cards([
           ['Materiais', `${P} materiais recomendados.`],
           ['Cores', `${P} como a paleta da marca se traduz no espaço.`],

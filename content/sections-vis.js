@@ -45,7 +45,7 @@
         ${T.pic('assets/fotos/conceito-destaque.jpg', 'logo aplicado · imagem de destaque', 460)}
         <div class="box flow">
           ${T.lbl('O que o logotipo representa')}
-          ${T.lead(`${P} O que o logotipo de ${B.name} representa e de onde vem a ideia.`)}
+          ${T.lead(`${P} O que o logotipo ${T.de()} representa e de onde vem a ideia.`)}
           ${T.body(`${P} Suas características mais marcantes: forma, símbolo, tipografia, cor.`)}
         </div>
         <div class="box flow">
@@ -57,7 +57,7 @@
     {
       id: 'assinaturas', label: 'Assinaturas', group: '01 · Construção',
       crumb: 'Construção', title: 'Assinaturas',
-      sub: `A marca da ${B.name} apresenta quatro variações de assinatura. Cada assinatura deve ser utilizada individualmente. Nunca use mais de uma assinatura no mesmo layout.`,
+      sub: `A marca ${T.de()} apresenta quatro variações de assinatura. Cada assinatura deve ser utilizada individualmente. Nunca use mais de uma assinatura no mesmo layout.`,
       render: () => {
         const SIG = (B.signatures || []).map((sg) => ({ ...sg, use: String(sg.use || '').replace(/\{marca\}/g, B.name) })), dir = B.signaturesDir || 'assets/logos/assinaturas';
         const img = (sg, h) => `<img data-sig="${sg.id}" src="${dir}/${sg.id}-colorida.svg" alt="${B.name} · ${sg.label}" data-ph="${sg.label} · ${dir}/${sg.id}-colorida.svg" style="max-height:${h}px; max-width:80%; object-fit:contain" onerror="T.__missing(this, ${h})">`;
@@ -237,7 +237,7 @@
         return `<div class="flow">
         ${A.destaques && A.destaques.length ? `<div class="box flow">
           ${T.lbl('Principais variações')}
-          ${T.body(`As assinaturas da ${B.name} possuem variações de cores, recomendadas para diferentes contextos e tipos de fundo. Sempre que possível, priorize a aplicação em [preencher: duas cores], por garantir melhor legibilidade e consistência visual.`)}
+          ${T.body(`As assinaturas ${T.de()} possuem variações de cores, recomendadas para diferentes contextos e tipos de fundo. Sempre que possível, priorize a aplicação em [preencher: duas cores], por garantir melhor legibilidade e consistência visual.`)}
           <div class="grid cols-2">${A.destaques.map((d) => `<div class="ap-feature" style="background:${d.bg}; color:${window.isDark(d.bg) ? '#fff' : '#1a1a1a'}${d.logos.length > 1 ? '; grid-column:1 / -1' : ''}">
             <span class="ap-fl">${d.label}</span>
             <div class="ap-flogos">${d.logos.map(([c1, c2]) => T.logoArt(c1, c2)).join('')}</div>
@@ -280,7 +280,7 @@
     {
       id: 'tipografia', label: 'Tipografia', group: '03 · Elementos',
       crumb: 'Elementos', title: 'Tipografia',
-      sub: `As famílias tipográficas usadas em todas as composições da ${B.name} são ${F.display.family} para títulos e ${F.text.family} para textos corridos, aplicadas com as seguintes recomendações:`,
+      sub: `As famílias tipográficas usadas em todas as composições ${T.de()} são ${F.display.family} para títulos e ${F.text.family} para textos corridos, aplicadas com as seguintes recomendações:`,
       render: () => `<div class="flow">
         <div class="fontprev">
           ${T.lbl('Preview ao vivo')}
@@ -314,7 +314,7 @@
     {
       id: 'elementos-editoriais', label: 'Elementos gráficos', group: '03 · Elementos',
       crumb: 'Elementos', title: 'Elementos gráficos',
-      sub: `Os elementos gráficos da ${B.name} [preencher: de onde vêm e o que representam — ex.: derivados do símbolo, inspirados em…]. Eles complementam a marca em cards, capas e posts, reforçando a identidade visual com as seguintes recomendações:`,
+      sub: `Os elementos gráficos ${T.de()} [preencher: de onde vêm e o que representam — ex.: derivados do símbolo, inspirados em…]. Eles complementam a marca em cards, capas e posts, reforçando a identidade visual com as seguintes recomendações:`,
       render: () => {
         /* Grafismos: um grupo por família/configuração. Imagens em assets/diagramas/grafismos/ (placeholders com nome final). */
         const dir = 'assets/diagramas/grafismos';

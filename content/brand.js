@@ -7,6 +7,7 @@
 window.BRAND = {
   /* ---- identidade ---- */
   name: 'Hypier',                       // grafia OFICIAL (respeite minúsculas/maiúsculas)
+  article: 'a',                         // artigo antes do nome: 'a' (da marca), 'o' (do marca) ou '' (de marca)
   fullName: 'Hypier',           // nome completo / razão de uso institucional
   tagline: 'a Conect2B company',
   slogan: 'CRIAR É ATRAVESSAR O ÓBVIO',   // *palavra* = destaque na cor de acento

@@ -70,7 +70,7 @@
       /* Nível 3: iniciativas organizadas em grupos (ex.: externas, internas, sazonais). Grupos e quantidade são PLACEHOLDER. */
       id: 'nivel-3', n: 3, label: 'Nível 3 · Iniciativas', eyebrow: 'Nível 3', title: 'Iniciativas',
       desc: [
-        `Eventos, atividades, ações, conteúdos e curadorias que fortalecem o posicionamento da ${B.name}, mas não têm força suficiente para serem marcas independentes. ${P}`,
+        `Eventos, atividades, ações, conteúdos e curadorias que fortalecem o posicionamento ${T.de()}, mas não têm força suficiente para serem marcas independentes. ${P}`,
         'Não há uma assinatura de marca para as iniciativas, mas sim um padrão de aplicação da identidade visual, conforme detalhado a seguir.',
       ],
       groups: [
@@ -115,7 +115,7 @@
       <div class="box flow">${T.lbl('Cores institucionais')}${T.colors(B.colors.principais)}</div>
       <div class="box flow">
         ${T.lbl('Guarda-chuva da marca')}
-        ${T.body(`Todas as demais sub-marcas e iniciativas estão sob o guarda-chuva da ${B.name}, recebendo o seu endosso.`)}
+        ${T.body(`Todas as demais sub-marcas e iniciativas estão sob o guarda-chuva ${T.de()}, recebendo o seu endosso.`)}
         ${under.map((l) => `<div class="flow"><div class="hint" style="margin:0; font-weight:700">${l.label}</div><div class="lvl-umbrella">${allItems(l).map((it) => `<button type="button" data-goto="${l.id}"><span class="lvl-dot" style="background:${it.color || 'var(--line-2)'}; width:10px; height:10px; flex-basis:10px"></span>${it.name}</button>`).join('') || '<span class="hint empty-cat">Não há sub-marca deste tipo.</span>'}</div></div>`).join('')}
       </div>
     </div>`;

@@ -12,7 +12,7 @@
   const B = window.BRAND || {}, CFG = B.admin || {};
   const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [] }, window.OVERRIDES || {});
   const KEY = 'manual-admin:' + (B.name || 'marca');
-  const TEXT_SEL = '.copytext, .lbl, .hint, .quote, .sb-txt, li, .lvl-title, .lvl-eyebrow, figcaption, .hc-tt, .hc-sb, .hero-line, .hero-intro, .dt-q, h2, h3';
+  const TEXT_SEL = '.copytext, .lbl, .dd-t, .hint, .quote, .sb-txt, li, .lvl-title, .lvl-eyebrow, figcaption, .hc-tt, .hc-sb, .hero-line, .hero-intro, .dt-q, h2, h3';
   const BLOCK_SEL = '.box, figure, .slogan-banner';
   const $ = (s, r = document) => r.querySelector(s);
   const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -67,7 +67,9 @@
   function addedHTML(sid, it) {
     const k = `add|${sid}|${it.id}`;
     if (it.type === 'image') return `<div class="box flush" data-added="${k}"><img src="${esc(it.src)}" alt="" data-orig="${k}" style="width:100%; display:block"></div>`;
-    return `<div class="box flow" data-added="${k}"><p class="copytext" data-kt="${k}">${it.html || ''}</p></div>`;
+    /* bloco de texto com hierarquia: título (lbl), destaque (lead) e texto. Campos vazios não aparecem para o visitante. */
+    const f = (name, tag, cls, ph) => (isAdmin || it[name]) ? `<${tag} class="${cls}" data-kt="${k}|${name}" data-ph="${ph}">${it[name] || ''}</${tag}>` : '';
+    return `<div class="box flow" data-added="${k}">${f('label', 'div', 'lbl', 'Título (opcional)')}${f('lead', 'p', 'copytext lead', 'Destaque (opcional)')}<p class="copytext" data-kt="${k}" data-ph="Texto">${it.html || ''}</p></div>`;
   }
   function apply() {
     index();
@@ -151,6 +153,7 @@
     const m = modal(`<h3>Módulos do projeto</h3>
       <p class="hint">Desmarque as seções que não fazem parte deste projeto. Elas ficam apagadas no menu e na capa, sem clique, com o aviso “Esse módulo ainda não faz parte do seu projeto”. No modo edição continuam abertas para você preencher antes de ativar.</p>
       <div class="adm-mods">${groups.map((g) => `<fieldset><legend>${esc(String(g.k).replace(/^\s*\d+\s*·\s*/, ''))}</legend>${g.list.map((s) => `<label class="${base.has(s.id) ? 'lock' : ''}"><input type="checkbox" value="${esc(s.id)}"${off.has(s.id) ? '' : ' checked'}${base.has(s.id) ? ' disabled' : ''}> ${esc(s.label)}${base.has(s.id) ? ' <span class="hint" style="margin:0">(desativado no brand.js)</span>' : ''}</label>`).join('')}</fieldset>`).join('')}</div>
+      ${M.optionals ? (() => { const o = M.optionals(); return o.length ? `<div class="adm-mods"><fieldset><legend>Blocos opcionais (somem da página)</legend>${o.map((x) => `<label><input type="checkbox" value="opt:${esc(x.id)}"${off.has('opt:' + x.id) ? '' : ' checked'}> ${esc(x.label)}${x.page ? ` <span class="hint">· ${esc(x.page)}</span>` : ''}</label>`).join('')}</fieldset></div>` : ''; })() : ''}
       <div class="adm-row"><button type="button" data-close>Cancelar</button><button type="button" class="pri" data-save>Aplicar</button></div>`);
     m.querySelector('[data-save]').addEventListener('click', () => {
       const list = [...m.querySelectorAll('.adm-mods input:not(:disabled)')].filter((i) => !i.checked).map((i) => i.value);
@@ -266,7 +269,7 @@
     if (t.innerHTML === t.dataset.before) return;
     const k = t.dataset.kt, html = t.innerHTML;
     commit((d) => {
-      if (k.startsWith('add|')) { const [, sid, id] = k.split('|'); const it = (d.added[sid] || []).find((x) => String(x.id) === id); if (it) it.html = html; }
+      if (k.startsWith('add|')) { const [, sid, id, field] = k.split('|'); const it = (d.added[sid] || []).find((x) => String(x.id) === id); if (it) it[field || 'html'] = html.replace(/^(<br>)+$/, ''); }
       else d.texts[k] = html;
     });
   });
@@ -526,6 +529,7 @@
       await gh('content/overrides.js', { message: 'manual: atualização pelo modo edição', content: b64(file) });
       store.draft = out; store.hist = [];
       Object.assign(PUB, clone(out)); D = out;
+      const rv = btn.closest('.adm-modal'); if (rv) rv.remove();
       modal(`<h3>Publicado</h3><p class="hint">O site atualiza em cerca de 1 minuto. As alterações já estão salvas no repositório.</p><div class="adm-row"><button type="button" class="pri" data-close>Ok</button></div>`);
       bar();
     } catch (err) {
