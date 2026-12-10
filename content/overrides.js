@@ -5,7 +5,15 @@ window.OVERRIDES = {
  "subs": {},
  "images": {},
  "removed": [],
- "added": {},
+ "added": {
+  "pos-tomdevoz": [
+   {
+    "id": 1796917066660,
+    "type": "text",
+    "html": "Teste novo bloco de texto<br><br>"
+   }
+  ]
+ },
  "dtrees": {},
  "positions": {},
  "colors": {},
