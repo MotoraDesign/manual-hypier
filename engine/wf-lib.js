@@ -225,6 +225,14 @@
       </div>`;
     },
     /* arquivo ainda não enviado → mostra o placeholder com o caminho esperado */
+    /* assinatura sem arquivo nesta versão de cor: avisa no quadro e desativa o download (sem destruir o quadro) */
+    __sigMissing(img) {
+      img.style.display = 'none';
+      const st = img.parentElement, page = img.closest('[data-sig-page]'), mode = page ? page.dataset.mode : '';
+      if (!st.querySelector('.sig-none')) st.insertAdjacentHTML('beforeend', `<div class="sig-none">Esta assinatura não tem a versão <b>${window.SIGMODES ? window.SIGMODES.label(mode) : mode}</b>.</div>`);
+      const card = img.closest('.sig-card'), a = card && card.querySelector(`a[data-sig-dl="${img.dataset.sig}"]`);
+      if (a) { a.classList.add('disabled'); a.setAttribute('aria-disabled', 'true'); a.removeAttribute('href'); }
+    },
     __missing(img, h) {
       const box = img.parentElement;
       box.outerHTML = T.img(img.dataset.ph || img.alt, h).replace('class="imgph"', `class="imgph" data-src="${img.dataset.orig || img.getAttribute('src') || ''}"`);

@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   const B = window.BRAND || {}, CFG = B.admin || {};
-  const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [], frames: {}, sort: {} }, window.OVERRIDES || {});
+  const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [], frames: {}, sort: {}, sigbg: {} }, window.OVERRIDES || {});
   const KEY = 'manual-admin:' + (B.name || 'marca');
   const TEXT_SEL = '.copytext, .lbl, .dd-t, .hint, .quote, .sb-txt, li, .lvl-title, .lvl-eyebrow, figcaption, .hc-tt, .hc-sb, .hero-line, .hero-intro, .dt-q, h2, h3';
   const BLOCK_SEL = '.box, figure, .slogan-banner';
@@ -46,7 +46,7 @@
   } catch (e) {}
   const isAdmin = store.on;
   let D = isAdmin ? (store.draft || clone(PUB)) : PUB;
-  D.dtrees = D.dtrees || {}; D.positions = D.positions || {}; D.colors = D.colors || {}; D.modulesOff = D.modulesOff || []; D.frames = D.frames || {}; D.sort = D.sort || {};
+  D.dtrees = D.dtrees || {}; D.positions = D.positions || {}; D.colors = D.colors || {}; D.modulesOff = D.modulesOff || []; D.frames = D.frames || {}; D.sort = D.sort || {}; D.sigbg = D.sigbg || {}; window.SIGBG = D.sigbg;
   if (window.MODULES) window.MODULES.set(D.modulesOff);
 
   /* ---------- chaves estáveis por ordem no DOM de cada painel ---------- */
@@ -233,6 +233,26 @@
      A PARTIR DAQUI: só no modo edição
      ============================================================ */
   document.body.classList.add('adm');
+  /* fundo do quadro de cada versão de cor das assinaturas (só a prévia; o download continua sendo o SVG transparente) */
+  (function sigBg() {
+    const hex6 = (c) => { const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c || ''); return m ? '#' + [m[1], m[2], m[3]].map((x) => (+x).toString(16).padStart(2, '0')).join('') : (/^#[0-9a-f]{6}$/i.test(c) ? c : '#ffffff'); };
+    document.querySelectorAll('[data-sig-page]').forEach((page) => {
+      const row = page.querySelector('[data-sig-seg]'); if (!row) return;
+      const ui = document.createElement('div'); ui.className = 'adm-sigbg';
+      row.parentElement.insertAdjacentElement('afterend', ui);
+      const draw = () => {
+        const mode = page.dataset.mode, st = page.querySelector('.sig-stage');
+        ui.innerHTML = `Fundo da prévia na versão <b>${esc(window.SIGMODES.label(mode))}</b> <input type="color" value="${hex6(window.SIGMODES.bg(mode) || (st ? getComputedStyle(st).backgroundColor : ''))}"> ${D.sigbg[mode] ? '<button type="button" data-sigbg-reset>Voltar ao padrão</button>' : ''}`;
+        ui.querySelector('input').addEventListener('input', (e) => { window.SIGBG = Object.assign({}, D.sigbg, { [mode]: e.target.value.toUpperCase() }); window.SIGMODES.paint(page); });
+        ui.querySelector('input').addEventListener('change', (e) => { const v = e.target.value.toUpperCase(); commit((d) => { d.sigbg[mode] = v; }); window.SIGBG = D.sigbg; draw(); });
+        const rb = ui.querySelector('[data-sigbg-reset]');
+        if (rb) rb.addEventListener('click', () => { commit((d) => { delete d.sigbg[mode]; }); window.SIGBG = D.sigbg; window.SIGMODES.paint(page); draw(); });
+      };
+      page.addEventListener('click', (e) => { if (e.target.closest('[data-sig-seg] button')) setTimeout(draw, 0); });
+      new MutationObserver(() => setTimeout(draw, 0)).observe(row.parentElement, { childList: true });
+      draw();
+    });
+  })();
   (function dragSort() {
     let drag = null;
     const prep = () => document.querySelectorAll('#panels [data-sitem]').forEach((it) => { it.draggable = true; it.querySelectorAll('img').forEach((im) => { im.draggable = false; }); });
@@ -266,6 +286,7 @@
       colors: Object.keys(Object.assign({}, d.colors, p.colors || {})).filter((k) => JSON.stringify(d.colors[k]) !== JSON.stringify((p.colors || {})[k])).length,
       positions: Object.keys(Object.assign({}, d.positions, p.positions || {})).filter((k) => JSON.stringify(d.positions[k]) !== JSON.stringify((p.positions || {})[k])).length,
       sort: JSON.stringify(d.sort || {}) === JSON.stringify(p.sort || {}) ? 0 : Object.keys(Object.assign({}, d.sort, p.sort || {})).filter((k) => JSON.stringify(d.sort[k]) !== JSON.stringify((p.sort || {})[k])).length,
+      sigbg: Object.keys(Object.assign({}, d.sigbg, p.sigbg || {})).filter((k) => d.sigbg[k] !== (p.sigbg || {})[k]).length,
       frames: Object.keys(Object.assign({}, d.frames, p.frames || {})).filter((k) => JSON.stringify(d.frames[k]) !== JSON.stringify((p.frames || {})[k])).length,
       trees: Object.keys(Object.assign({}, d.dtrees, p.dtrees || {})).filter((k) => JSON.stringify(d.dtrees[k]) !== JSON.stringify((p.dtrees || {})[k])).length,
     };
@@ -276,7 +297,7 @@
   B_.className = 'adm-bar';
   document.body.appendChild(B_);
   function bar() {
-    const c = changes(), total = c.texts + c.images + c.removed + c.added + c.trees + c.positions + c.colors + c.modules + c.frames + c.sort;
+    const c = changes(), total = c.texts + c.images + c.removed + c.added + c.trees + c.positions + c.colors + c.modules + c.frames + c.sort + c.sigbg;
     B_.innerHTML = `
       <span class="adm-st"><b>Modo edição</b> · ${total ? `rascunho com ${total} alteração(ões) não publicada(s)` : 'sem alterações pendentes'}</span>
       <span class="adm-actions">
@@ -671,7 +692,7 @@
     if (a === 'review') {
       const c = changes();
       const m = modal(`<h3>Revisar alterações</h3>
-        <ul class="adm-sum"><li>Textos alterados: <b>${c.texts}</b></li><li>Imagens trocadas: <b>${c.images}</b></li><li>Imagens reenquadradas: <b>${c.frames}</b></li><li>Imagens reordenadas: <b>${c.sort}</b></li><li>Itens removidos ou restaurados: <b>${c.removed}</b></li><li>Blocos adicionados: <b>${c.added}</b></li><li>Árvores de decisão alteradas: <b>${c.trees}</b></li><li>Pontos da matriz movidos: <b>${c.positions}</b></li><li>Cores alteradas: <b>${c.colors}</b></li><li>Módulos do projeto alterados: <b>${c.modules ? 'sim' : 'não'}</b></li></ul>
+        <ul class="adm-sum"><li>Textos alterados: <b>${c.texts}</b></li><li>Imagens trocadas: <b>${c.images}</b></li><li>Imagens reenquadradas: <b>${c.frames}</b></li><li>Imagens reordenadas: <b>${c.sort}</b></li><li>Fundos de assinatura alterados: <b>${c.sigbg}</b></li><li>Itens removidos ou restaurados: <b>${c.removed}</b></li><li>Blocos adicionados: <b>${c.added}</b></li><li>Árvores de decisão alteradas: <b>${c.trees}</b></li><li>Pontos da matriz movidos: <b>${c.positions}</b></li><li>Cores alteradas: <b>${c.colors}</b></li><li>Módulos do projeto alterados: <b>${c.modules ? 'sim' : 'não'}</b></li></ul>
         <p class="hint">Publicar grava as alterações no repositório${store.gh.repo ? ` <b>${esc(store.gh.repo)}</b>` : ''} e elas ficam visíveis para todos.</p>
         <div class="adm-row"><button type="button" data-close>Continuar editando</button><button type="button" class="pri" data-pub>Publicar</button></div>`);
       m.querySelector('[data-pub]').addEventListener('click', (ev) => publish(ev.target));

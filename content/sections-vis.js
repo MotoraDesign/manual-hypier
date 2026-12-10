@@ -60,10 +60,10 @@
       sub: `A marca ${T.de()} apresenta quatro variações de assinatura. Cada assinatura deve ser utilizada individualmente. Nunca use mais de uma assinatura no mesmo layout.`,
       render: () => {
         const SIG = (B.signatures || []).map((sg) => ({ ...sg, use: String(sg.use || '').replace(/\{marca\}/g, B.name) })), dir = B.signaturesDir || 'assets/logos/assinaturas';
-        const img = (sg, h) => `<img data-sig="${sg.id}" src="${dir}/${sg.id}-colorida.svg" alt="${B.name} · ${sg.label}" data-ph="${sg.label} · ${dir}/${sg.id}-colorida.svg" style="max-height:${h}px; max-width:80%; object-fit:contain" onerror="T.__missing(this, ${h})">`;
-        const dl = (sg) => `<a class="btn" data-sig-dl="${sg.id}" href="${dir}/${sg.id}-colorida.svg" download="${sg.id}-colorida.svg" style="align-self:flex-start">↓ Baixar <span data-sig-dl-label>colorida</span> · SVG</a>`;
+        const img = (sg, h) => `<img data-sig="${sg.id}" src="${dir}/${sg.id}-principal.svg" alt="${B.name} · ${sg.label}" data-ph="${sg.label} · ${dir}/${sg.id}-principal.svg" style="max-height:${h}px; max-width:80%; object-fit:contain" onerror="T.__sigMissing(this)">`;
+        const dl = (sg) => `<a class="btn" data-sig-dl="${sg.id}" href="${dir}/${sg.id}-principal.svg" download="${sg.id}-principal.svg" style="align-self:flex-start">↓ Baixar <span data-sig-dl-label>principal</span> · SVG</a>`;
         const [main, ...rest] = SIG;
-        return `<div class="flow sig-page" data-sig-page data-sig-dir="${dir}" data-mode="colorida">
+        return `<div class="flow sig-page" data-sig-page data-sig-dir="${dir}" data-mode="principal">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">
           <button class="btn accent" type="button" data-sig-zip>↓ Baixar todas as versões · ZIP</button>
           ${window.SIGMODES.seg()}
@@ -453,9 +453,9 @@
             ${T.lbl('Assinaturas')}
             <button class="btn accent" type="button" data-sig-zip>↓ Baixar tudo · ZIP</button>
           </div>
-          ${T.hint('Cada pacote reúne todas as versões de cor da assinatura (colorida, positiva, negativa e demais cores) no formato escolhido. Em “Baixar tudo”, todas as assinaturas e cores em um único arquivo.')}
+          ${T.hint('Cada pacote reúne todas as versões de cor da assinatura (principal, positiva, negativa e demais cores) no formato escolhido. Em “Baixar tudo”, todas as assinaturas e cores em um único arquivo.')}
           <div class="grid cols-2">${(B.signatures || []).map((sg) => `<div class="box flow" style="padding:16px; display:flex; flex-direction:column; gap:12px">
-            <div style="height:140px; border-radius:12px; background:#fff; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; padding:20px"><img src="${B.signaturesDir}/${sg.id}-colorida.svg" alt="${sg.label}" style="max-width:100%; max-height:100%; object-fit:contain; display:block" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'hint',textContent:this.getAttribute('src')}))"></div>
+            <div style="height:140px; border-radius:12px; background:#fff; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; padding:20px"><img src="${B.signaturesDir}/${sg.id}-principal.svg" alt="${sg.label}" style="max-width:100%; max-height:100%; object-fit:contain; display:block" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'hint',textContent:this.getAttribute('src')}))"></div>
             <div style="font-family:var(--font-display); font-weight:800; font-size:18px; color:var(--primary)">${sg.label}</div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto">${FMT.map((f) => `<a class="btn accent" href="${pk}/${sg.id}-${f}.zip" download>↓ ${f.toUpperCase()}</a>`).join('')}</div>
           </div>`).join('')}</div>

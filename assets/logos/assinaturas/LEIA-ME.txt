@@ -1,6 +1,10 @@
 Assinaturas da marca (Expressão visual → Assinaturas). Arquivos atuais são PLACEHOLDERS.
 Padrão de nome: <assinatura>-<versao>.svg
   assinaturas: horizontal, horizontal-tagline, vertical, vertical-tagline, simbolo
-  versões:     colorida  · positivo (100% preto, para fundo branco) · negativo (100% branco, para fundo preto)
+  versões:     principal (a versão oficial da marca) · positivo (100% preto, para fundo branco) · negativo (100% branco, para fundo preto)
 
 A lista de assinaturas fica em content/brand.js → signatures. Remova as que a marca não tiver.
+
+Versões extras de cor: <assinatura>-<cor>.svg (ex.: horizontal-roxo.svg) viram botões automaticamente.
+Se uma assinatura não tiver o arquivo de uma versão, o manual mostra "Esta assinatura não tem a versão X" e desativa o download.
+O fundo da prévia de cada versão pode ser ajustado no modo edição (não muda o SVG baixado, que é transparente).

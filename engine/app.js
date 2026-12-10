@@ -8,23 +8,29 @@
   const B = window.BRAND || {};
 
   /* ---------- versões de cor das assinaturas ----------
-     Padrão: colorida, positivo, negativo. Cores extras (ex.: horizontal-colorida-roxo.svg) entram sozinhas:
-     1) declaradas em brand.signatureModes: [{ id: 'colorida-roxo', label: 'Roxo', bg: '#141118' }], ou
+     Padrão: principal, positivo, negativo. Cores extras (ex.: horizontal-roxo.svg) entram sozinhas:
+     1) declaradas em brand.signatureModes: [{ id: 'roxo', label: 'Roxo', bg: '#141118' }], ou
      2) descobertas automaticamente no GitHub Pages, lendo os arquivos de signaturesDir.
      bg = fundo da prévia (padrão branco; 'negativo' e nomes com 'branc' ficam em preto). */
-  const SIG_BASE = [{ id: 'colorida', label: 'Colorida' }, { id: 'positivo', label: 'Positivo', bg: '#FFFFFF' }, { id: 'negativo', label: 'Negativo', bg: '#000000' }];
-  const modeLabel = (id) => { const t = id.replace(/^colorida-/, '').replace(/-/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); };
+  const SIG_BASE = [{ id: 'principal', label: 'Principal' }, { id: 'positivo', label: 'Positivo', bg: '#FFFFFF' }, { id: 'negativo', label: 'Negativo', bg: '#000000' }];
+  const modeLabel = (id) => { const t = id.replace(/-/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); };
   const modeBg = (id) => (/negativ|branc/.test(id) ? '#000000' : '');
   const normModes = (list) => {
     const out = [];
     list.forEach((x) => { const o = typeof x === 'string' ? { id: x } : { ...x }; if (!o.id || out.some((y) => y.id === o.id)) return; const base = SIG_BASE.find((y) => y.id === o.id) || {}; o.label = o.label || base.label || modeLabel(o.id); if (o.bg == null) o.bg = base.bg != null ? base.bg : modeBg(o.id); out.push(o); });
-    const rank = (id) => (id === 'colorida' ? 0 : /^colorida-/.test(id) ? 1 : id === 'positivo' ? 2 : id === 'negativo' ? 3 : 4);
+    const rank = (id) => (id === 'principal' ? 0 : id === 'positivo' ? 2 : id === 'negativo' ? 3 : 1);
     return out.sort((p, q) => rank(p.id) - rank(q.id));
   };
   window.SIGMODES = {
     list: normModes(B.signatureModes && B.signatureModes.length ? [...SIG_BASE, ...B.signatureModes] : SIG_BASE),
     seg() { return `<div class="seg" data-sig-seg>${this.list.map((m, i) => `<button${i ? '' : ' class="on"'} type="button" data-mode="${m.id}">${m.label}</button>`).join('')}</div>`; },
-    bg(id) { return (this.list.find((m) => m.id === id) || {}).bg || ''; },
+    /* fundo da prévia: o definido no modo edição (overrides.sigbg) vale mais que o padrão */
+    bg(id) { const o = window.SIGBG || (window.OVERRIDES || {}).sigbg || {}; return o[id] || (this.list.find((m) => m.id === id) || {}).bg || ''; },
+    label(id) { return (this.list.find((m) => m.id === id) || {}).label || id; },
+    paint(page) {
+      const bg = this.bg(page.dataset.mode), dk = !!(bg && window.isDark && window.isDark(bg));
+      page.querySelectorAll('.sig-stage').forEach((st) => { st.style.background = bg; st.style.borderColor = dk ? bg : ''; st.classList.toggle('dark', dk); });
+    },
   };
   async function discoverSigModes() {
     if (B.signatureModes && B.signatureModes.length) return;
@@ -32,7 +38,7 @@
     if (!host) return;
     const repo = location.pathname.split('/').filter(Boolean)[0] || `${host[1]}.github.io`;
     const dir = B.signaturesDir || 'assets/logos/assinaturas';
-    const key = `sigmodes:${host[1]}/${repo}`;
+    const key = `sigmodes2:${host[1]}/${repo}`;
     let names = null;
     try { names = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (e) {}
     if (!names) {
@@ -197,6 +203,7 @@
     });
   });
   discoverSigModes();
+  document.querySelectorAll('[data-sig-page]').forEach((pg) => window.SIGMODES.paint(pg));
 
   /* "Última atualização em": data mais recente entre os arquivos do manual (cabeçalho Last-Modified no servidor,
      ex.: GitHub Pages). Abrindo localmente (file://), usa a data do index.html. brand.updatedAt fixa a data manualmente. */
@@ -487,17 +494,18 @@
       const page = sigBtn.closest('[data-sig-page]'), mode = sigBtn.dataset.mode, dir = page.dataset.sigDir;
       sigBtn.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === sigBtn));
       page.dataset.mode = mode;
-      const bg = window.SIGMODES.bg(mode), dk = !!(bg && window.isDark && window.isDark(bg));
-      page.querySelectorAll('.sig-stage').forEach((st) => { st.style.background = bg; st.style.borderColor = dk ? bg : ''; st.classList.toggle('dark', dk); });
+      window.SIGMODES.paint(page);
+      page.querySelectorAll('.sig-none').forEach((x) => x.remove());
       page.querySelectorAll('img[data-sig]').forEach((im) => {
+        im.style.display = '';
         const src = `${dir}/${im.dataset.sig}-${mode}.svg`;
         im.dataset.ph = `${im.alt} · ${src}`;
         im.src = src;
       });
       page.querySelectorAll('a[data-sig-dl]').forEach((a) => {
         const file = `${a.dataset.sigDl}-${mode}.svg`;
-        a.href = `${dir}/${file}`; a.download = file;
-        const l = a.querySelector('[data-sig-dl-label]'); if (l) l.textContent = mode;
+        a.href = `${dir}/${file}`; a.download = file; a.classList.remove('disabled'); a.removeAttribute('aria-disabled');
+        const l = a.querySelector('[data-sig-dl-label]'); if (l) l.textContent = window.SIGMODES.label(mode).toLowerCase();
       });
       return;
     }

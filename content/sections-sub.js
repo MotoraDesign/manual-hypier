@@ -104,7 +104,7 @@
   const renderMae = (lv) => {
     const dir = B.signaturesDir || 'assets/logos/assinaturas';
     const main = (B.signatures && B.signatures[0] && B.signatures[0].id) || 'horizontal';
-    const logo = `<img src="${dir}/${main}-colorida.svg" alt="${B.name}" onerror="this.outerHTML=window.SUB.ph('${B.name}', false)">`;
+    const logo = `<img src="${dir}/${main}-principal.svg" alt="${B.name}" onerror="this.outerHTML=window.SUB.ph('${B.name}', false)">`;
     const under = LEVELS.filter((l) => l.n > 1);
     return `<div class="flow">
       ${window.SUB.hero(lv, logo)}

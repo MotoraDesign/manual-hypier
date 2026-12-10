@@ -51,22 +51,22 @@ assets/
 
 | Arquivo | O que é | Onde aparece |
 |---|---|---|
-| `logo-principal.svg` | assinatura principal, colorida | menu lateral, capa |
+| `logo-principal.svg` | assinatura principal | menu lateral, capa |
 | `logo-simplificada.svg` | versão reduzida | capa e Assinaturas |
 | `logo-negativo.svg` | principal em branco | fundos escuros |
 | `simbolo.svg` | só o símbolo | ícone da aba do navegador |
 
 ### Assinaturas · `assets/logos/assinaturas/`
 
-Cada versão da assinatura tem **3 arquivos**: colorida, positivo (100% preto) e negativo (100% branco).
+Cada versão da assinatura tem **3 arquivos**: principal (a versão oficial da marca), positivo (100% preto) e negativo (100% branco).
 
 | Versão | Arquivos |
 |---|---|
-| Horizontal | `horizontal-colorida.svg` · `horizontal-positivo.svg` · `horizontal-negativo.svg` |
-| Horizontal com tagline | `horizontal-tagline-colorida.svg` · `horizontal-tagline-positivo.svg` · `horizontal-tagline-negativo.svg` |
-| Vertical | `vertical-colorida.svg` · `vertical-positivo.svg` · `vertical-negativo.svg` |
-| Vertical com tagline | `vertical-tagline-colorida.svg` · `vertical-tagline-positivo.svg` · `vertical-tagline-negativo.svg` |
-| Símbolo | `simbolo-colorida.svg` · `simbolo-positivo.svg` · `simbolo-negativo.svg` |
+| Horizontal | `horizontal-principal.svg` · `horizontal-positivo.svg` · `horizontal-negativo.svg` |
+| Horizontal com tagline | `horizontal-tagline-principal.svg` · `horizontal-tagline-positivo.svg` · `horizontal-tagline-negativo.svg` |
+| Vertical | `vertical-principal.svg` · `vertical-positivo.svg` · `vertical-negativo.svg` |
+| Vertical com tagline | `vertical-tagline-principal.svg` · `vertical-tagline-positivo.svg` · `vertical-tagline-negativo.svg` |
+| Símbolo | `simbolo-principal.svg` · `simbolo-positivo.svg` · `simbolo-negativo.svg` |
 
 ### Pacotes de download · `assets/logos/assinaturas/pacotes/`
 
@@ -264,7 +264,7 @@ Textos de posicionamento, cultura, personalidade etc. **não** precisam de ficha
 - [ ] Todos os nomes de arquivo sem acento, sem espaço e em minúsculas
 - [ ] Logos e diagramas em SVG, com contornos convertidos
 - [ ] Fotos em JPG, até 2.000 px e 500 KB
-- [ ] As 3 cores de cada assinatura (colorida, positivo, negativo)
+- [ ] As 3 cores de cada assinatura (principal, positivo, negativo)
 - [ ] Pacotes `.zip` de download, um por versão e formato
 - [ ] Fontes: `.zip` + licença (+ `.woff2` para exibir no manual)
 - [ ] Ficha de dados preenchida e passada para o `brand.js`

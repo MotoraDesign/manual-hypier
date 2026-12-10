@@ -194,7 +194,7 @@ window.BRAND = {
   },
 
   /* ---- assinaturas (Expressão visual → Assinaturas) ----
-     Cada uma tem 3 arquivos em signaturesDir: <id>-colorida.svg, <id>-positivo.svg, <id>-negativo.svg.
+     Cada uma tem 3 arquivos em signaturesDir: <id>-principal.svg, <id>-positivo.svg, <id>-negativo.svg.
      Remova as que a marca não tiver. A primeira é exibida em destaque.
      Em "use", {marca} é trocado automaticamente pelo nome da marca.
      Opcionais: minPrint (mm) e minDigital (px) → Redução; alignBad: 1 → Alinhamento com só 1 exemplo indevido. */

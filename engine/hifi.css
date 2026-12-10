@@ -459,3 +459,12 @@ body.adm [data-sort].adm-drop{ outline:2px dashed var(--accent); outline-offset:
 
 /* fotos de exemplo "certo": contorno verde (par didático com os cards ✕ do Evite) */
 .pics-ok .box{ border:1.5px solid color-mix(in oklch, var(--ok) 65%, var(--line)); }
+
+/* assinaturas: logo nunca recebe canto arredondado (cortava as pontas do desenho) */
+.box .sig-stage img, .box .logo-stage img{ border-radius:0; }
+.sig-none{ font-size:13px; line-height:1.5; color:var(--ink-faint); text-align:center; max-width:260px; }
+.sig-stage.dark .sig-none{ color:rgba(255,255,255,.7); }
+.btn.disabled{ opacity:.4; pointer-events:none; }
+.adm-sigbg{ display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-soft); flex-wrap:wrap; }
+.adm-sigbg input[type=color]{ width:40px; height:30px; padding:2px; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
+.adm-sigbg button{ font:inherit; font-size:12px; padding:5px 10px; border-radius:999px; border:1px solid currentColor; background:transparent; color:inherit; cursor:pointer; }
