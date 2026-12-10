@@ -438,3 +438,9 @@ body.adm [data-opt].opt-off{ display:block; opacity:.4; }
 .panel > .adm-added:not(:empty){ margin-top:18px; }
 body.adm .adm-added [data-ph]:empty{ min-height:1.4em; }
 body.adm .adm-added [data-ph]:empty::before{ content:attr(data-ph); opacity:.4; }
+
+/* modais: nunca maiores que a tela (rola dentro) */
+.adm-card{ max-height:calc(100vh - 40px); overflow:auto; }
+/* módulos: checkbox ao lado do nome (o .adm-card label empilhava em coluna) */
+.adm-mods label{ flex-direction:row; text-align:left; }
+.adm-mods input[type=checkbox]{ padding:0; width:auto; flex:none; margin:0; }
