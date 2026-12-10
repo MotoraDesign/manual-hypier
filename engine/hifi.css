@@ -456,3 +456,6 @@ body.adm .adm-added [data-ph]:empty::before{ content:attr(data-ph); opacity:.4; 
 body.adm [data-sitem]{ cursor:grab; }
 body.adm .adm-dragging{ opacity:.35; }
 body.adm [data-sort].adm-drop{ outline:2px dashed var(--accent); outline-offset:6px; border-radius:var(--radius); min-height:120px; }
+
+/* fotos de exemplo "certo": contorno verde (par didático com os cards ✕ do Evite) */
+.pics-ok .box{ border:1.5px solid color-mix(in oklch, var(--ok) 65%, var(--line)); }

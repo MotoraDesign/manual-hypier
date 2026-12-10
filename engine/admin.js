@@ -610,7 +610,11 @@
     if (cur.ok) sha = (await cur.json()).sha;
     else if (cur.status !== 404) throw new Error(`GitHub ${cur.status}: verifique repositório e token.`);
     const r = await fetch(url, { method: 'PUT', headers: h, body: JSON.stringify({ message: body.message, content: body.content, branch: g.branch || 'main', sha }) });
-    if (!r.ok) throw new Error(`GitHub ${r.status}: ${(await r.json().catch(() => ({}))).message || 'falha ao gravar'}`);
+    if (!r.ok) {
+      const raw = await r.text().catch(() => ''); let msg = ''; try { msg = JSON.parse(raw).message || ''; } catch (e) { msg = raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160); }
+      console.error('[manual] falha ao gravar', path, r.status, r.headers.get('x-github-request-id'), raw.slice(0, 500));
+      throw new Error(`GitHub ${r.status}: ${msg || 'falha ao gravar'} · arquivo ${path} · ${Math.round(body.content.length / 1024)} KB · id ${r.headers.get('x-github-request-id') || '-'}`);
+    }
   }
   const b64 = (s) => btoa(unescape(encodeURIComponent(s)));
   async function publish(btn) {

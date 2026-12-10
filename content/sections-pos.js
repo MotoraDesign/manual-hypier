@@ -400,7 +400,7 @@
             <div class="flow">${T.lbl('Estilo de composição')}<div class="copytext">${li(est)}</div></div>
           </div>
           ${T.lbl('Exemplos')}
-          ${T.pics('exemplos', [1, 2, 3].map((i) => ({ src: `assets/fotos/direcao/${ci + 1}-exemplo-0${i}.jpg`, alt: `${t} · exemplo ${i}` })))}
+          ${T.pics('exemplos', [1, 2, 3].map((i) => ({ src: `assets/fotos/direcao/${ci + 1}-exemplo-0${i}.jpg`, alt: `${t} · exemplo ${i}` })), 300, 3, 'ok')}
           ${T.lbl('Evite')}
           ${T.avoid(ev.map((x, i) => ({ src: `assets/fotos/direcao/${ci + 1}-evitar-0${i + 1}.jpg`, text: x })))}
         </div>`).join('')}
