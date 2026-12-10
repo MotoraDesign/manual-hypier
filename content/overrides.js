@@ -40,5 +40,22 @@ window.OVERRIDES = {
   "pos-cliente|assets/fotos/cliente/primario-universo-02.jpg": {
    "pos": "51% 18%"
   }
+ },
+ "sort": {
+  "pos-imagens|evitar": [
+   [
+    "assets/fotos/direcao/1-evitar-01.jpg",
+    "assets/fotos/direcao/1-evitar-03.jpg",
+    "assets/fotos/direcao/1-evitar-04.jpg"
+   ],
+   [
+    "assets/fotos/direcao/2-evitar-01.jpg",
+    "assets/fotos/direcao/1-evitar-02.jpg",
+    "assets/fotos/direcao/2-evitar-02.jpg",
+    "assets/fotos/direcao/2-evitar-03.jpg",
+    "assets/fotos/direcao/2-evitar-04.jpg",
+    "assets/fotos/direcao/2-evitar-05.jpg"
+   ]
+  ]
  }
 };
