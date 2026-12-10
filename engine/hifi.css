@@ -49,7 +49,8 @@
 .box img{ border-radius:12px; }
 .box.flush img{ border-radius:0; }
 .lbl{ font-family:var(--font-text); font-weight:600; font-size:11px; letter-spacing:.3px; text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
-.copytext{ margin:0; font-family:var(--font-text); font-size:17px; line-height:1.6; color:var(--ink); text-wrap:pretty; }
+/* texto corrido 15px x destaque (lead) 20px: contraste de hierarquia */
+.copytext{ margin:0; font-family:var(--font-text); font-size:15px; line-height:1.65; color:var(--ink); text-wrap:pretty; }
 .copytext + .copytext{ margin-top:12px; }
 .copytext.lead{ font-size:20px; line-height:1.5; }
 .copytext b{ font-weight:700; }

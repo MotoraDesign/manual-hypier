@@ -305,7 +305,7 @@
               ${arq.map(([n, x, y]) => `<span class="am-dot" style="left:${x}%; top:${y}%"><i></i>${n}</span>`).join('')}
             </div>
           </div>
-          <div class="grid cols-2">${arq.map(([n, , , a, b]) => `<div class="box flow">${T.lbl(n)}${T.lead(a)}${T.body(b)}</div>`).join('')}</div>
+          <div class="grid cols-2">${arq.map(([n, , , a, b]) => `<div class="box flow">${T.lbl(n)}${T.body(a)}${T.lead(b)}</div>`).join('')}</div>
         </div>`;
       },
     },
