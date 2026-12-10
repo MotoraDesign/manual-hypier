@@ -1,0 +1,7 @@
+Personalidade → Direção de imagens. Substitua mantendo os nomes (JPG, < 1 MB, sem acento).
+
+<n>-exemplo-01.jpg, 02, 03 ... fotos de exemplo da categoria <n>. Aparecem em grade de altura fixa (recorte automático; ajuste com Enquadrar no modo edição).
+<n>-evitar-01.jpg, 02 ...... uma imagem para cada item de "Evite", NA MESMA ORDEM da lista de texto (o 1º texto usa a 01, o 2º a 02...).
+
+<n> = ordem da categoria na página (1 = primeira, 2 = segunda...).
+Imagem faltando? O manual mostra um aviso com o nome esperado do arquivo.

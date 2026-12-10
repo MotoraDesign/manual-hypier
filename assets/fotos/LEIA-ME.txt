@@ -4,7 +4,7 @@ conceito-destaque.jpg .. Construção → Conceito (logo aplicado, 1600×900)
 cliente/ ............... Estratégia → Cliente ideal (persona + 2 do universo, por público)
 persona.jpg ............ Personalidade → Brand persona (foto grande do trio)
 persona-universo-01..02.jpg  Personalidade → Brand persona (2 menores: universo da persona)
-foto-01..06.jpg ........ Personalidade → Direção de imagens
+direcao/ .............. Personalidade → Direção de imagens (exemplos e 'evite' por categoria; ver LEIA-ME da pasta)
 tratamento-01..02.jpg .. Layouts → Uso de imagens
 dress-code/ ............ Cultura → Dress code
 arquitetura/ ........... Experiência → Direcionamento arquitetônico
