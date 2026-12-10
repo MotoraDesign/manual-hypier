@@ -6,13 +6,7 @@ window.OVERRIDES = {
  "images": {},
  "removed": [],
  "added": {
-  "pos-tomdevoz": [
-   {
-    "id": 1796917066660,
-    "type": "text",
-    "html": "Teste novo bloco de texto<br><br>"
-   }
-  ]
+  "pos-tomdevoz": []
  },
  "dtrees": {},
  "positions": {},
@@ -32,6 +26,8 @@ window.OVERRIDES = {
   "pos-territorio",
   "nivel-1",
   "nivel-2",
-  "nivel-3"
+  "nivel-3",
+  "opt:grafias",
+  "opt:hashtags"
  ]
 };
