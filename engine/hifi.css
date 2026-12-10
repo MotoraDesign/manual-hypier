@@ -451,3 +451,8 @@ body.adm .adm-added [data-ph]:empty::before{ content:attr(data-ph); opacity:.4; 
 .adm-frame{ position:relative; border-radius:12px; overflow:hidden; cursor:crosshair; touch-action:none; user-select:none; }
 .adm-focus{ position:absolute; width:22px; height:22px; margin:-11px 0 0 -11px; border:2px solid #fff; border-radius:50%; box-shadow:0 0 0 2px rgba(0,0,0,.45); pointer-events:none; }
 
+
+/* arrastar para reordenar imagens (modo edição) */
+body.adm [data-sitem]{ cursor:grab; }
+body.adm .adm-dragging{ opacity:.35; }
+body.adm [data-sort].adm-drop{ outline:2px dashed var(--accent); outline-offset:6px; border-radius:var(--radius); min-height:120px; }

@@ -202,8 +202,10 @@
       `<div class="box flush"><img src="${src}" alt="${alt || ''}" data-ph="${(alt || 'imagem')} · ${src}" style="width:100%; height:${h}px; object-fit:cover;${pos ? ` object-position:${pos};` : ''} display:block" onerror="T.__missing(this, ${h})"></div>`,
     /* trio: 1 imagem grande + 2 menores empilhadas ao lado. items = [{ src, alt, pos? }] (3 itens) */
     trio: (items, h = 200) => `<div class="trio">${items.map((it, i) => T.pic(it.src, it.alt, i ? h : h * 2 + 24, it.pos)).join('')}</div>`,
+    /* grade de fotos reordenável no modo edição (arrastar). list = [{ src, alt }]; mesmo group = pode trocar de bloco */
+    pics: (group, list, h = 300, cols = 3) => `<div class="grid cols-${cols}" data-sort="${group}">${list.map((it) => `<div data-sitem="${it.src}">${T.pic(it.src, it.alt, h)}</div>`).join('')}</div>`,
     /* o que evitar: card ✕ com imagem + texto. items = [{ src, text }]; a imagem i corresponde ao texto i */
-    avoid: (items, cols = 3) => `<div class="grid cols-${cols}">${items.map((it) => `<div class="dd no flow"><div class="hd"><span class="badge">✕</span></div>${T.pic(it.src, it.text.replace(/<[^>]+>/g, ''), 220)}${T.hint(it.text)}</div>`).join('')}</div>`,
+    avoid: (items, cols = 3, group = 'evitar') => `<div class="grid cols-${cols}" data-sort="${group}">${items.map((it) => `<div class="dd no flow" data-sitem="${it.src}"><div class="hd"><span class="badge">✕</span></div>${T.pic(it.src, it.text.replace(/<[^>]+>/g, ''), 220)}${T.hint(it.text)}</div>`).join('')}</div>`,
     /* carrossel: imagem grande com setas + miniaturas. items = [{ src, cap }] */
     carousel(items, h = 520) {
       const ph = (src) => `<div class="car-ph">imagem · ${src}</div>`;

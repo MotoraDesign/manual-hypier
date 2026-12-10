@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   const B = window.BRAND || {}, CFG = B.admin || {};
-  const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [], frames: {} }, window.OVERRIDES || {});
+  const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [], frames: {}, sort: {} }, window.OVERRIDES || {});
   const KEY = 'manual-admin:' + (B.name || 'marca');
   const TEXT_SEL = '.copytext, .lbl, .dd-t, .hint, .quote, .sb-txt, li, .lvl-title, .lvl-eyebrow, figcaption, .hc-tt, .hc-sb, .hero-line, .hero-intro, .dt-q, h2, h3';
   const BLOCK_SEL = '.box, figure, .slogan-banner';
@@ -46,7 +46,7 @@
   } catch (e) {}
   const isAdmin = store.on;
   let D = isAdmin ? (store.draft || clone(PUB)) : PUB;
-  D.dtrees = D.dtrees || {}; D.positions = D.positions || {}; D.colors = D.colors || {}; D.modulesOff = D.modulesOff || []; D.frames = D.frames || {};
+  D.dtrees = D.dtrees || {}; D.positions = D.positions || {}; D.colors = D.colors || {}; D.modulesOff = D.modulesOff || []; D.frames = D.frames || {}; D.sort = D.sort || {};
   if (window.MODULES) window.MODULES.set(D.modulesOff);
 
   /* ---------- chaves estáveis por ordem no DOM de cada painel ---------- */
@@ -70,6 +70,22 @@
     /* bloco de texto com hierarquia: título (lbl), destaque (lead) e texto. Campos vazios não aparecem para o visitante. */
     const f = (name, tag, cls, ph) => (isAdmin || it[name]) ? `<${tag} class="${cls}" data-kt="${k}|${name}" data-ph="${ph}">${it[name] || ''}</${tag}>` : '';
     return `<div class="box flow" data-added="${k}">${f('label', 'div', 'lbl', 'Título (opcional)')}${f('lead', 'p', 'copytext lead', 'Destaque (opcional)')}<p class="copytext" data-kt="${k}" data-ph="Texto">${it.html || ''}</p></div>`;
+  }
+  /* ---------- ordem das imagens (arrastar no modo edição) ----------
+     D.sort['<página>|<grupo>'] = [[itens do 1º bloco], [itens do 2º bloco]…]; item = data-sitem (arquivo original) */
+  const sortGroups = (p) => { const g = {}; p.querySelectorAll('[data-sort]').forEach((c) => (g[c.dataset.sort] = g[c.dataset.sort] || []).push(c)); return g; };
+  function applySort() {
+    document.querySelectorAll('#panels > .panel').forEach((p) => {
+      Object.entries(sortGroups(p)).forEach(([grp, conts]) => {
+        const saved = D.sort[`${p.dataset.id}|${grp}`]; if (!saved) return;
+        const all = {}; conts.forEach((c) => c.querySelectorAll(':scope > [data-sitem]').forEach((it) => { all[it.dataset.sitem] = it; }));
+        saved.forEach((list, i) => { const c = conts[i]; if (c) list.forEach((k) => { if (all[k]) c.appendChild(all[k]); }); });
+      });
+    });
+  }
+  function saveSort(p, grp) {
+    const conts = sortGroups(p)[grp] || [];
+    commit((d) => { d.sort[`${p.dataset.id}|${grp}`] = conts.map((c) => [...c.querySelectorAll(':scope > [data-sitem]')].map((it) => it.dataset.sitem)); });
   }
   function apply() {
     index();
@@ -95,6 +111,7 @@
       if (isAdmin) addTools(p);
     });
     document.querySelectorAll('[data-dt]').forEach((box) => { const def = D.dtrees[dtKey(box)]; if (def) dtRefresh(box, def); });
+    applySort();
     recolor();
     /* matriz de arquétipos: posição (x/y em %) e nome de cada ponto */
     document.querySelectorAll('#panels > .panel').forEach((p) => p.querySelectorAll('.arqmap').forEach((m, mi) => m.querySelectorAll('.am-dot').forEach((dot, di) => {
@@ -216,6 +233,24 @@
      A PARTIR DAQUI: só no modo edição
      ============================================================ */
   document.body.classList.add('adm');
+  (function dragSort() {
+    let drag = null;
+    const prep = () => document.querySelectorAll('#panels [data-sitem]').forEach((it) => { it.draggable = true; it.querySelectorAll('img').forEach((im) => { im.draggable = false; }); });
+    prep(); new MutationObserver(prep).observe(document.getElementById('panels'), { childList: true, subtree: true });
+    document.addEventListener('dragstart', (e) => { const it = e.target.closest && e.target.closest('[data-sitem]'); if (!it) return; drag = it; it.classList.add('adm-dragging'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', it.dataset.sitem); } catch (x) {} });
+    document.addEventListener('dragend', () => { if (drag) drag.classList.remove('adm-dragging'); document.querySelectorAll('.adm-drop').forEach((x) => x.classList.remove('adm-drop')); drag = null; });
+    const ok = (c) => c && drag && c.dataset.sort === drag.parentElement.dataset.sort && c.closest('.panel') === drag.closest('.panel');
+    document.addEventListener('dragover', (e) => {
+      if (!drag) return;
+      const c = e.target.closest && e.target.closest('[data-sort]'); if (!ok(c)) return;
+      e.preventDefault();
+      const over = e.target.closest('[data-sitem]');
+      if (over && over !== drag && over.parentElement === c) { const r = over.getBoundingClientRect(); const after = (e.clientX - r.left) > r.width / 2; c.insertBefore(drag, after ? over.nextSibling : over); }
+      else if (!over) c.appendChild(drag);
+      document.querySelectorAll('.adm-drop').forEach((x) => x !== c && x.classList.remove('adm-drop')); c.classList.add('adm-drop');
+    });
+    document.addEventListener('drop', (e) => { if (!drag) return; e.preventDefault(); const c = drag.parentElement; saveSort(c.closest('.panel'), c.dataset.sort); });
+  })();
   const commit = (fn) => {
     const h = store.hist; h.push(JSON.stringify(D)); store.hist = h;
     fn(D); store.draft = D; bar();
@@ -230,6 +265,7 @@
       modules: JSON.stringify([...(d.modulesOff || [])].sort()) === JSON.stringify([...(p.modulesOff || [])].sort()) ? 0 : 1,
       colors: Object.keys(Object.assign({}, d.colors, p.colors || {})).filter((k) => JSON.stringify(d.colors[k]) !== JSON.stringify((p.colors || {})[k])).length,
       positions: Object.keys(Object.assign({}, d.positions, p.positions || {})).filter((k) => JSON.stringify(d.positions[k]) !== JSON.stringify((p.positions || {})[k])).length,
+      sort: JSON.stringify(d.sort || {}) === JSON.stringify(p.sort || {}) ? 0 : Object.keys(Object.assign({}, d.sort, p.sort || {})).filter((k) => JSON.stringify(d.sort[k]) !== JSON.stringify((p.sort || {})[k])).length,
       frames: Object.keys(Object.assign({}, d.frames, p.frames || {})).filter((k) => JSON.stringify(d.frames[k]) !== JSON.stringify((p.frames || {})[k])).length,
       trees: Object.keys(Object.assign({}, d.dtrees, p.dtrees || {})).filter((k) => JSON.stringify(d.dtrees[k]) !== JSON.stringify((p.dtrees || {})[k])).length,
     };
@@ -240,7 +276,7 @@
   B_.className = 'adm-bar';
   document.body.appendChild(B_);
   function bar() {
-    const c = changes(), total = c.texts + c.images + c.removed + c.added + c.trees + c.positions + c.colors + c.modules + c.frames;
+    const c = changes(), total = c.texts + c.images + c.removed + c.added + c.trees + c.positions + c.colors + c.modules + c.frames + c.sort;
     B_.innerHTML = `
       <span class="adm-st"><b>Modo edição</b> · ${total ? `rascunho com ${total} alteração(ões) não publicada(s)` : 'sem alterações pendentes'}</span>
       <span class="adm-actions">
@@ -624,7 +660,7 @@
     if (a === 'review') {
       const c = changes();
       const m = modal(`<h3>Revisar alterações</h3>
-        <ul class="adm-sum"><li>Textos alterados: <b>${c.texts}</b></li><li>Imagens trocadas: <b>${c.images}</b></li><li>Imagens reenquadradas: <b>${c.frames}</b></li><li>Itens removidos ou restaurados: <b>${c.removed}</b></li><li>Blocos adicionados: <b>${c.added}</b></li><li>Árvores de decisão alteradas: <b>${c.trees}</b></li><li>Pontos da matriz movidos: <b>${c.positions}</b></li><li>Cores alteradas: <b>${c.colors}</b></li><li>Módulos do projeto alterados: <b>${c.modules ? 'sim' : 'não'}</b></li></ul>
+        <ul class="adm-sum"><li>Textos alterados: <b>${c.texts}</b></li><li>Imagens trocadas: <b>${c.images}</b></li><li>Imagens reenquadradas: <b>${c.frames}</b></li><li>Imagens reordenadas: <b>${c.sort}</b></li><li>Itens removidos ou restaurados: <b>${c.removed}</b></li><li>Blocos adicionados: <b>${c.added}</b></li><li>Árvores de decisão alteradas: <b>${c.trees}</b></li><li>Pontos da matriz movidos: <b>${c.positions}</b></li><li>Cores alteradas: <b>${c.colors}</b></li><li>Módulos do projeto alterados: <b>${c.modules ? 'sim' : 'não'}</b></li></ul>
         <p class="hint">Publicar grava as alterações no repositório${store.gh.repo ? ` <b>${esc(store.gh.repo)}</b>` : ''} e elas ficam visíveis para todos.</p>
         <div class="adm-row"><button type="button" data-close>Continuar editando</button><button type="button" class="pri" data-pub>Publicar</button></div>`);
       m.querySelector('[data-pub]').addEventListener('click', (ev) => publish(ev.target));

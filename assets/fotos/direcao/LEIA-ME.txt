@@ -5,3 +5,5 @@ Personalidade → Direção de imagens. Substitua mantendo os nomes (JPG, < 1 MB
 
 <n> = ordem da categoria na página (1 = primeira, 2 = segunda...).
 Imagem faltando? O manual mostra um aviso com o nome esperado do arquivo.
+
+No modo edição dá para arrastar imagens para reordenar ou trocar de bloco (o texto do 'evite' vai junto). O nome do arquivo continua o original.
