@@ -1,6 +1,6 @@
 Fotos da marca (JPG, ~1600px, < 1 MB, sem acento). Os arquivos atuais são PLACEHOLDERS — substitua mantendo os nomes.
 
-conceito-destaque.jpg .. Construção → Conceito (logo aplicado, 1600×900)
+conceito-destaque.jpg .. Construção → Conceito (logo aplicado) · 1920×1080 px (16:9). Aparece inteira, sem corte, em qualquer tela
 cliente/ ............... Estratégia → Cliente ideal (persona + 2 do universo, por público)
 persona.jpg ............ Personalidade → Brand persona (foto grande do trio)
 persona-universo-01..02.jpg  Personalidade → Brand persona (2 menores: universo da persona)

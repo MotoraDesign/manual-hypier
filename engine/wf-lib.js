@@ -198,8 +198,11 @@
     },
     /* imagem sem legenda (diagramas, exemplos, peças) */
     /* pos (opcional) = enquadramento do recorte, ex.: 'center 30%' ou 'center top' */
-    pic: (src, alt, h = 200, pos) =>
-      `<div class="box flush"><img src="${src}" alt="${alt || ''}" data-ph="${(alt || 'imagem')} · ${src}" style="width:100%; height:${h}px; object-fit:cover;${pos ? ` object-position:${pos};` : ''} display:block" onerror="T.__missing(this, ${h})"></div>`,
+    /* h = altura em px OU proporção ('16/9'): com proporção a imagem acompanha a largura e não corta se o arquivo tiver o mesmo formato */
+    pic: (src, alt, h = 200, pos) => {
+      const r = typeof h === 'string' && h.includes('/');
+      return `<div class="box flush"><img src="${src}" alt="${alt || ''}" data-ph="${(alt || 'imagem')} · ${src}" style="width:100%; ${r ? `aspect-ratio:${h}; height:auto` : `height:${h}px`}; object-fit:cover;${pos ? ` object-position:${pos};` : ''} display:block" onerror="T.__missing(this, ${r ? 320 : h})"></div>`;
+    },
     /* trio: 1 imagem grande + 2 menores empilhadas ao lado. items = [{ src, alt, pos? }] (3 itens) */
     trio: (items, h = 200) => `<div class="trio">${items.map((it, i) => T.pic(it.src, it.alt, i ? h : h * 2 + 24, it.pos)).join('')}</div>`,
     /* grade de fotos reordenável no modo edição (arrastar). list = [{ src, alt }]; mesmo group = pode trocar de bloco */

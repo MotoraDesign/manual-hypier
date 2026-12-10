@@ -42,7 +42,7 @@
       crumb: 'Construção', title: 'Conceito',
       sub: 'O que o logotipo representa e o que a identidade comunica.',
       render: () => `<div class="flow">
-        ${T.pic('assets/fotos/conceito-destaque.jpg', 'logo aplicado · imagem de destaque', 460)}
+        ${T.pic('assets/fotos/conceito-destaque.jpg', 'logo aplicado · imagem de destaque', '16/9')}
         <div class="box flow">
           ${T.lbl('O que o logotipo representa')}
           ${T.lead(`${P} O que o logotipo ${T.de()} representa e de onde vem a ideia.`)}
