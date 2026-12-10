@@ -203,7 +203,7 @@
     /* trio: 1 imagem grande + 2 menores empilhadas ao lado. items = [{ src, alt, pos? }] (3 itens) */
     trio: (items, h = 200) => `<div class="trio">${items.map((it, i) => T.pic(it.src, it.alt, i ? h : h * 2 + 24, it.pos)).join('')}</div>`,
     /* o que evitar: card ✕ com imagem + texto. items = [{ src, text }]; a imagem i corresponde ao texto i */
-    avoid: (items, cols = 3) => `<div class="grid cols-${cols}">${items.map((it) => `<div class="dd no flow"><div class="hd"><span class="badge">✕</span></div>${T.pic(it.src, it.text.replace(/<[^>]+>/g, ''), 220)}<p class="copytext">${it.text}</p></div>`).join('')}</div>`,
+    avoid: (items, cols = 3) => `<div class="grid cols-${cols}">${items.map((it) => `<div class="dd no flow"><div class="hd"><span class="badge">✕</span></div>${T.pic(it.src, it.text.replace(/<[^>]+>/g, ''), 220)}${T.hint(it.text)}</div>`).join('')}</div>`,
     /* carrossel: imagem grande com setas + miniaturas. items = [{ src, cap }] */
     carousel(items, h = 520) {
       const ph = (src) => `<div class="car-ph">imagem · ${src}</div>`;
