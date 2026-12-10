@@ -29,5 +29,16 @@ window.OVERRIDES = {
   "nivel-3",
   "opt:grafias",
   "opt:hashtags"
- ]
+ ],
+ "frames": {
+  "pos-cliente|assets/fotos/cliente/primario-persona.jpg": {
+   "pos": "39% 41%"
+  },
+  "pos-cliente|assets/fotos/cliente/primario-universo-01.jpg": {
+   "pos": "40% 62%"
+  },
+  "pos-cliente|assets/fotos/cliente/primario-universo-02.jpg": {
+   "pos": "51% 18%"
+  }
+ }
 };
