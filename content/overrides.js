@@ -57,5 +57,9 @@ window.OVERRIDES = {
     "assets/fotos/direcao/2-evitar-05.jpg"
    ]
   ]
+ },
+ "sigbg": {
+  "principal": "#000000",
+  "roxo": "#FBFFFF"
  }
 };
