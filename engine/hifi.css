@@ -444,3 +444,8 @@ body.adm .adm-added [data-ph]:empty::before{ content:attr(data-ph); opacity:.4; 
 /* módulos: checkbox ao lado do nome (o .adm-card label empilhava em coluna) */
 .adm-mods label{ flex-direction:row; text-align:left; }
 .adm-mods input[type=checkbox]{ padding:0; width:auto; flex:none; margin:0; }
+
+/* enquadrar imagem (modo edição) */
+.adm-ratios{ display:flex; flex-wrap:wrap; gap:6px; }
+.adm-frame{ position:relative; border-radius:12px; overflow:hidden; cursor:crosshair; touch-action:none; user-select:none; }
+.adm-focus{ position:absolute; width:22px; height:22px; margin:-11px 0 0 -11px; border:2px solid #fff; border-radius:50%; box-shadow:0 0 0 2px rgba(0,0,0,.45); pointer-events:none; }

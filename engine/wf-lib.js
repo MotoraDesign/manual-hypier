@@ -31,7 +31,7 @@
     de: () => { const B = window.BRAND || {}; return ({ a: 'da ', o: 'do ' }[B.article] || 'de ') + B.name; },
     /* bloco opcional: pode ser ocultado em "Módulos do projeto" (fica salvo como opt:<id>) */
     opt(id, label, html) {
-      (T.__opts = T.__opts || []).push({ id, label, page: T.__sec ? T.__sec.label : '' });
+      (T.__opts = T.__opts || []).push({ id, label, page: T.__sec ? T.__sec.label : '', sec: T.__sec ? T.__sec.id : '' });
       return `<div data-opt="${id}">${html}</div>`;
     },
     tag: (t, muted) => `<span class="part-tag${muted ? ' muted' : ''}">${t}</span>`,

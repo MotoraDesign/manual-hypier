@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   const B = window.BRAND || {}, CFG = B.admin || {};
-  const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [] }, window.OVERRIDES || {});
+  const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [], frames: {} }, window.OVERRIDES || {});
   const KEY = 'manual-admin:' + (B.name || 'marca');
   const TEXT_SEL = '.copytext, .lbl, .dd-t, .hint, .quote, .sb-txt, li, .lvl-title, .lvl-eyebrow, figcaption, .hc-tt, .hc-sb, .hero-line, .hero-intro, .dt-q, h2, h3';
   const BLOCK_SEL = '.box, figure, .slogan-banner';
@@ -46,7 +46,7 @@
   } catch (e) {}
   const isAdmin = store.on;
   let D = isAdmin ? (store.draft || clone(PUB)) : PUB;
-  D.dtrees = D.dtrees || {}; D.positions = D.positions || {}; D.colors = D.colors || {}; D.modulesOff = D.modulesOff || [];
+  D.dtrees = D.dtrees || {}; D.positions = D.positions || {}; D.colors = D.colors || {}; D.modulesOff = D.modulesOff || []; D.frames = D.frames || {};
   if (window.MODULES) window.MODULES.set(D.modulesOff);
 
   /* ---------- chaves estáveis por ordem no DOM de cada painel ---------- */
@@ -66,7 +66,7 @@
   /* ---------- aplica overrides (todos os visitantes) ---------- */
   function addedHTML(sid, it) {
     const k = `add|${sid}|${it.id}`;
-    if (it.type === 'image') return `<div class="box flush" data-added="${k}"><img src="${esc(it.src)}" alt="" data-orig="${k}" style="width:100%; display:block"></div>`;
+    if (it.type === 'image') return `<div class="box flush" data-added="${k}"><img src="${esc(it.src)}" alt="" data-orig="${k}" style="width:100%; display:block${it.ratio ? `; aspect-ratio:${it.ratio}; object-fit:cover; object-position:${it.pos || '50% 50%'}` : ''}"></div>`;
     /* bloco de texto com hierarquia: título (lbl), destaque (lead) e texto. Campos vazios não aparecem para o visitante. */
     const f = (name, tag, cls, ph) => (isAdmin || it[name]) ? `<${tag} class="${cls}" data-kt="${k}|${name}" data-ph="${ph}">${it[name] || ''}</${tag}>` : '';
     return `<div class="box flow" data-added="${k}">${f('label', 'div', 'lbl', 'Título (opcional)')}${f('lead', 'p', 'copytext lead', 'Destaque (opcional)')}<p class="copytext" data-kt="${k}" data-ph="Texto">${it.html || ''}</p></div>`;
@@ -77,6 +77,11 @@
     document.querySelectorAll('img[data-orig]').forEach((img) => {
       const v = D.images[img.dataset.orig];
       if (v != null) { img.setAttribute('src', v); img.style.display = ''; img.removeAttribute('onerror'); }
+    });
+    document.querySelectorAll('#panels > .panel img[data-orig]').forEach((img) => {
+      const f = D.frames[`${img.closest('.panel').dataset.id}|${img.dataset.orig}`];
+      if (img.dataset.pos0 == null) img.dataset.pos0 = img.style.objectPosition || '';
+      if (f && f.pos) img.style.objectPosition = f.pos;
     });
     (D.removed || []).forEach((k) => {
       const el = document.querySelector(`[data-kb="${k}"], [data-kt="${k}"]`);
@@ -150,10 +155,13 @@
     const base = new Set(M.base()), off = new Set(M.off());
     const secs = M.sections(), groups = [];
     secs.forEach((s) => { const k = s.group || s.part; let g = groups.find((x) => x.k === k); if (!g) groups.push(g = { k, list: [] }); g.list.push(s); });
+    /* blocos opcionais entram logo depois do grupo da página onde aparecem */
+    const OPTS = M.optionals ? M.optionals() : [];
+    const optsOf = (g) => { const o = OPTS.filter((x) => g.list.some((s) => s.id === x.sec)); return o.length ? `<fieldset><legend>Blocos opcionais · ${esc(String(g.k).replace(/^\s*\d+\s*·\s*/, ''))}</legend>${o.map((x) => `<label><input type="checkbox" value="opt:${esc(x.id)}"${off.has('opt:' + x.id) ? '' : ' checked'}> ${esc(x.label)}${x.page ? ` <span class="hint" style="margin:0">· ${esc(x.page)}</span>` : ''}</label>`).join('')}</fieldset>` : ''; };
     const m = modal(`<h3>Módulos do projeto</h3>
       <p class="hint">Desmarque as seções que não fazem parte deste projeto. Elas ficam apagadas no menu e na capa, sem clique, com o aviso “Esse módulo ainda não faz parte do seu projeto”. No modo edição continuam abertas para você preencher antes de ativar.</p>
-      <div class="adm-mods">${groups.map((g) => `<fieldset><legend>${esc(String(g.k).replace(/^\s*\d+\s*·\s*/, ''))}</legend>${g.list.map((s) => `<label class="${base.has(s.id) ? 'lock' : ''}"><input type="checkbox" value="${esc(s.id)}"${off.has(s.id) ? '' : ' checked'}${base.has(s.id) ? ' disabled' : ''}> ${esc(s.label)}${base.has(s.id) ? ' <span class="hint" style="margin:0">(desativado no brand.js)</span>' : ''}</label>`).join('')}</fieldset>`).join('')}
-      ${M.optionals ? (() => { const o = M.optionals(); return o.length ? `<fieldset><legend>Blocos opcionais (somem da página)</legend>${o.map((x) => `<label><input type="checkbox" value="opt:${esc(x.id)}"${off.has('opt:' + x.id) ? '' : ' checked'}> ${esc(x.label)}${x.page ? ` <span class="hint" style="margin:0">· ${esc(x.page)}</span>` : ''}</label>`).join('')}</fieldset>` : ''; })() : ''}</div>
+      <div class="adm-mods">${groups.map((g) => `<fieldset><legend>${esc(String(g.k).replace(/^\s*\d+\s*·\s*/, ''))}</legend>${g.list.map((s) => `<label class="${base.has(s.id) ? 'lock' : ''}"><input type="checkbox" value="${esc(s.id)}"${off.has(s.id) ? '' : ' checked'}${base.has(s.id) ? ' disabled' : ''}> ${esc(s.label)}${base.has(s.id) ? ' <span class="hint" style="margin:0">(desativado no brand.js)</span>' : ''}</label>`).join('')}</fieldset>${optsOf(g)}`).join('')}
+</div>
       <div class="adm-row"><button type="button" data-close>Cancelar</button><button type="button" class="pri" data-save>Aplicar</button></div>`);
     m.querySelector('[data-save]').addEventListener('click', () => {
       const list = [...m.querySelectorAll('.adm-mods input:not(:disabled)')].filter((i) => !i.checked).map((i) => i.value);
@@ -222,6 +230,7 @@
       modules: JSON.stringify([...(d.modulesOff || [])].sort()) === JSON.stringify([...(p.modulesOff || [])].sort()) ? 0 : 1,
       colors: Object.keys(Object.assign({}, d.colors, p.colors || {})).filter((k) => JSON.stringify(d.colors[k]) !== JSON.stringify((p.colors || {})[k])).length,
       positions: Object.keys(Object.assign({}, d.positions, p.positions || {})).filter((k) => JSON.stringify(d.positions[k]) !== JSON.stringify((p.positions || {})[k])).length,
+      frames: Object.keys(Object.assign({}, d.frames, p.frames || {})).filter((k) => JSON.stringify(d.frames[k]) !== JSON.stringify((p.frames || {})[k])).length,
       trees: Object.keys(Object.assign({}, d.dtrees, p.dtrees || {})).filter((k) => JSON.stringify(d.dtrees[k]) !== JSON.stringify((p.dtrees || {})[k])).length,
     };
   };
@@ -231,7 +240,7 @@
   B_.className = 'adm-bar';
   document.body.appendChild(B_);
   function bar() {
-    const c = changes(), total = c.texts + c.images + c.removed + c.added + c.trees + c.positions + c.colors + c.modules;
+    const c = changes(), total = c.texts + c.images + c.removed + c.added + c.trees + c.positions + c.colors + c.modules + c.frames;
     B_.innerHTML = `
       <span class="adm-st"><b>Modo edição</b> · ${total ? `rascunho com ${total} alteração(ões) não publicada(s)` : 'sem alterações pendentes'}</span>
       <span class="adm-actions">
@@ -304,7 +313,7 @@
     F.innerHTML = el === col
       ? `<button type="button" data-f="color">Editar cor</button>`
       : img
-      ? `<button type="button" data-f="swap">Trocar imagem</button><button type="button" data-f="del">Remover</button>`
+      ? `${img.tagName === 'IMG' && (img.closest('.panel') || {}).dataset?.id?.startsWith('pos-') ? '<button type="button" data-f="frame">Enquadrar</button>' : ''}<button type="button" data-f="swap">Trocar imagem</button><button type="button" data-f="del">Remover</button>`
       : `<button type="button" data-f="del">Remover bloco</button>`;
     F.hidden = false;
   });
@@ -326,6 +335,7 @@
       F.hidden = true; target = null; return;
     }
     if (act === 'color') { colorEditor(el); F.hidden = true; target = null; return; }
+    if (act === 'frame') { frameEditor(el.tagName === 'IMG' ? el : el.querySelector('img')); F.hidden = true; target = null; return; }
     if (act === 'swap') {
       const src = await pick();
       let img = el.tagName === 'IMG' ? el : el.querySelector('img');
@@ -337,6 +347,56 @@
       else commit((d) => { d.images[orig] = src; });
     }
   });
+
+  /* ---------- enquadrar imagem adicionada: proporção + ponto de foco (não altera o arquivo) ---------- */
+  function frameEditor(img) {
+    if (!img) return;
+    const box = img.closest('[data-added]'), sid = img.closest('.panel').dataset.id;
+    let it = null, fkey = null, ratio, pos;
+    if (box) {
+      const id = box.dataset.added.split('|')[2];
+      it = (D.added[sid] || []).find((x) => String(x.id) === id); if (!it) return;
+      ratio = it.ratio || ''; pos = it.pos || '50% 50%';
+    } else {
+      fkey = `${sid}|${img.dataset.orig}`;
+      ratio = `${img.clientWidth || 4}/${img.clientHeight || 3}`;
+      pos = (D.frames[fkey] || {}).pos || getComputedStyle(img).objectPosition || '50% 50%';
+    }
+    const R = [['', 'Original'], ['16/9', '16:9'], ['3/2', '3:2'], ['4/3', '4:3'], ['1/1', '1:1'], ['4/5', '4:5'], ['21/9', 'Faixa 21:9']];
+    const m = modal(`<h3>Enquadrar imagem</h3>
+      <p class="hint">${box ? 'Escolha a proporção e clique' : 'Clique'} (ou arraste) na imagem para definir o ponto que fica no centro do recorte. O arquivo original não muda.</p>
+      ${box ? `<div class="adm-ratios">${R.map(([v, l]) => `<button type="button" data-r="${v}">${l}</button>`).join('')}</div>` : ''}
+      <div class="adm-frame"><img src="${esc(img.getAttribute('src'))}" alt="" draggable="false"><span class="adm-focus"></span></div>
+      <div class="adm-row">${box ? '' : '<button type="button" data-reset>Voltar ao padrão</button>'}<button type="button" data-close>Cancelar</button><button type="button" class="pri" data-save>Aplicar</button></div>`);
+    const fr = m.querySelector('.adm-frame'), im = fr.querySelector('img'), dot = fr.querySelector('.adm-focus');
+    const draw = () => {
+      m.querySelectorAll('[data-r]').forEach((b) => b.classList.toggle('pri', b.dataset.r === ratio));
+      im.style.cssText = ratio ? `width:100%; display:block; aspect-ratio:${ratio}; object-fit:cover; object-position:${pos}` : 'width:100%; display:block';
+      const [x, y] = pos.split(' '); dot.style.left = x; dot.style.top = y || x; dot.hidden = !ratio;
+    };
+    const rs = m.querySelector('.adm-ratios');
+    if (rs) rs.addEventListener('click', (e) => { if (e.target.dataset.r != null) { ratio = e.target.dataset.r; draw(); } });
+    let drag = false;
+    const setPos = (e) => { const r = fr.getBoundingClientRect(); const cx = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100)); const cy = Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100)); pos = `${Math.round(cx)}% ${Math.round(cy)}%`; draw(); };
+    fr.addEventListener('pointerdown', (e) => { if (!ratio) return; drag = true; fr.setPointerCapture(e.pointerId); setPos(e); });
+    fr.addEventListener('pointermove', (e) => { if (drag) setPos(e); });
+    fr.addEventListener('pointerup', () => { drag = false; });
+    const rb = m.querySelector('[data-reset]');
+    if (rb) rb.addEventListener('click', () => { commit((d) => { delete d.frames[fkey]; }); img.style.objectPosition = img.dataset.pos0 || ''; m.remove(); });
+    m.querySelector('[data-save]').addEventListener('click', () => {
+      if (box) {
+        const id = String(it.id);
+        commit((d) => { const x = (d.added[sid] || []).find((y) => String(y.id) === id); if (x) { if (ratio) { x.ratio = ratio; x.pos = pos; } else { delete x.ratio; delete x.pos; } } });
+        if (ratio) Object.assign(it, { ratio, pos }); else { delete it.ratio; delete it.pos; }
+        box.outerHTML = addedHTML(sid, it);
+      } else {
+        commit((d) => { d.frames[fkey] = { pos }; });
+        img.style.objectPosition = pos;
+      }
+      m.remove();
+    });
+    draw();
+  }
 
   /* ---------- adicionar blocos no fim de cada página ---------- */
   function addTools(p) {
@@ -564,7 +624,7 @@
     if (a === 'review') {
       const c = changes();
       const m = modal(`<h3>Revisar alterações</h3>
-        <ul class="adm-sum"><li>Textos alterados: <b>${c.texts}</b></li><li>Imagens trocadas: <b>${c.images}</b></li><li>Itens removidos ou restaurados: <b>${c.removed}</b></li><li>Blocos adicionados: <b>${c.added}</b></li><li>Árvores de decisão alteradas: <b>${c.trees}</b></li><li>Pontos da matriz movidos: <b>${c.positions}</b></li><li>Cores alteradas: <b>${c.colors}</b></li><li>Módulos do projeto alterados: <b>${c.modules ? 'sim' : 'não'}</b></li></ul>
+        <ul class="adm-sum"><li>Textos alterados: <b>${c.texts}</b></li><li>Imagens trocadas: <b>${c.images}</b></li><li>Imagens reenquadradas: <b>${c.frames}</b></li><li>Itens removidos ou restaurados: <b>${c.removed}</b></li><li>Blocos adicionados: <b>${c.added}</b></li><li>Árvores de decisão alteradas: <b>${c.trees}</b></li><li>Pontos da matriz movidos: <b>${c.positions}</b></li><li>Cores alteradas: <b>${c.colors}</b></li><li>Módulos do projeto alterados: <b>${c.modules ? 'sim' : 'não'}</b></li></ul>
         <p class="hint">Publicar grava as alterações no repositório${store.gh.repo ? ` <b>${esc(store.gh.repo)}</b>` : ''} e elas ficam visíveis para todos.</p>
         <div class="adm-row"><button type="button" data-close>Continuar editando</button><button type="button" class="pri" data-pub>Publicar</button></div>`);
       m.querySelector('[data-pub]').addEventListener('click', (ev) => publish(ev.target));
