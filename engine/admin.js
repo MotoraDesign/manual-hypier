@@ -17,6 +17,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const clone = (o) => JSON.parse(JSON.stringify(o));
   const fnv = (s) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16); };
+  const ICON_FILL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"/><path d="m5 2 5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z"/></svg>';
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const store = {
@@ -107,17 +108,19 @@
   }
   function boxBgEditor(img) {
     const box = bgBox(img); if (!box) return;
-    const k = boxKey(img), def = box.classList.contains('fitbox') || box.classList.contains('docmock') ? '#FFFFFF' : '';
+    const k = boxKey(img), def = box.classList.contains('fitbox') || box.classList.contains('docmock') || box.classList.contains('alignmock') ? '#FFFFFF' : '';
+    /* mesma imagem na mesma página (ex.: os 3 quadros de alinhamento de uma assinatura) muda junto */
+    const all = (v) => [...img.closest('.panel').querySelectorAll('img[data-orig]')].filter((x) => boxKey(x) === k).forEach((x) => paintBox(x, v));
     const hex = (c) => { const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c || ''); return m ? '#' + [m[1], m[2], m[3]].map((x) => (+x).toString(16).padStart(2, '0')).join('').toUpperCase() : '#FFFFFF'; };
     const cur = D.boxbg[k] || def || hex(getComputedStyle(box).backgroundColor);
-    const m = modal(`<h3>Fundo do quadro</h3><p class="hint">Só a prévia no manual; o arquivo não muda.</p>
+    const m = modal(`<h3>Cor de fundo</h3><p class="hint">Só a prévia no manual; o arquivo não muda.</p>
       <div class="adm-sigbg"><input type="color" value="${cur}"> <span data-hex>${cur}</span></div>
       <div class="adm-row"><button type="button" data-reset>Voltar ao padrão</button><button type="button" data-close>Cancelar</button><button type="button" class="pri" data-save>Aplicar</button></div>`);
     const inp = m.querySelector('input'); let v = cur;
-    inp.addEventListener('input', () => { v = inp.value.toUpperCase(); m.querySelector('[data-hex]').textContent = v; paintBox(img, v); });
-    m.addEventListener('click', (e) => { if (e.target === m || e.target.dataset.close != null) paintBox(img); });
-    m.querySelector('[data-reset]').addEventListener('click', () => { commit((d) => { delete d.boxbg[k]; }); paintBox(img); m.remove(); });
-    m.querySelector('[data-save]').addEventListener('click', () => { commit((d) => { if (def && v === def) delete d.boxbg[k]; else d.boxbg[k] = v; }); paintBox(img); m.remove(); });
+    inp.addEventListener('input', () => { v = inp.value.toUpperCase(); m.querySelector('[data-hex]').textContent = v; all(v); });
+    m.addEventListener('click', (e) => { if (e.target === m || e.target.dataset.close != null) all(); });
+    m.querySelector('[data-reset]').addEventListener('click', () => { commit((d) => { delete d.boxbg[k]; }); all(); m.remove(); });
+    m.querySelector('[data-save]').addEventListener('click', () => { commit((d) => { if (def && v === def) delete d.boxbg[k]; else d.boxbg[k] = v; }); all(); m.remove(); });
   }
   function autoSortTag() {
     const h = (t) => { let x = 5381; for (let i = 0; i < t.length; i++) x = ((x << 5) + x + t.charCodeAt(i)) | 0; return (x >>> 0).toString(36); };
@@ -308,7 +311,7 @@
       row.parentElement.insertAdjacentElement('afterend', ui);
       const draw = () => {
         const mode = page.dataset.mode, st = page.querySelector('.sig-stage');
-        ui.innerHTML = `Fundo da prévia na versão <b>${esc(window.SIGMODES.label(mode))}</b> <input type="color" value="${hex6(window.SIGMODES.bg(mode) || (st ? getComputedStyle(st).backgroundColor : ''))}"> ${D.sigbg[mode] ? '<button type="button" data-sigbg-reset>Voltar ao padrão</button>' : ''}`;
+        ui.innerHTML = `<span title="Cor de fundo da prévia" aria-label="Cor de fundo da prévia" style="display:inline-grid">${ICON_FILL}</span> <b>${esc(window.SIGMODES.label(mode))}</b> <input type="color" title="Cor de fundo da prévia" value="${hex6(window.SIGMODES.bg(mode) || (st ? getComputedStyle(st).backgroundColor : ''))}"> ${D.sigbg[mode] ? '<button type="button" data-sigbg-reset>Voltar ao padrão</button>' : ''}`;
         ui.querySelector('input').addEventListener('input', (e) => { window.SIGBG = Object.assign({}, D.sigbg, { [mode]: e.target.value.toUpperCase() }); window.SIGMODES.paint(page); });
         ui.querySelector('input').addEventListener('change', (e) => { const v = e.target.value.toUpperCase(); commit((d) => { d.sigbg[mode] = v; }); window.SIGBG = D.sigbg; draw(); });
         const rb = ui.querySelector('[data-sigbg-reset]');
@@ -473,9 +476,9 @@
     F.style.top = Math.max(8, r.top + 8) + 'px';
     F.style.left = Math.max(8, r.right - 8) + 'px';
     F.innerHTML = el === col
-      ? `<button type="button" data-f="color">Editar cor</button>`
+      ? `<button type="button" data-f="color" class="adm-ico" title="Editar cor" aria-label="Editar cor">${ICON_FILL}</button>`
       : img
-      ? `${img.tagName === 'IMG' && !img.closest('[data-addimg], .adm-clone, .alignmock') && (img.closest('.panel') || {}).dataset?.id?.startsWith('pos-') ? '<button type="button" data-f="frame">Enquadrar</button>' : ''}${img.tagName === 'IMG' && !img.closest('[data-addimg], .adm-clone') && visPage((img.closest('.panel') || {}).dataset?.id) && !img.closest('.sig-stage') && img.closest('.box') ? '<button type="button" data-f="boxbg">Fundo do quadro</button>' : ''}${img.closest('.alignmock') ? '' : '<button type="button" data-f="swap">Trocar imagem</button><button type="button" data-f="del">Remover</button>'}`
+      ? `${img.tagName === 'IMG' && !img.closest('[data-addimg], .adm-clone, .alignmock') && (img.closest('.panel') || {}).dataset?.id?.startsWith('pos-') ? '<button type="button" data-f="frame">Enquadrar</button>' : ''}${img.tagName === 'IMG' && !img.closest('[data-addimg], .adm-clone') && visPage((img.closest('.panel') || {}).dataset?.id) && !img.closest('.sig-stage') && img.closest('.box') ? `<button type="button" data-f="boxbg" class="adm-ico" title="Cor de fundo" aria-label="Cor de fundo">${ICON_FILL}</button>` : ''}${img.closest('.alignmock') ? '' : '<button type="button" data-f="swap">Trocar imagem</button><button type="button" data-f="del">Remover</button>'}`
       : `<button type="button" data-f="dup" class="adm-ico" title="Duplicar bloco" aria-label="Duplicar bloco"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="pointer-events:none"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>${el.dataset.kb || el.dataset.added ? '<button type="button" data-f="del">Remover bloco</button>' : ''}`;
     F.hidden = false;
   });
