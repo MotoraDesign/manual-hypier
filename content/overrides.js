@@ -61,5 +61,8 @@ window.OVERRIDES = {
  "sigbg": {
   "principal": "#000000",
   "roxo": "#FBFFFF"
+ },
+ "boxbg": {
+  "grid-marca|assets/diagramas/grid/simbolo-arejamento.svg": "#000000"
  }
 };
