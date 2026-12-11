@@ -520,11 +520,11 @@ body.adm .dd .hd .badge{ cursor:pointer; }
 .reducemock.rd-largura .rd-line{ left:0; right:0; top:-14px; border-top-width:1.5px; }
 .reducemock.rd-largura .rd-line::before, .reducemock.rd-largura .rd-line::after{ content:''; position:absolute; top:-6px; height:11px; border-left:1.5px solid var(--guide, var(--accent)); }
 .reducemock.rd-largura .rd-line::before{ left:0; } .reducemock.rd-largura .rd-line::after{ right:0; }
-.reducemock.rd-largura .rd-lab{ left:50%; bottom:calc(100% + 22px); transform:translateX(-50%); }
+/* rótulo sempre no mesmo lugar (acima do logo, centralizado); só a cota muda entre largura e altura */
+.reducemock .rd-lab{ left:50%; bottom:calc(100% + 22px); transform:translateX(-50%); }
 .reducemock.rd-altura .rd-line{ top:0; bottom:0; left:-14px; border-left-width:1.5px; }
 .reducemock.rd-altura .rd-line::before, .reducemock.rd-altura .rd-line::after{ content:''; position:absolute; left:-6px; width:11px; border-top:1.5px solid var(--guide, var(--accent)); }
 .reducemock.rd-altura .rd-line::before{ top:0; } .reducemock.rd-altura .rd-line::after{ bottom:0; }
-.reducemock.rd-altura .rd-lab{ right:calc(100% + 24px); top:50%; transform:translateY(-50%); }
 .reducemock.dark .rd-lab{ color:rgba(255,255,255,.75); }
 .adm-red{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:13px; color:var(--ink-soft); }
 .adm-red input{ width:72px; font:inherit; padding:6px 8px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink); }
