@@ -88,18 +88,6 @@
       crumb: 'Construção', title: 'Grid e arejamento',
       sub: 'As proporções que regem o desenho da marca e o espaço de proteção que deriva delas.',
       render: () => `<div class="flow">
-        <div class="grid cols-2">
-          <div class="box flow">
-            ${T.lbl('Grid de construção')}
-            ${T.body(`${P} De qual medida o grid parte (ex.: espessura de uma haste) — esse módulo é a unidade x.`)}
-            ${T.body(`Para criar novas assinaturas, fale com a ${B.agency.name}: <a href="mailto:${B.agency.email}">${B.agency.email}</a>`)}
-          </div>
-          <div class="box flow">
-            ${T.lbl('Arejamento')}
-            ${T.body(`O arejamento é determinado a partir do grid: a área de proteção mede ${P} x ao redor da marca.`)}
-            ${T.body(`${P} Exceções por assinatura, se houver (ex.: símbolo isolado).`)}
-          </div>
-        </div>
         ${T.lbl('Grid de construção')}
         ${(B.signatures || []).map((sg) => `<div class="grid cols-2" style="align-items:stretch">
           ${T.fit(`assets/diagramas/grid/${sg.id}-grid.svg`, `grid · ${sg.label}`, '16/9')}
@@ -110,6 +98,7 @@
           ${T.docmock(`assets/diagramas/grid/${sg.id}-arejamento.svg`, `arejamento · ${sg.label}`)}
           <div class="box flow">${T.lbl(sg.label)}${T.body(`${P} Área de proteção desta assinatura (ex.: 1x ao redor da marca).`)}</div>
         </div>`).join('')}
+        ${T.hint(`Para criar novas assinaturas, fale com a ${B.agency.name}: <a href="mailto:${B.agency.email}">${B.agency.email}</a>`)}
       </div>`,
     },
     {

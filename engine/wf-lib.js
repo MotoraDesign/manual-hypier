@@ -210,7 +210,22 @@
     /* imagem inteira (sem corte) num quadro de proporção fixa: diagramas, grids */
     fit: (src, alt, ratio = '16/9') => `<div class="box fitbox" style="aspect-ratio:${ratio}"><img src="${src}" alt="${alt || ''}" data-ph="${(alt || 'imagem')} · ${src}" onerror="T.__missing(this, 240)"></div>`,
     /* simulação de documento (linhas em cinza, claro ou escuro conforme o tema) com o logo + arejamento no canto inferior direito */
-    docmock: (src, alt) => `<div class="box docmock"><div class="dm-lines">${[100, 96, 100, 88, 100, 94, 100, 72].map((w) => `<span style="width:${w}%"></span>`).join('')}</div><img class="dm-logo" src="${src}" alt="${alt || ''}" data-ph="${(alt || 'imagem')} · ${src}" onerror="T.__missing(this, 120)"></div>`,
+    docmock: (src, alt) => `<div class="box docmock"><div class="dm-lines">${'<span></span>'.repeat(9)}</div><img class="dm-logo" src="${src}" alt="${alt || ''}" data-ph="${(alt || 'imagem')} · ${src}" onload="T.__dm(this)" onerror="T.__missing(this, 120)"></div>`,
+    /* linhas justificadas: as que passam na altura do logo terminam pouco antes dele (refaz ao mudar de tamanho/aparecer) */
+    __dm(img) {
+      const box = img.closest('.docmock'); if (!box) return;
+      const fit = () => {
+        const r = img.getBoundingClientRect(); if (!r.width) return;
+        const gap = Math.max(10, r.height * 0.18);
+        box.querySelectorAll('.dm-lines span').forEach((sp) => {
+          sp.style.width = '';
+          const s = sp.getBoundingClientRect();
+          if (s.bottom > r.top - gap) sp.style.width = Math.max(0, r.left - gap - s.left) + 'px';
+        });
+      };
+      if (!box.__dmObs && window.ResizeObserver) { box.__dmObs = new ResizeObserver(fit); box.__dmObs.observe(box); }
+      fit();
+    },
     /* o que evitar: card ✕ com imagem + texto. items = [{ src, text }]; a imagem i corresponde ao texto i */
     avoid: (items, cols = 3, group = 'evitar') => `<div class="grid cols-${cols}" data-sort="${group}">${items.map((it) => `<div class="dd no flow" data-sitem="${it.src}"><div class="hd"><span class="badge">✕</span></div>${T.pic(it.src, it.text.replace(/<[^>]+>/g, ''), 220)}${T.hint(it.text)}</div>`).join('')}</div>`,
     /* carrossel: imagem grande com setas + miniaturas. items = [{ src, cap }] */
