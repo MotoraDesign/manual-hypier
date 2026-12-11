@@ -6,7 +6,15 @@ window.OVERRIDES = {
  "images": {},
  "removed": [],
  "added": {
-  "pos-tomdevoz": []
+  "pos-tomdevoz": [],
+  "usos-indevidos": [
+   {
+    "id": 1797005999492,
+    "type": "clone",
+    "html": "<div class=\"dd no flow\" style=\"padding:22px\">\n          <div class=\"hd\" style=\"margin:0\"><span class=\"badge\">✕</span> 03. Não alterar as cores</div>\n          <div class=\"hint\">Use apenas as combinações de cor aprovadas.</div>\n          <div class=\"grid cols-2\"><div class=\"box fitbox\" style=\"aspect-ratio:16/9\"><img src=\"assets/diagramas/uso-incorreto-03a.svg\" alt=\"exemplo A\" data-ph=\"exemplo A · assets/diagramas/uso-incorreto-03a.svg\" onerror=\"T.__missing(this, 240)\" data-pos0=\"\"></div><div class=\"box fitbox\" style=\"aspect-ratio:16/9\"><img src=\"assets/diagramas/uso-incorreto-03b.svg\" alt=\"exemplo B\" data-ph=\"exemplo B · assets/diagramas/uso-incorreto-03b.svg\" onerror=\"T.__missing(this, 240)\" data-pos0=\"\"></div></div>\n        </div>",
+    "after": "kt:usos-indevidos|t|2"
+   }
+  ]
  },
  "dtrees": {},
  "positions": {},
@@ -55,6 +63,24 @@ window.OVERRIDES = {
     "assets/fotos/direcao/2-evitar-03.jpg",
     "assets/fotos/direcao/2-evitar-04.jpg",
     "assets/fotos/direcao/2-evitar-05.jpg"
+   ]
+  ],
+  "usos-indevidos|g15y4ug2": [
+   [
+    "assets/diagramas/uso-incorreto-01a.svg",
+    "assets/diagramas/uso-incorreto-01b.svg"
+   ]
+  ],
+  "usos-indevidos|gjxzays": [
+   [
+    "assets/diagramas/uso-incorreto-02a.svg",
+    "assets/diagramas/uso-incorreto-02b.svg"
+   ]
+  ],
+  "usos-indevidos|g1wyxtgm": [
+   [
+    "assets/diagramas/uso-incorreto-03a.svg",
+    "assets/diagramas/uso-incorreto-03b.svg"
    ]
   ]
  },
