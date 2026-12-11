@@ -477,3 +477,6 @@ body.adm [data-sort].adm-drop{ outline:2px dashed var(--accent); outline-offset:
 .docmock .dm-lines{ position:absolute; inset:11% 8% 7% 8%; display:flex; flex-direction:column; justify-content:space-between; }
 .docmock .dm-lines span{ display:block; height:2px; width:100%; background:#D2D4D8; }
 .docmock .dm-logo{ position:absolute; right:0; bottom:0; max-width:44%; max-height:30%; width:auto; height:auto; object-fit:contain; border-radius:0; }
+
+/* quadro de grid/arejamento com fundo escuro (escolhido no modo edição): linhas claras */
+.docmock.dark .dm-lines span{ background:rgba(255,255,255,.24); }
