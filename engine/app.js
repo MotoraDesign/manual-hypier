@@ -83,8 +83,14 @@
   ['display', 'text', 'sub'].forEach((k) => {
     const f = (B.fonts || {})[k];
     if (!f) return;
-    (f.files || []).forEach((file) => fontCss.push(
-      `@font-face{font-family:'${f.family}';src:url('${file.src}');font-weight:${file.weight || 400};font-style:${file.style || 'normal'};font-display:swap;}`));
+    /* qualquer formato: tenta o arquivo declarado e, se ele não existir, o mesmo nome em woff2, woff, ttf e otf */
+    const FMT = { woff2: 'woff2', woff: 'woff', ttf: 'truetype', otf: 'opentype' };
+    (f.files || []).forEach((file) => {
+      const base = String(file.src).replace(/\.(woff2?|ttf|otf)$/i, ''), ext = (/\.(woff2?|ttf|otf)$/i.exec(file.src) || [])[1];
+      const srcs = [`url('${file.src}')${ext ? ` format('${FMT[ext.toLowerCase()]}')` : ''}`]
+        .concat(Object.keys(FMT).filter((e) => !ext || e !== ext.toLowerCase()).map((e) => `url('${base}.${e}') format('${FMT[e]}')`));
+      fontCss.push(`@font-face{font-family:'${f.family}';src:${srcs.join(',')};font-weight:${file.weight || 400};font-style:${file.style || 'normal'};font-display:swap;}`);
+    });
     setVar('--font-' + k, `'${f.family}', ${f.fallback || 'sans-serif'}`);
   });
   if (fontCss.length) {

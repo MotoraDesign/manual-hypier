@@ -1,4 +1,6 @@
-Arquivos de fonte (OTF/TTF/WOFF2), nomes sem acento, ex.: display-extrabold.otf.
+Arquivos de fonte em qualquer formato (WOFF2, WOFF, TTF ou OTF), nomes sem acento, ex.: display-800.ttf.
+O manual tenta o arquivo declarado e, se não achar, o mesmo nome nos outros formatos: display-800.woff2, .woff, .ttf, .otf.
+Ou seja, trocar .ttf por .woff2 (ou o contrário) mantendo o nome não quebra nada.
 Declare em content/brand.js → fonts.<display|text|sub>.files = [{ src: "assets/fonts/display-extrabold.otf", weight: 800 }].
 Confira a licença antes de publicar no GitHub Pages.
 
