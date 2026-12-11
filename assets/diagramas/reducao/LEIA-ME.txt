@@ -1,3 +1,6 @@
-Redução / tamanho mínimo de cada assinatura (Construção → Redução). Arquivos atuais são PLACEHOLDERS.
-Padrão: <assinatura>-reducao.svg
-Os valores mínimos ficam em content/brand.js → signatures (minPrint em mm, minDigital em px).
+Redução (Construção → Redução): NÃO precisa mais de arquivos aqui.
+O manual monta o quadro sozinho: a própria assinatura (assets/logos/assinaturas/<id>-positivo.svg, ou -principal.svg)
+com a cota pontilhada na largura ou na altura e os valores mínimos.
+Valores: content/brand.js → reduceBy ('largura' | 'altura') e signatures[].minPrint (mm) / minDigital (px),
+ou no modo edição da própria página (referência e valores por assinatura).
+Os arquivos antigos desta pasta podem ser apagados.

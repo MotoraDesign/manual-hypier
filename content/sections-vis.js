@@ -146,14 +146,19 @@
       id: 'reducao', label: 'Redução', group: '01 · Construção',
       crumb: 'Construção', title: 'Redução / tamanho mínimo',
       sub: 'Em caso de dúvida quanto ao limite para reduzir a marca em determinado suporte, seja ele gráfico ou digital, aconselha-se realizar testes para encontrar o tamanho mínimo ideal a ser utilizado.',
-      render: () => `<div class="flow">
-        <div class="box">${T.body(`Para a marca ${B.name}, em qualquer versão da sua assinatura, os seus tamanhos mínimos foram definidos com base na [preencher: altura/largura] do logotipo.`)}</div>
-        <div class="grid cols-2">${(B.signatures || []).map((sg) => `<div class="box flow sig-card" style="padding:18px">
+      /* referência (largura/altura) e valores mínimos: brand.js → reduceBy e signatures[].minPrint (mm) / minDigital (px),
+         ou no modo edição desta página (vira overrides.reduce). O quadro é nativo: logo da assinatura + cota pontilhada. */
+      render: () => {
+        const st = T.reduceState(), dir = B.signaturesDir || 'assets/logos/assinaturas';
+        return `<div class="flow" data-reduce-page>
+        <div class="box"><p class="copytext" data-noedit>Para a marca <b>${B.name}</b>, em qualquer versão da sua assinatura, os seus tamanhos mínimos foram definidos com base na <span data-red-by>${st.by}</span> do logotipo.</p></div>
+        <div class="grid cols-2">${(B.signatures || []).map((sg) => { const v = st.get(sg.id); return `<div class="box flow sig-card" style="padding:18px">
           ${T.lbl(sg.label)}
-          ${T.pic(`assets/diagramas/reducao/${sg.id}-reducao.svg`, `redução · ${sg.label}`, 200)}
-          ${T.chips([`${sg.minPrint || '[preencher]'} mm impresso`, `${sg.minDigital || '[preencher]'} px digital`])}
-        </div>`).join('')}</div>
-      </div>`,
+          ${T.reducemock(`${dir}/${sg.id}-positivo.svg`, sg.id, st, `redução · ${sg.label}`)}
+          <div class="chips"><span class="chip rd-chip" data-noedit>${v.print !== '' ? v.print : '[preencher]'} mm impresso</span><span class="chip rd-chip" data-noedit>${v.digital !== '' ? v.digital : '[preencher]'} px digital</span></div>
+        </div>`; }).join('')}</div>
+      </div>`;
+      },
     },
 
     /* ---------- 02 · Cores ---------- */

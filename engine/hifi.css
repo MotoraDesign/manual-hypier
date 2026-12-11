@@ -510,3 +510,22 @@ body.adm .dd .hd .badge{ cursor:pointer; }
 
 /* texto de apoio fixo (mesmo visual do .hint, mas fora do modo edição) */
 .hint-s{ font-family:var(--font-text); font-size:13px; color:var(--ink-faint); margin:8px 0 0; }
+
+/* redução: quadro nativo com cota pontilhada (largura em cima, altura à esquerda) */
+.box.reducemock{ background:#fff; aspect-ratio:16/9; display:grid; place-items:center; padding:8%; }
+.reducemock .rd-wrap{ position:relative; display:inline-block; line-height:0; }
+.reducemock .rd-logo{ height:clamp(36px, 7vw, 64px); width:auto; max-width:100%; display:block; border-radius:0; }
+.reducemock .rd-line{ position:absolute; border-color:var(--guide, var(--accent)); border-style:dashed; border-width:0; }
+.reducemock .rd-lab{ position:absolute; font:600 12px/1.2 var(--font-text); color:#5B6170; white-space:nowrap; }
+.reducemock.rd-largura .rd-line{ left:0; right:0; top:-14px; border-top-width:1.5px; }
+.reducemock.rd-largura .rd-line::before, .reducemock.rd-largura .rd-line::after{ content:''; position:absolute; top:-6px; height:11px; border-left:1.5px solid var(--guide, var(--accent)); }
+.reducemock.rd-largura .rd-line::before{ left:0; } .reducemock.rd-largura .rd-line::after{ right:0; }
+.reducemock.rd-largura .rd-lab{ left:50%; bottom:calc(100% + 22px); transform:translateX(-50%); }
+.reducemock.rd-altura .rd-line{ top:0; bottom:0; left:-14px; border-left-width:1.5px; }
+.reducemock.rd-altura .rd-line::before, .reducemock.rd-altura .rd-line::after{ content:''; position:absolute; left:-6px; width:11px; border-top:1.5px solid var(--guide, var(--accent)); }
+.reducemock.rd-altura .rd-line::before{ top:0; } .reducemock.rd-altura .rd-line::after{ bottom:0; }
+.reducemock.rd-altura .rd-lab{ right:calc(100% + 24px); top:50%; transform:translateY(-50%); }
+.reducemock.dark .rd-lab{ color:rgba(255,255,255,.75); }
+.adm-red{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:13px; color:var(--ink-soft); }
+.adm-red input{ width:72px; font:inherit; padding:6px 8px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink); }
+.adm-red .seg button.on{ background:var(--ink); color:var(--paper); }

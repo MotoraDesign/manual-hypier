@@ -229,6 +229,25 @@
     /* alinhamento: página com linhas justificadas, logo encaixado à esquerda / centro / direita e eixo pontilhado.
        src = arquivo da assinatura (tenta positivo, depois principal). key identifica o quadro (ajuste fino do logo no modo edição) */
     alignmock: (src, pos, key, alt) => `<div class="box alignmock al-${pos}" data-alk="${key}"><div class="al-col"><img class="al-logo" src="${src}" alt="${alt || ''}" draggable="false" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('-positivo.svg','-principal.svg')}"><div class="al-lines">${'<span></span>'.repeat(40)}</div><span class="al-axis"></span></div></div>`,
+    /* redução: valores = brand.js (reduceBy, signatures[].minPrint/minDigital) + ajustes publicados (overrides.reduce) */
+    reduceState(ov) {
+      const B = window.BRAND || {}; ov = ov || (window.OVERRIDES || {}).reduce || {};
+      const by = ov.by || B.reduceBy || 'largura';
+      const get = (id) => { const s = (B.signatures || []).find((x) => x.id === id) || {}, o = (ov.sig || {})[id] || {}; return { print: o.print != null ? o.print : (s.minPrint != null ? s.minPrint : ''), digital: o.digital != null ? o.digital : (s.minDigital != null ? s.minDigital : '') }; };
+      return { by, get };
+    },
+    __redLabel: (v) => [v.print !== '' ? `${v.print} mm` : '[preencher] mm', v.digital !== '' ? `${v.digital} px` : '[preencher] px'].join(' · '),
+    /* quadro nativo: logo com a cota pontilhada na largura (acima) ou na altura (à esquerda) */
+    reducemock: (src, id, st, alt) => `<div class="box reducemock rd-${st.by}" data-red-sig="${id}"><div class="rd-wrap"><span class="rd-line"></span><span class="rd-lab">${T.__redLabel(st.get(id))}</span><img class="rd-logo" src="${src}" alt="${alt || ''}" draggable="false" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('-positivo.svg','-principal.svg')}"></div></div>`,
+    /* atualiza a página de redução sem re-renderizar (modo edição) */
+    __redPaint(page, st) {
+      page.querySelectorAll('[data-red-by]').forEach((x) => { x.textContent = st.by; });
+      page.querySelectorAll('.reducemock[data-red-sig]').forEach((m) => {
+        m.classList.toggle('rd-largura', st.by === 'largura'); m.classList.toggle('rd-altura', st.by === 'altura');
+        const v = st.get(m.dataset.redSig), lab = m.querySelector('.rd-lab'); if (lab) lab.textContent = T.__redLabel(v);
+        const card = m.closest('.sig-card'); if (card) { const c = card.querySelectorAll('.rd-chip'); if (c[0]) c[0].textContent = `${v.print !== '' ? v.print : '[preencher]'} mm impresso`; if (c[1]) c[1].textContent = `${v.digital !== '' ? v.digital : '[preencher]'} px digital`; }
+      });
+    },
     /* o que evitar: card ✕ com imagem + texto. items = [{ src, text }]; a imagem i corresponde ao texto i */
     avoid: (items, cols = 3, group = 'evitar') => `<div class="grid cols-${cols}" data-sort="${group}">${items.map((it) => `<div class="dd no flow" data-sitem="${it.src}"><div class="hd"><span class="badge">✕</span></div>${T.pic(it.src, it.text.replace(/<[^>]+>/g, ''), 220)}${T.hint(it.text)}</div>`).join('')}</div>`,
     /* carrossel: imagem grande com setas + miniaturas. items = [{ src, cap }] */

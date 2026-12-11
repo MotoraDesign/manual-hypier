@@ -203,10 +203,11 @@ window.BRAND = {
      Cada uma tem 3 arquivos em signaturesDir: <id>-principal.svg, <id>-positivo.svg, <id>-negativo.svg.
      Remova as que a marca não tiver. A primeira é exibida em destaque.
      Em "use", {marca} é trocado automaticamente pelo nome da marca.
-     Opcionais: minPrint (mm) e minDigital (px) → Redução; align → Alinhamento: { center|left|right: ['ok'|'no', 'Título'] }, na ordem de exibição (padrão: centro ✓ preferencial, esquerda ✓ secundária, direita ✕ não recomendada). */
+     Opcionais: minPrint (mm) e minDigital (px) → Redução (a referência, largura ou altura, fica em reduceBy); align → Alinhamento: { center|left|right: ['ok'|'no', 'Título'] }, na ordem de exibição (padrão: centro ✓ preferencial, esquerda ✓ secundária, direita ✕ não recomendada). */
   signaturesDir: 'assets/logos/assinaturas',
   signatureFormats: ['svg', 'png', 'pdf'],   // botões em Downloads; arquivos em <signaturesDir>/pacotes/<id>-<formato>.zip
   signaturesZip: '',   // opcional: caminho de um .zip pronto. Vazio = o manual monta o zip com todos os SVGs da pasta.
+  reduceBy: 'largura',    // Redução: o tamanho mínimo é medido na 'largura' ou na 'altura' do logo
   signatures: [
       { id: 'horizontal', align: { center: ['ok', 'Preferencial'], left: ['ok', 'Secundária'], right: ['ok', 'Terciária'] }, label: 'Horizontal', use: 'A assinatura principal deve estar presente em todos os layouts corporativos, como contratos, timbrado, propostas para clientes, e em especial, materiais em que a marca vai ser apresentada pela primeira vez ou cujo público-alvo não está familiarizado com a {marca}.', minPrint: 15, minDigital: 50 },
       { id: 'horizontal-tagline', align: { center: ['ok', 'Preferencial'], left: ['ok', 'Secundária'], right: ['no', 'Não recomendada'] }, label: 'Horizontal com tagline', use: 'A assinatura com tagline reforça o posicionamento da {marca} junto ao nome. É a versão mais indicada para materiais institucionais e de apresentação, como capas, abertura de vídeos, site e peças de lançamento, em que há espaço suficiente para que a tagline seja lida com conforto. Evite em tamanhos reduzidos, quando a tagline perde a legibilidade.', minPrint: 20, minDigital: 100 },
