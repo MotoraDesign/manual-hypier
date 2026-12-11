@@ -63,6 +63,7 @@ window.OVERRIDES = {
   "roxo": "#FBFFFF"
  },
  "boxbg": {
-  "grid-marca|assets/diagramas/grid/simbolo-arejamento.svg": "#000000"
+  "grid-marca|assets/diagramas/grid/simbolo-arejamento.svg": "#000000",
+  "usos-indevidos|assets/diagramas/uso-incorreto-02b.svg": "#000000"
  }
 };
