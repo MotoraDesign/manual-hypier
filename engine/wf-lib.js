@@ -207,6 +207,10 @@
     trio: (items, h = 200) => `<div class="trio">${items.map((it, i) => T.pic(it.src, it.alt, i ? h : h * 2 + 24, it.pos)).join('')}</div>`,
     /* grade de fotos reordenável no modo edição (arrastar). list = [{ src, alt }]; mesmo group = pode trocar de bloco */
     pics: (group, list, h = 300, cols = 3, tone = '') => `<div class="grid cols-${cols}${tone ? ` pics-${tone}` : ''}" data-sort="${group}">${list.map((it) => `<div data-sitem="${it.src}">${T.pic(it.src, it.alt, h)}</div>`).join('')}</div>`,
+    /* imagem inteira (sem corte) num quadro de proporção fixa: diagramas, grids */
+    fit: (src, alt, ratio = '16/9') => `<div class="box fitbox" style="aspect-ratio:${ratio}"><img src="${src}" alt="${alt || ''}" data-ph="${(alt || 'imagem')} · ${src}" onerror="T.__missing(this, 240)"></div>`,
+    /* simulação de documento (linhas em cinza, claro ou escuro conforme o tema) com o logo + arejamento no canto inferior direito */
+    docmock: (src, alt) => `<div class="box docmock"><div class="dm-lines">${[100, 96, 100, 88, 100, 94, 100, 72].map((w) => `<span style="width:${w}%"></span>`).join('')}</div><img class="dm-logo" src="${src}" alt="${alt || ''}" data-ph="${(alt || 'imagem')} · ${src}" onerror="T.__missing(this, 120)"></div>`,
     /* o que evitar: card ✕ com imagem + texto. items = [{ src, text }]; a imagem i corresponde ao texto i */
     avoid: (items, cols = 3, group = 'evitar') => `<div class="grid cols-${cols}" data-sort="${group}">${items.map((it) => `<div class="dd no flow" data-sitem="${it.src}"><div class="hd"><span class="badge">✕</span></div>${T.pic(it.src, it.text.replace(/<[^>]+>/g, ''), 220)}${T.hint(it.text)}</div>`).join('')}</div>`,
     /* carrossel: imagem grande com setas + miniaturas. items = [{ src, cap }] */

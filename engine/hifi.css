@@ -468,3 +468,12 @@ body.adm [data-sort].adm-drop{ outline:2px dashed var(--accent); outline-offset:
 .adm-sigbg{ display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-soft); flex-wrap:wrap; }
 .adm-sigbg input[type=color]{ width:40px; height:30px; padding:2px; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
 .adm-sigbg button{ font:inherit; font-size:12px; padding:5px 10px; border-radius:999px; border:1px solid currentColor; background:transparent; color:inherit; cursor:pointer; }
+
+/* quadro que mostra a imagem inteira (contain) */
+.box.fitbox{ padding:clamp(16px, 3vw, 32px); display:grid; place-items:center; }
+.box.fitbox img{ width:100%; height:100%; object-fit:contain; border-radius:0; display:block; }
+/* simulação de documento para o arejamento: cinza claro no tema claro, cinza escuro no tema escuro */
+.box.docmock{ position:relative; aspect-ratio:3/2; padding:9% 8% 0; overflow:hidden; background:color-mix(in oklch, var(--ink) 4%, var(--paper)); }
+.docmock .dm-lines{ display:flex; flex-direction:column; gap:clamp(10px, 2.2vw, 18px); }
+.docmock .dm-lines span{ display:block; height:2px; background:color-mix(in oklch, var(--ink) 22%, var(--paper)); }
+.docmock .dm-logo{ position:absolute; right:0; bottom:0; max-width:44%; max-height:30%; width:auto; height:auto; object-fit:contain; border-radius:0; }

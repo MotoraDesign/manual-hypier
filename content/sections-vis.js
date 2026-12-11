@@ -100,12 +100,15 @@
             ${T.body(`${P} Exceções por assinatura, se houver (ex.: símbolo isolado).`)}
           </div>
         </div>
-        ${(B.signatures || []).map((sg) => `<div class="box flow">
-          ${T.lbl(sg.label)}
-          <div class="grid cols-2">
-            <figure style="margin:0; display:flex; flex-direction:column; gap:8px">${T.pic(`assets/diagramas/grid/${sg.id}-grid.svg`, `grid · ${sg.label}`, 240)}<figcaption class="hint" style="margin:0">Grid</figcaption></figure>
-            <figure style="margin:0; display:flex; flex-direction:column; gap:8px">${T.pic(`assets/diagramas/grid/${sg.id}-arejamento.svg`, `arejamento · ${sg.label}`, 240)}<figcaption class="hint" style="margin:0">Arejamento</figcaption></figure>
-          </div>
+        ${T.lbl('Grid de construção')}
+        ${(B.signatures || []).map((sg) => `<div class="grid cols-2" style="align-items:stretch">
+          ${T.fit(`assets/diagramas/grid/${sg.id}-grid.svg`, `grid · ${sg.label}`, '16/9')}
+          <div class="box flow">${T.lbl(sg.label)}${T.body(`${P} Medidas do grid desta assinatura (ex.: W = largura da haste do H; X = …).`)}</div>
+        </div>`).join('')}
+        ${T.lbl('Arejamento')}
+        ${(B.signatures || []).map((sg) => `<div class="grid cols-2" style="align-items:stretch">
+          ${T.docmock(`assets/diagramas/grid/${sg.id}-arejamento.svg`, `arejamento · ${sg.label}`)}
+          <div class="box flow">${T.lbl(sg.label)}${T.body(`${P} Área de proteção desta assinatura (ex.: 1x ao redor da marca).`)}</div>
         </div>`).join('')}
       </div>`,
     },

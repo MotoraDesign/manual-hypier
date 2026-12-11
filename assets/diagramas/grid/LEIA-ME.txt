@@ -1,4 +1,9 @@
-Grid e arejamento de cada assinatura (Construção → Grid e arejamento). Arquivos atuais são PLACEHOLDERS.
-Padrão: <assinatura>-grid.svg e <assinatura>-arejamento.svg
-Os ids seguem content/brand.js → signatures (horizontal, horizontal-tagline, vertical, vertical-tagline, simbolo).
-Ao incluir/remover uma assinatura em brand.js, a página se ajusta — basta ter os arquivos com o id correspondente.
+Grid e arejamento de cada assinatura (Construção → Grid e arejamento).
+Padrão de nomes: <assinatura>-grid.svg e <assinatura>-arejamento.svg (ids de content/brand.js → signatures).
+
+<assinatura>-grid.svg ........ artboard 1600 × 900 px (16:9). Só o desenho do grid; a legenda das medidas vai no texto ao lado (editável).
+                               Aparece inteiro (sem corte), centralizado no quadro.
+<assinatura>-arejamento.svg .. SÓ o logo com a área de arejamento marcada, fundo transparente, recorte justo na área de arejamento.
+                               O manual desenha a página com as linhas (cinza claro ou escuro conforme o tema) e encaixa o arquivo no canto inferior direito.
+
+Ao incluir/remover uma assinatura em brand.js, a página se ajusta: basta ter os arquivos com o id correspondente.
