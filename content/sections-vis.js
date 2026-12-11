@@ -112,7 +112,7 @@
       ].map(([t, d], i) => {
         const n = String(i + 1).padStart(2, '0');
         return `<div class="dd no flow" style="padding:22px">
-          <div class="hd" style="margin:0"><span class="badge">✕</span> ${n}. ${t}</div>
+          <div class="hd" style="margin:0"><span class="badge">✕</span> <span class="dd-t">${n}. ${t}</span></div>
           ${T.hint(d)}
           <div class="grid cols-2">${['a', 'b'].map((v) => T.fit(`assets/diagramas/uso-incorreto-${n}${v}.svg`, `exemplo ${v.toUpperCase()}`, '16/9')).join('')}</div>
         </div>`;
@@ -126,7 +126,7 @@
         /* por assinatura (brand.js → signatures): 1 preferencial, 1 secundário e 1–2 indevidos (alignBad: 1 ou 2) */
         const dir = 'assets/diagramas/alinhamento';
         const tile = (ok, title, file, alt) => `<div class="dd ${ok ? 'ok' : 'no'} flow" style="padding:14px">
-          <div class="hd" style="margin:0; font-size:15px"><span class="badge" style="width:20px; height:20px; font-size:11px">${ok ? '✓' : '✕'}</span> ${title}</div>
+          <div class="hd" style="margin:0; font-size:15px"><span class="badge" style="width:20px; height:20px; font-size:11px">${ok ? '✓' : '✕'}</span> <span class="dd-t">${title}</span></div>
           ${T.pic(`${dir}/${file}`, alt, 220)}
         </div>`;
         return `<div class="flow">${(B.signatures || []).map((sg) => {
@@ -190,7 +190,7 @@
         const all = [...(C.principais || []), ...(C.secundarias || []), ...(C.neutras || [])];
         const ex = FF.exemplos || { ok: [], no: [] };
         const exPic = (ok, cap, i) => `<figure class="dd ${ok ? 'ok' : 'no'} flow" style="margin:0; padding:14px">
-          <div class="hd" style="margin:0; font-size:15px"><span class="badge" style="width:20px; height:20px; font-size:11px">${ok ? '✓' : '✕'}</span> ${ok ? 'Correto' : 'Evite'}</div>
+          <div class="hd" style="margin:0; font-size:15px"><span class="badge" style="width:20px; height:20px; font-size:11px">${ok ? '✓' : '✕'}</span> <span class="dd-t">${ok ? 'Correto' : 'Evite'}</span></div>
           ${T.pic(`assets/diagramas/figura-fundo/${ok ? 'correto' : 'indevido'}-0${i + 1}.svg`, ok ? 'exemplo correto' : 'exemplo indevido', 280)}
           <figcaption class="hint" style="margin:0">${cap}</figcaption>
         </figure>`;
@@ -334,7 +334,7 @@
           `${P} ex.: não utilize os grafismos como máscara de imagem ou em outline.`,
         ];
         const ex = (ok, file, cap, title) => `<figure class="dd ${ok ? 'ok' : 'no'} flow" style="margin:0; padding:14px">
-          <div class="hd" style="margin:0; font-size:15px"><span class="badge" style="width:20px; height:20px; font-size:11px">${ok ? '✓' : '✕'}</span> ${title || (ok ? 'Correto' : 'Evite')}</div>
+          <div class="hd" style="margin:0; font-size:15px"><span class="badge" style="width:20px; height:20px; font-size:11px">${ok ? '✓' : '✕'}</span> <span class="dd-t">${title || (ok ? 'Correto' : 'Evite')}</span></div>
           ${T.pic(`${dir}/${file}`, title || (ok ? 'exemplo correto' : 'exemplo indevido'), 300)}
           <figcaption class="hint" style="margin:0">${cap}</figcaption>
         </figure>`;

@@ -364,7 +364,7 @@
   }).join('')}</div>`;
   /* exemplos certo/errado: [{ ok, src, cap }] */
   const dos = (arr) => `<div class="grid cols-2">${arr.map((d) => `<figure class="dd ${d.ok ? 'ok' : 'no'} flow" style="margin:0; padding:14px">
-    <div class="hd" style="margin:0; font-size:15px"><span class="badge" style="width:20px; height:20px; font-size:11px">${d.ok ? '✓' : '✕'}</span> ${d.ok ? 'Correto' : 'Evite'}</div>
+    <div class="hd" style="margin:0; font-size:15px"><span class="badge" style="width:20px; height:20px; font-size:11px">${d.ok ? '✓' : '✕'}</span> <span class="dd-t">${d.ok ? 'Correto' : 'Evite'}</span></div>
     ${T.pic(d.src, d.ok ? 'exemplo correto' : 'exemplo indevido', 90)}${d.cap ? `<figcaption class="hint" style="margin:0">${d.cap}</figcaption>` : ''}
   </figure>`).join('')}</div>`;
   const itemBox = (it) => `
