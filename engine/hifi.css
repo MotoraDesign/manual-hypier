@@ -484,3 +484,6 @@ body.adm [data-sort].adm-drop{ outline:2px dashed var(--accent); outline-offset:
 /* modo edição: botão para incluir imagem dentro de um bloco adicionado */
 .adm-addimg{ align-self:flex-start; font:inherit; font-size:13px; padding:8px 14px; border-radius:999px; border:1px dashed var(--accent); background:transparent; color:var(--accent); cursor:pointer; }
 body.adm [data-addimg]{ cursor:grab; }
+
+/* botão só com ícone na barra flutuante (ex.: duplicar) */
+.adm-float .adm-ico{ display:inline-grid; place-items:center; padding:8px 10px; }

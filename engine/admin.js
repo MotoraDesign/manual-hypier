@@ -64,8 +64,24 @@
   }
 
   /* ---------- aplica overrides (todos os visitantes) ---------- */
+  /* bloco duplicado: cópia do HTML de um bloco do manual (mesmo estilo), com textos editáveis e imagens trocáveis */
+  function cloneHTML(k, html) {
+    const t = document.createElement('div'); t.innerHTML = html; let i = 0;
+    t.querySelectorAll(TEXT_SEL).forEach((el) => { if (el.parentElement.closest(TEXT_SEL)) return; el.dataset.kt = `${k}|c${i++}`; });
+    return `<div class="adm-clone flow" data-added="${k}">${t.innerHTML}</div>`;
+  }
+  function cleanClone(node) {
+    const c = node.cloneNode(true);
+    c.querySelectorAll('.adm-float, .adm-tools, .adm-addimg').forEach((x) => x.remove());
+    [c, ...c.querySelectorAll('*')].forEach((x) => { ['data-kb', 'data-kt', 'data-before', 'contenteditable', 'data-sort', 'data-sitem', 'draggable', 'data-orig', 'data-bg0'].forEach((a) => x.removeAttribute(a)); x.classList && x.classList.remove('adm-dragging', 'adm-drop'); });
+    return c;
+  }
+  const outerBlock = (el) => { const p = el.closest('.panel'); let t = el.closest('.dd, .box'); while (t && t.parentElement && t.parentElement.closest('.dd, .box') && t.parentElement.closest('.panel') === p) t = t.parentElement.closest('.dd, .box'); return t; };
+  const anchorKey = (blk) => blk.dataset.kb || ((blk.querySelector('[data-kt]') || {}).dataset || {}).kt && 'kt:' + blk.querySelector('[data-kt]').dataset.kt || '';
+  const findAnchor = (p, key) => { if (!key) return null; if (key.startsWith('kt:')) { const t = p.querySelector(`[data-kt="${key.slice(3)}"]`); return t && outerBlock(t); } return p.querySelector(`[data-kb="${key}"]`); };
   function addedHTML(sid, it) {
     const k = `add|${sid}|${it.id}`;
+    if (it.type === 'clone') return cloneHTML(k, it.html || '');
     if (it.type === 'image') return `<div class="box flush" data-added="${k}"><img src="${esc(it.src)}" alt="" data-orig="${k}" style="width:100%; display:block${it.ratio ? `; aspect-ratio:${it.ratio}; object-fit:cover; object-position:${it.pos || '50% 50%'}` : ''}"></div>`;
     /* bloco de texto com hierarquia: título (lbl), destaque (lead) e texto. Campos vazios não aparecem para o visitante. */
     const f = (name, tag, cls, ph) => (isAdmin || it[name]) ? `<${tag} class="${cls}" data-kt="${k}|${name}" data-ph="${ph}">${it[name] || ''}</${tag}>` : '';
@@ -105,7 +121,7 @@
   function autoSortTag() {
     const h = (t) => { let x = 5381; for (let i = 0; i < t.length; i++) x = ((x << 5) + x + t.charCodeAt(i)) | 0; return (x >>> 0).toString(36); };
     document.querySelectorAll('#panels > .panel .grid:not([data-sort]):not([data-addimgs])').forEach((g) => {
-      if (g.closest('[data-sig-page]')) return;
+      if (g.closest('[data-sig-page], [data-added]')) return;
       const kids = [...g.children]; if (kids.length < 2) return;
       const ids = kids.map((c) => { const im = c.matches('img') ? c : c.querySelector('img[data-orig]'); return im && !c.querySelector('.copytext, .lbl') ? im.dataset.orig : null; });
       if (ids.some((x) => !x)) return;
@@ -149,6 +165,7 @@
       let wrap = p.querySelector(':scope > .adm-added');
       if (!wrap) { wrap = document.createElement('div'); wrap.className = 'adm-added flow'; p.appendChild(wrap); }
       wrap.innerHTML = list.map((it) => addedHTML(p.dataset.id, it)).join('');
+      list.forEach((it) => { if (it.type !== 'clone' || !it.after) return; const a = findAnchor(p, it.after), n = wrap.querySelector(`[data-added="add|${p.dataset.id}|${it.id}"]`); if (a && n) a.insertAdjacentElement('afterend', n); });
       if (isAdmin) addTools(p);
     });
     document.querySelectorAll('[data-dt]').forEach((box) => { const def = D.dtrees[dtKey(box)]; if (def) dtRefresh(box, def); });
@@ -388,7 +405,8 @@
     if (t.innerHTML === t.dataset.before) return;
     const k = t.dataset.kt, html = t.innerHTML;
     commit((d) => {
-      if (k.startsWith('add|')) { const [, sid, id, field] = k.split('|'); const it = (d.added[sid] || []).find((x) => String(x.id) === id); if (it) it[field || 'html'] = html.replace(/^(<br>)+$/, ''); }
+      if (k.startsWith('add|') && /^c\d+$/.test(k.split('|')[3] || '')) { const [, sid, id] = k.split('|'); const it = (d.added[sid] || []).find((x) => String(x.id) === id); const w = t.closest('[data-added]'); if (it && w) it.html = cleanClone(w).innerHTML; }
+      else if (k.startsWith('add|')) { const [, sid, id, field] = k.split('|'); const it = (d.added[sid] || []).find((x) => String(x.id) === id); if (it) it[field || 'html'] = html.replace(/^(<br>)+$/, ''); }
       else d.texts[k] = html;
     });
   });
@@ -413,7 +431,7 @@
     const col = e.target.closest('#panels .swatch, #panels [data-copy]');
     const colHex = col && (col.classList.contains('swatch') ? (col.querySelector('.copybtn') || {}).dataset?.copy : col.dataset.copy);
     const img = isHex(colHex) ? null : e.target.closest('#panels img, #panels .imgph');
-    const blk = e.target.closest('#panels [data-kb], #panels [data-added]');
+    const blk = e.target.closest('#panels [data-added]') || e.target.closest('#panels [data-kb], #panels .dd');
     const el = (isHex(colHex) && col) || img || blk;
     if (!el || el === target) return;
     target = el;
@@ -423,8 +441,8 @@
     F.innerHTML = el === col
       ? `<button type="button" data-f="color">Editar cor</button>`
       : img
-      ? `${img.tagName === 'IMG' && !img.closest('[data-addimg]') && (img.closest('.panel') || {}).dataset?.id?.startsWith('pos-') ? '<button type="button" data-f="frame">Enquadrar</button>' : ''}${img.tagName === 'IMG' && !img.closest('[data-addimg]') && visPage((img.closest('.panel') || {}).dataset?.id) && !img.closest('.sig-stage') && img.closest('.box') ? '<button type="button" data-f="boxbg">Fundo do quadro</button>' : ''}<button type="button" data-f="swap">Trocar imagem</button><button type="button" data-f="del">Remover</button>`
-      : `<button type="button" data-f="del">Remover bloco</button>`;
+      ? `${img.tagName === 'IMG' && !img.closest('[data-addimg], .adm-clone') && (img.closest('.panel') || {}).dataset?.id?.startsWith('pos-') ? '<button type="button" data-f="frame">Enquadrar</button>' : ''}${img.tagName === 'IMG' && !img.closest('[data-addimg], .adm-clone') && visPage((img.closest('.panel') || {}).dataset?.id) && !img.closest('.sig-stage') && img.closest('.box') ? '<button type="button" data-f="boxbg">Fundo do quadro</button>' : ''}<button type="button" data-f="swap">Trocar imagem</button><button type="button" data-f="del">Remover</button>`
+      : `<button type="button" data-f="dup" class="adm-ico" title="Duplicar bloco" aria-label="Duplicar bloco"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="pointer-events:none"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>${el.dataset.kb || el.dataset.added ? '<button type="button" data-f="del">Remover bloco</button>' : ''}`;
     F.hidden = false;
   });
   document.querySelector('.main').addEventListener('scroll', () => { F.hidden = true; target = null; }, { passive: true });
@@ -433,6 +451,24 @@
     const act = e.target.dataset.f; if (!act || !target) return;
     const el = target;
     const added = el.closest('[data-added]');
+    if (act === 'dup') {
+      const p = el.closest('.panel'), sid = p.dataset.id;
+      const src = el.dataset.added ? el : outerBlock(el) || el;
+      const html = el.dataset.added && el.classList.contains('adm-clone') ? cleanClone(el).innerHTML : cleanClone(src).outerHTML;
+      const id = Date.now(), after = el.dataset.added ? ((D.added[sid] || []).find((x) => 'add|' + sid + '|' + x.id === el.dataset.added) || {}).after || '' : anchorKey(src);
+      const it = { id, type: 'clone', html, after };
+      commit((d) => { (d.added[sid] = d.added[sid] || []).push(it); });
+      const t = document.createElement('div'); t.innerHTML = addedHTML(sid, it); src.insertAdjacentElement('afterend', t.firstElementChild);
+      F.hidden = true; target = null; return;
+    }
+    const cl = el.closest && el.closest('.adm-clone');
+    if (cl && act === 'swap') {
+      const src = await pick(); if (!src) return;
+      const img = el.tagName === 'IMG' ? el : el.querySelector('img'); if (img) { img.src = src; img.style.display = ''; }
+      const [, sid, id] = cl.dataset.added.split('|');
+      commit((d) => { const x = (d.added[sid] || []).find((y) => String(y.id) === id); if (x) x.html = cleanClone(cl).innerHTML; });
+      F.hidden = true; target = null; return;
+    }
     const ai = el.closest && el.closest('[data-addimg]');
     if (ai && (act === 'del' || act === 'swap')) {
       const box = ai.closest('[data-added]'), { sid, id } = addedItem(box), i = +ai.dataset.addimg;
@@ -724,7 +760,7 @@
         return path;
       };
       for (const k of Object.keys(out.images)) out.images[k] = await up(out.images[k]);
-      for (const sid of Object.keys(out.added)) for (const it of out.added[sid]) { if (it.src) it.src = await up(it.src); if (it.imgs) for (let i = 0; i < it.imgs.length; i++) it.imgs[i] = await up(it.imgs[i]); }
+      for (const sid of Object.keys(out.added)) for (const it of out.added[sid]) { if (it.src) it.src = await up(it.src); if (it.imgs) for (let i = 0; i < it.imgs.length; i++) it.imgs[i] = await up(it.imgs[i]); if (it.html) for (const m of [...it.html.matchAll(/src="(data:image\/[^"]+)"/g)]) it.html = it.html.replace(m[1], await up(m[1])); }
       const file = `/* GERADO PELO MODO EDIÇÃO (engine/admin.js). Não edite à mão: use "Área do administrador". */\nwindow.OVERRIDES = ${JSON.stringify(out, null, 1)};\n`;
       await gh('content/overrides.js', { message: 'manual: atualização pelo modo edição', content: b64(file) });
       store.draft = out; store.hist = [];
