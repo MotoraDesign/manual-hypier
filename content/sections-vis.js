@@ -114,7 +114,7 @@
         return `<div class="dd no flow" style="padding:22px">
           <div class="hd" style="margin:0"><span class="badge">✕</span> ${n}. ${t}</div>
           ${T.hint(d)}
-          <div class="grid cols-2">${['a', 'b'].map((v) => T.pic(`assets/diagramas/uso-incorreto-${n}${v}.svg`, `exemplo ${v.toUpperCase()}`, 220)).join('')}</div>
+          <div class="grid cols-2">${['a', 'b'].map((v) => T.fit(`assets/diagramas/uso-incorreto-${n}${v}.svg`, `exemplo ${v.toUpperCase()}`, '16/9')).join('')}</div>
         </div>`;
       }).join('')}</div>`,
     },

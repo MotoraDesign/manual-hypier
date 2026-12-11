@@ -74,24 +74,30 @@
   /* ---------- ordem das imagens (arrastar no modo edição) ----------
      D.sort['<página>|<grupo>'] = [[itens do 1º bloco], [itens do 2º bloco]…]; item = data-sitem (arquivo original) */
   const sortGroups = (p) => { const g = {}; p.querySelectorAll('[data-sort]').forEach((c) => (g[c.dataset.sort] = g[c.dataset.sort] || []).push(c)); return g; };
-  /* fundo do quadro de grid/arejamento (padrão: branco). Chave: página + arquivo original */
+  /* fundo do quadro das imagens de Expressão visual. Chave: página + arquivo original. Sem escolha = fundo original do quadro */
   const boxKey = (img) => `${img.closest('.panel').dataset.id}|${img.dataset.orig}`;
+  const visPage = (id) => (window.VIS_SECTIONS || []).some((s) => s.id === id && s.part === 'vis');
+  const bgBox = (img) => img.closest('.fitbox, .docmock, .box');
   function paintBox(img, val) {
-    const box = img.closest('.fitbox, .docmock'); if (!box) return;
+    const box = bgBox(img); if (!box) return;
+    if (box.dataset.bg0 == null) box.dataset.bg0 = box.style.background || '';
     const bg = val !== undefined ? val : D.boxbg[boxKey(img)];
-    box.style.background = bg || '';
+    box.style.background = bg || box.dataset.bg0;
     box.classList.toggle('dark', !!(bg && window.isDark && window.isDark(bg)));
   }
   function boxBgEditor(img) {
-    const k = boxKey(img), cur = D.boxbg[k] || '#FFFFFF';
+    const box = bgBox(img); if (!box) return;
+    const k = boxKey(img), def = box.classList.contains('fitbox') || box.classList.contains('docmock') ? '#FFFFFF' : '';
+    const hex = (c) => { const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c || ''); return m ? '#' + [m[1], m[2], m[3]].map((x) => (+x).toString(16).padStart(2, '0')).join('').toUpperCase() : '#FFFFFF'; };
+    const cur = D.boxbg[k] || def || hex(getComputedStyle(box).backgroundColor);
     const m = modal(`<h3>Fundo do quadro</h3><p class="hint">Só a prévia no manual; o arquivo não muda.</p>
       <div class="adm-sigbg"><input type="color" value="${cur}"> <span data-hex>${cur}</span></div>
-      <div class="adm-row"><button type="button" data-reset>Voltar ao branco</button><button type="button" data-close>Cancelar</button><button type="button" class="pri" data-save>Aplicar</button></div>`);
+      <div class="adm-row"><button type="button" data-reset>Voltar ao padrão</button><button type="button" data-close>Cancelar</button><button type="button" class="pri" data-save>Aplicar</button></div>`);
     const inp = m.querySelector('input'); let v = cur;
     inp.addEventListener('input', () => { v = inp.value.toUpperCase(); m.querySelector('[data-hex]').textContent = v; paintBox(img, v); });
     m.addEventListener('click', (e) => { if (e.target === m || e.target.dataset.close != null) paintBox(img); });
     m.querySelector('[data-reset]').addEventListener('click', () => { commit((d) => { delete d.boxbg[k]; }); paintBox(img); m.remove(); });
-    m.querySelector('[data-save]').addEventListener('click', () => { commit((d) => { if (v === '#FFFFFF') delete d.boxbg[k]; else d.boxbg[k] = v; }); paintBox(img); m.remove(); });
+    m.querySelector('[data-save]').addEventListener('click', () => { commit((d) => { if (def && v === def) delete d.boxbg[k]; else d.boxbg[k] = v; }); paintBox(img); m.remove(); });
   }
   function applySort() {
     document.querySelectorAll('#panels > .panel').forEach((p) => {
@@ -131,7 +137,7 @@
     });
     document.querySelectorAll('[data-dt]').forEach((box) => { const def = D.dtrees[dtKey(box)]; if (def) dtRefresh(box, def); });
     applySort();
-    document.querySelectorAll('#panels > .panel .fitbox img[data-orig], #panels > .panel .docmock img[data-orig]').forEach((img) => paintBox(img));
+    document.querySelectorAll('#panels > .panel img[data-orig]').forEach((img) => { if (D.boxbg[boxKey(img)]) paintBox(img); });
     recolor();
     /* matriz de arquétipos: posição (x/y em %) e nome de cada ponto */
     document.querySelectorAll('#panels > .panel').forEach((p) => p.querySelectorAll('.arqmap').forEach((m, mi) => m.querySelectorAll('.am-dot').forEach((dot, di) => {
@@ -391,7 +397,7 @@
     F.innerHTML = el === col
       ? `<button type="button" data-f="color">Editar cor</button>`
       : img
-      ? `${img.tagName === 'IMG' && (img.closest('.panel') || {}).dataset?.id?.startsWith('pos-') ? '<button type="button" data-f="frame">Enquadrar</button>' : ''}${img.tagName === 'IMG' && img.closest('.fitbox, .docmock') ? '<button type="button" data-f="boxbg">Fundo do quadro</button>' : ''}<button type="button" data-f="swap">Trocar imagem</button><button type="button" data-f="del">Remover</button>`
+      ? `${img.tagName === 'IMG' && (img.closest('.panel') || {}).dataset?.id?.startsWith('pos-') ? '<button type="button" data-f="frame">Enquadrar</button>' : ''}${img.tagName === 'IMG' && visPage((img.closest('.panel') || {}).dataset?.id) && !img.closest('.sig-stage') && img.closest('.box') ? '<button type="button" data-f="boxbg">Fundo do quadro</button>' : ''}<button type="button" data-f="swap">Trocar imagem</button><button type="button" data-f="del">Remover</button>`
       : `<button type="button" data-f="del">Remover bloco</button>`;
     F.hidden = false;
   });

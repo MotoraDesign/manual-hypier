@@ -2,7 +2,7 @@ Diagramas da Expressão visual (SVG de preferência, ou PNG mantendo o nome base
 Todos os arquivos atuais são PLACEHOLDERS — substitua mantendo os mesmos nomes.
 
 grid/ .......................... Construção → Grid e arejamento (um par de arquivos por assinatura)
-uso-incorreto-01a/01b..03a/03b.svg  Construção → Usos indevidos (2 exemplos por regra)
+uso-incorreto-01a/01b..03a/03b.svg  Construção → Usos indevidos (2 exemplos por regra) · artboard 1600 × 900 px (16:9); aparece inteiro, em quadro branco
 alinhamento/ ................... Construção → Alinhamento (4 arquivos por assinatura)
 reducao/ ....................... Construção → Redução (1 arquivo por assinatura)
 figura-fundo/ .................. Cores → Figura e fundo (exemplos aplicados)
