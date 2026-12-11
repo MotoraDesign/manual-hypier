@@ -507,3 +507,6 @@ body.adm .alignmock .al-logo{ cursor:grab; }
 body.adm .alignmock .al-logo:active{ cursor:grabbing; }
 /* ✓/✕ clicável no modo edição */
 body.adm .dd .hd .badge{ cursor:pointer; }
+
+/* texto de apoio fixo (mesmo visual do .hint, mas fora do modo edição) */
+.hint-s{ font-family:var(--font-text); font-size:13px; color:var(--ink-faint); margin:8px 0 0; }

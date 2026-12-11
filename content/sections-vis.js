@@ -137,7 +137,7 @@
         };
         return `<div class="flow">${(B.signatures || []).map((sg) => `<div class="box flow">
             ${T.lbl(sg.label)}
-            ${T.hint(`${P} alinhamento preferencial e secundário desta assinatura.`)}
+            <p class="hint-s">Recomendações de alinhamento para esta assinatura.</p>
             <div class="grid cols-3">${Object.keys(sg.align || DEF).map((p) => tile(sg, p)).join('')}</div>
           </div>`).join('')}</div>`;
       },

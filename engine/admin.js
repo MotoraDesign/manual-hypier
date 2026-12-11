@@ -337,7 +337,8 @@
     const m = lg.closest('.alignmock'), k = `${m.closest('.panel').dataset.id}|${m.dataset.alk}`, w = m.getBoundingClientRect().width / 100;
     const o0 = D.alignoff[k] || { x: 0, y: 0 }, sx = e.clientX, sy = e.clientY; let o = o0;
     lg.setPointerCapture(e.pointerId);
-    const mv = (ev) => { o = { x: +(o0.x + (ev.clientX - sx) / w).toFixed(2), y: +(o0.y + (ev.clientY - sy) / w).toFixed(2) }; lg.style.translate = `${o.x}cqw ${o.y}cqw`; };
+    /* só horizontal: o ajuste óptico não pode desalinhar o logo na vertical */
+    const mv = (ev) => { o = { x: +(o0.x + (ev.clientX - sx) / w).toFixed(2), y: 0 }; lg.style.translate = `${o.x}cqw ${o.y}cqw`; };
     const up = () => { lg.removeEventListener('pointermove', mv); lg.removeEventListener('pointerup', up); if (o !== o0) commit((d) => { d.alignoff[k] = o; }); };
     lg.addEventListener('pointermove', mv); lg.addEventListener('pointerup', up);
   });
