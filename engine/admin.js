@@ -464,7 +464,8 @@
     const col = e.target.closest('#panels .swatch, #panels [data-copy]');
     const colHex = col && (col.classList.contains('swatch') ? (col.querySelector('.copybtn') || {}).dataset?.copy : col.dataset.copy);
     const img = isHex(colHex) ? null : e.target.closest('#panels img, #panels .imgph');
-    const blk = e.target.closest('#panels [data-added]') || e.target.closest('#panels [data-kb], #panels .dd');
+    const kb = e.target.closest('#panels [data-kb]');
+    const blk = e.target.closest('#panels [data-added]') || (kb && !kb.classList.contains('alignmock') ? kb : null) || e.target.closest('#panels .dd');
     const el = (isHex(colHex) && col) || img || blk;
     if (!el || el === target) return;
     target = el;

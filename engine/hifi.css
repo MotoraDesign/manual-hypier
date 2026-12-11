@@ -494,7 +494,7 @@ body.adm [data-addimg]{ cursor:grab; }
 .alignmock .al-logo{ height:10cqw; max-width:72%; width:auto; object-fit:contain; border-radius:0; display:block; user-select:none; }
 .alignmock.al-center .al-logo{ align-self:center; }
 .alignmock.al-right .al-logo{ align-self:flex-end; }
-.alignmock .al-lines{ display:flex; flex-direction:column; gap:2.6cqw; }
+.alignmock .al-lines{ flex:1; min-height:0; overflow:hidden; display:flex; flex-direction:column; gap:2.6cqw; }
 .alignmock .al-lines span{ display:block; height:1.5cqw; border-radius:1cqw; background:#D9DADD; }
 .alignmock .al-axis{ position:absolute; top:-20cqw; bottom:0; width:0; border-left:1px dashed var(--guide, var(--accent)); }
 .alignmock.al-left .al-axis{ left:0; }
