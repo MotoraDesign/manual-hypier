@@ -96,16 +96,16 @@ window.OVERRIDES = {
  "dd": {},
  "alignoff": {
   "alinhamento|horizontal|left": {
-   "x": -9.28,
-   "y": -0.36
+   "x": 0.55,
+   "y": -0.91
   },
   "alinhamento|horizontal-tagline|left": {
-   "x": -18.57,
+   "x": 0.54,
    "y": 0
   },
   "alinhamento|simbolo|left": {
-   "x": -12.2,
-   "y": 0
+   "x": 0.36,
+   "y": -0.36
   }
  }
 };
