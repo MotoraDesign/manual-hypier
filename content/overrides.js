@@ -91,7 +91,8 @@ window.OVERRIDES = {
  "boxbg": {
   "grid-marca|assets/diagramas/grid/simbolo-arejamento.svg": "#000000",
   "usos-indevidos|assets/diagramas/uso-incorreto-02b.svg": "#000000",
-  "alinhamento|assets/logos/assinaturas/simbolo-positivo.svg": "#000000"
+  "alinhamento|assets/logos/assinaturas/simbolo-positivo.svg": "#000000",
+  "reducao|assets/logos/assinaturas/simbolo-positivo.svg": "#000000"
  },
  "dd": {},
  "alignoff": {
@@ -107,5 +108,8 @@ window.OVERRIDES = {
    "x": 0.36,
    "y": -0.36
   }
+ },
+ "reduce": {
+  "by": "largura"
  }
 };
