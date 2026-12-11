@@ -90,6 +90,22 @@ window.OVERRIDES = {
  },
  "boxbg": {
   "grid-marca|assets/diagramas/grid/simbolo-arejamento.svg": "#000000",
-  "usos-indevidos|assets/diagramas/uso-incorreto-02b.svg": "#000000"
+  "usos-indevidos|assets/diagramas/uso-incorreto-02b.svg": "#000000",
+  "alinhamento|assets/logos/assinaturas/simbolo-positivo.svg": "#000000"
+ },
+ "dd": {},
+ "alignoff": {
+  "alinhamento|horizontal|left": {
+   "x": -9.28,
+   "y": -0.36
+  },
+  "alinhamento|horizontal-tagline|left": {
+   "x": -18.57,
+   "y": 0
+  },
+  "alinhamento|simbolo|left": {
+   "x": -12.2,
+   "y": 0
+  }
  }
 };
