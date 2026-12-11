@@ -487,3 +487,21 @@ body.adm [data-addimg]{ cursor:grab; }
 
 /* botão só com ícone na barra flutuante (ex.: duplicar) */
 .adm-float .adm-ico{ display:inline-grid; place-items:center; padding:8px 10px; }
+
+/* alinhamento: maquete nativa (página branca retrato, texto justificado, logo e linha-guia na cor ui.guide) */
+.box.alignmock{ background:#fff; aspect-ratio:4/5; padding:13% 16% 0; container-type:inline-size; overflow:hidden; border-radius:4px; }
+.alignmock .al-col{ position:relative; height:100%; display:flex; flex-direction:column; gap:12cqw; }
+.alignmock .al-logo{ height:10cqw; max-width:72%; width:auto; object-fit:contain; border-radius:0; display:block; user-select:none; }
+.alignmock.al-center .al-logo{ align-self:center; }
+.alignmock.al-right .al-logo{ align-self:flex-end; }
+.alignmock .al-lines{ display:flex; flex-direction:column; gap:2.6cqw; }
+.alignmock .al-lines span{ display:block; height:1.5cqw; border-radius:1cqw; background:#D9DADD; }
+.alignmock .al-axis{ position:absolute; top:-20cqw; bottom:0; width:0; border-left:1px dashed var(--guide, var(--accent)); }
+.alignmock.al-left .al-axis{ left:0; }
+.alignmock.al-center .al-axis{ left:50%; }
+.alignmock.al-right .al-axis{ right:0; }
+.alignmock.dark .al-lines span{ background:rgba(255,255,255,.24); }
+body.adm .alignmock .al-logo{ cursor:grab; }
+body.adm .alignmock .al-logo:active{ cursor:grabbing; }
+/* ✓/✕ clicável no modo edição */
+body.adm .dd .hd .badge{ cursor:pointer; }

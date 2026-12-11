@@ -25,6 +25,7 @@ window.BRAND = {
     ink: '#FFFFFF',       // texto
     paper: '#000000',     // fundo
     line: '',           // contornos de boxes e tabelas. Vazio = automático (ajusta ao fundo)
+    guide: '#DD3BF9',          // linhas-guia (eixo pontilhado do Alinhamento). Vazio = cor de acento
   },
 
   /* ---- paleta (HEX/RGB/CMYK — sempre com copiar) ---- */
@@ -202,7 +203,7 @@ window.BRAND = {
      Cada uma tem 3 arquivos em signaturesDir: <id>-principal.svg, <id>-positivo.svg, <id>-negativo.svg.
      Remova as que a marca não tiver. A primeira é exibida em destaque.
      Em "use", {marca} é trocado automaticamente pelo nome da marca.
-     Opcionais: minPrint (mm) e minDigital (px) → Redução; alignBad: 1 → Alinhamento com só 1 exemplo indevido. */
+     Opcionais: minPrint (mm) e minDigital (px) → Redução; align → Alinhamento: { center|left|right: ['ok'|'no', 'Título'] }, na ordem de exibição (padrão: centro ✓ preferencial, esquerda ✓ secundária, direita ✕ não recomendada). */
   signaturesDir: 'assets/logos/assinaturas',
   signatureFormats: ['svg', 'png', 'pdf'],   // botões em Downloads; arquivos em <signaturesDir>/pacotes/<id>-<formato>.zip
   signaturesZip: '',   // opcional: caminho de um .zip pronto. Vazio = o manual monta o zip com todos os SVGs da pasta.

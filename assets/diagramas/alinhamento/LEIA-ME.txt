@@ -1,3 +1,6 @@
-Alinhamento de cada assinatura (Construção → Alinhamento). Arquivos atuais são PLACEHOLDERS.
-Padrão: <assinatura>-preferencial.svg, -secundario.svg, -indevido-1.svg, -indevido-2.svg
-Se a assinatura tiver só um exemplo indevido, use alignBad: 1 nela em content/brand.js → signatures.
+Alinhamento (Construção → Alinhamento): NÃO precisa mais de arquivos aqui.
+O manual monta os quadros sozinho (página com linhas, eixo pontilhado) e encaixa a própria assinatura
+(assets/logos/assinaturas/<id>-positivo.svg; se não existir, usa -principal.svg) no centro, à esquerda e à direita.
+No modo edição: clique no ✓/✕ para alternar certo/errado, edite o título, arraste o logo para ajuste óptico
+(duplo clique no logo volta ao automático) e use "Fundo do quadro" se o logo for claro.
+Os arquivos antigos desta pasta podem ser apagados.

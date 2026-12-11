@@ -226,6 +226,9 @@
       if (!box.__dmObs && window.ResizeObserver) { box.__dmObs = new ResizeObserver(fit); box.__dmObs.observe(box); }
       fit();
     },
+    /* alinhamento: página com linhas justificadas, logo encaixado à esquerda / centro / direita e eixo pontilhado.
+       src = arquivo da assinatura (tenta positivo, depois principal). key identifica o quadro (ajuste fino do logo no modo edição) */
+    alignmock: (src, pos, key, alt) => `<div class="box alignmock al-${pos}" data-alk="${key}"><div class="al-col"><img class="al-logo" src="${src}" alt="${alt || ''}" draggable="false" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('-positivo.svg','-principal.svg')}"><div class="al-lines">${'<span></span>'.repeat(16)}</div><span class="al-axis"></span></div></div>`,
     /* o que evitar: card ✕ com imagem + texto. items = [{ src, text }]; a imagem i corresponde ao texto i */
     avoid: (items, cols = 3, group = 'evitar') => `<div class="grid cols-${cols}" data-sort="${group}">${items.map((it) => `<div class="dd no flow" data-sitem="${it.src}"><div class="hd"><span class="badge">✕</span></div>${T.pic(it.src, it.text.replace(/<[^>]+>/g, ''), 220)}${T.hint(it.text)}</div>`).join('')}</div>`,
     /* carrossel: imagem grande com setas + miniaturas. items = [{ src, cap }] */

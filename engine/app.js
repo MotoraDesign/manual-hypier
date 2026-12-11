@@ -69,6 +69,8 @@
   setVar('--paper', ui.paper);
   if (ui.primary) setVar('--on-primary', window.isDark(ui.primary) ? '#fff' : '#111');
   if (ui.accent) setVar('--on-accent', window.isDark(ui.accent) ? '#fff' : '#111');
+  /* linhas-guia (ex.: eixo do alinhamento): ui.guide; vazio = cor de acento */
+  setVar('--guide', ui.guide || 'var(--accent)');
   /* contornos de boxes e tabelas: ui.line definido = usa essa cor;
      vazio = automático, mais forte em fundo escuro (14% some no preto) */
   if (ui.line) {

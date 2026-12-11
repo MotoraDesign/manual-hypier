@@ -123,24 +123,23 @@
       crumb: 'Construção', title: 'Alinhamento da marca',
       sub: 'Cada assinatura possui um alinhamento preferencial indicado. Siga as instruções a seguir para cada uma delas:',
       render: () => {
-        /* por assinatura (brand.js → signatures): 1 preferencial, 1 secundário e 1–2 indevidos (alignBad: 1 ou 2) */
-        const dir = 'assets/diagramas/alinhamento';
-        const tile = (ok, title, file, alt) => `<div class="dd ${ok ? 'ok' : 'no'} flow" style="padding:14px">
-          <div class="hd" style="margin:0; font-size:15px"><span class="badge" style="width:20px; height:20px; font-size:11px">${ok ? '✓' : '✕'}</span> <span class="dd-t">${title}</span></div>
-          ${T.pic(`${dir}/${file}`, alt, 220)}
-        </div>`;
-        return `<div class="flow">${(B.signatures || []).map((sg) => {
-          const bad = sg.alignBad === 1 ? [1] : [1, 2];
-          return `<div class="box flow">
+        /* por assinatura: 3 quadros nativos. Padrão: centro ✓ preferencial, esquerda ✓ secundária, direita ✕ não recomendada (nessa ordem).
+           Mude por marca em brand.js → signatures[].align = { center: ['ok', 'Preferencial'], left: ['ok', 'Secundária'], right: ['no', 'Não recomendada'] }
+           ou no modo edição (clique no ✓/✕ para alternar; arraste o logo para ajuste óptico; duplo clique volta ao automático). */
+        const dir = B.signaturesDir || 'assets/logos/assinaturas';
+        const DEF = { center: ['ok', 'Preferencial'], left: ['ok', 'Secundária'], right: ['no', 'Não recomendada'] };
+        const tile = (sg, pos) => {
+          const [st, title] = (sg.align || {})[pos] || DEF[pos], ok = st === 'ok';
+          return `<div class="dd ${ok ? 'ok' : 'no'} flow" style="padding:14px" data-ddk="align|${sg.id}|${pos}">
+            <div class="hd" style="margin:0; font-size:15px"><span class="badge" style="width:20px; height:20px; font-size:11px">${ok ? '✓' : '✕'}</span> <span class="dd-t">${title}</span></div>
+            ${T.alignmock(`${dir}/${sg.id}-positivo.svg`, pos, `${sg.id}|${pos}`, `${sg.label} · ${pos}`)}
+          </div>`;
+        };
+        return `<div class="flow">${(B.signatures || []).map((sg) => `<div class="box flow">
             ${T.lbl(sg.label)}
             ${T.hint(`${P} alinhamento preferencial e secundário desta assinatura.`)}
-            <div class="grid cols-2">
-              ${tile(true, 'Preferencial', `${sg.id}-preferencial.svg`, `${sg.label} · preferencial`)}
-              ${tile(true, 'Secundário', `${sg.id}-secundario.svg`, `${sg.label} · secundário`)}
-              ${bad.map((n) => tile(false, 'Evite', `${sg.id}-indevido-${n}.svg`, `${sg.label} · indevido ${n}`)).join('')}
-            </div>
-          </div>`;
-        }).join('')}</div>`;
+            <div class="grid cols-3">${Object.keys(sg.align || DEF).map((p) => tile(sg, p)).join('')}</div>
+          </div>`).join('')}</div>`;
       },
     },
     {
