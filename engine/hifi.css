@@ -480,3 +480,7 @@ body.adm [data-sort].adm-drop{ outline:2px dashed var(--accent); outline-offset:
 
 /* quadro de grid/arejamento com fundo escuro (escolhido no modo edição): linhas claras */
 .docmock.dark .dm-lines span{ background:rgba(255,255,255,.24); }
+
+/* modo edição: botão para incluir imagem dentro de um bloco adicionado */
+.adm-addimg{ align-self:flex-start; font:inherit; font-size:13px; padding:8px 14px; border-radius:999px; border:1px dashed var(--accent); background:transparent; color:var(--accent); cursor:pointer; }
+body.adm [data-addimg]{ cursor:grab; }

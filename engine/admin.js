@@ -69,7 +69,10 @@
     if (it.type === 'image') return `<div class="box flush" data-added="${k}"><img src="${esc(it.src)}" alt="" data-orig="${k}" style="width:100%; display:block${it.ratio ? `; aspect-ratio:${it.ratio}; object-fit:cover; object-position:${it.pos || '50% 50%'}` : ''}"></div>`;
     /* bloco de texto com hierarquia: título (lbl), destaque (lead) e texto. Campos vazios não aparecem para o visitante. */
     const f = (name, tag, cls, ph) => (isAdmin || it[name]) ? `<${tag} class="${cls}" data-kt="${k}|${name}" data-ph="${ph}">${it[name] || ''}</${tag}>` : '';
-    return `<div class="box flow" data-added="${k}">${f('label', 'div', 'lbl', 'Título (opcional)')}${f('lead', 'p', 'copytext lead', 'Destaque (opcional)')}<p class="copytext" data-kt="${k}" data-ph="Texto">${it.html || ''}</p></div>`;
+    const imgs = it.imgs || [];
+    const gal = imgs.length ? `<div class="grid cols-2" data-addimgs="${k}">${imgs.map((src, i) => `<div class="box fitbox" style="aspect-ratio:16/9" data-addimg="${i}"><img src="${esc(src)}" alt=""></div>`).join('')}</div>` : '';
+    const more = isAdmin ? `<button type="button" class="adm-addimg" data-addimg-btn="${k}">+ Imagem neste bloco</button>` : '';
+    return `<div class="box flow" data-added="${k}">${f('label', 'div', 'lbl', 'Título (opcional)')}${f('lead', 'p', 'copytext lead', 'Destaque (opcional)')}<p class="copytext" data-kt="${k}" data-ph="Texto">${it.html || ''}</p>${gal}${more}</div>`;
   }
   /* ---------- ordem das imagens (arrastar no modo edição) ----------
      D.sort['<página>|<grupo>'] = [[itens do 1º bloco], [itens do 2º bloco]…]; item = data-sitem (arquivo original) */
@@ -99,18 +102,31 @@
     m.querySelector('[data-reset]').addEventListener('click', () => { commit((d) => { delete d.boxbg[k]; }); paintBox(img); m.remove(); });
     m.querySelector('[data-save]').addEventListener('click', () => { commit((d) => { if (def && v === def) delete d.boxbg[k]; else d.boxbg[k] = v; }); paintBox(img); m.remove(); });
   }
+  function autoSortTag() {
+    const h = (t) => { let x = 5381; for (let i = 0; i < t.length; i++) x = ((x << 5) + x + t.charCodeAt(i)) | 0; return (x >>> 0).toString(36); };
+    document.querySelectorAll('#panels > .panel .grid:not([data-sort]):not([data-addimgs])').forEach((g) => {
+      if (g.closest('[data-sig-page]')) return;
+      const kids = [...g.children]; if (kids.length < 2) return;
+      const ids = kids.map((c) => { const im = c.matches('img') ? c : c.querySelector('img[data-orig]'); return im && !c.querySelector('.copytext, .lbl') ? im.dataset.orig : null; });
+      if (ids.some((x) => !x)) return;
+      g.dataset.sort = 'g' + h(ids.slice().sort().join('|'));
+      kids.forEach((c, i) => { c.dataset.sitem = ids[i]; });
+    });
+  }
   function applySort() {
+    autoSortTag();
     document.querySelectorAll('#panels > .panel').forEach((p) => {
+      /* itens de toda a página: uma imagem pode ter sido levada para outra grade */
+      const all = {}; p.querySelectorAll('[data-sort] > [data-sitem]').forEach((it) => { all[it.dataset.sitem] = it; });
       Object.entries(sortGroups(p)).forEach(([grp, conts]) => {
         const saved = D.sort[`${p.dataset.id}|${grp}`]; if (!saved) return;
-        const all = {}; conts.forEach((c) => c.querySelectorAll(':scope > [data-sitem]').forEach((it) => { all[it.dataset.sitem] = it; }));
         saved.forEach((list, i) => { const c = conts[i]; if (c) list.forEach((k) => { if (all[k]) c.appendChild(all[k]); }); });
       });
     });
   }
-  function saveSort(p, grp) {
-    const conts = sortGroups(p)[grp] || [];
-    commit((d) => { d.sort[`${p.dataset.id}|${grp}`] = conts.map((c) => [...c.querySelectorAll(':scope > [data-sitem]')].map((it) => it.dataset.sitem)); });
+  function saveSort(p) {
+    const groups = sortGroups(p);
+    commit((d) => { Object.entries(groups).forEach(([grp, conts]) => { d.sort[`${p.dataset.id}|${grp}`] = conts.map((c) => [...c.querySelectorAll(':scope > [data-sitem]')].map((it) => it.dataset.sitem)); }); });
   }
   function apply() {
     index();
@@ -281,21 +297,31 @@
   })();
   (function dragSort() {
     let drag = null;
-    const prep = () => document.querySelectorAll('#panels [data-sitem]').forEach((it) => { it.draggable = true; it.querySelectorAll('img').forEach((im) => { im.draggable = false; }); });
+    const prep = () => document.querySelectorAll('#panels [data-sitem], #panels [data-addimgs] > [data-addimg]').forEach((it) => { it.draggable = true; it.querySelectorAll('img').forEach((im) => { im.draggable = false; }); });
     prep(); new MutationObserver(prep).observe(document.getElementById('panels'), { childList: true, subtree: true });
-    document.addEventListener('dragstart', (e) => { const it = e.target.closest && e.target.closest('[data-sitem]'); if (!it) return; drag = it; it.classList.add('adm-dragging'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', it.dataset.sitem); } catch (x) {} });
+    document.addEventListener('dragstart', (e) => { const it = e.target.closest && e.target.closest('[data-sitem], [data-addimg]'); if (!it) return; drag = it; it.classList.add('adm-dragging'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', it.dataset.sitem); } catch (x) {} });
     document.addEventListener('dragend', () => { if (drag) drag.classList.remove('adm-dragging'); document.querySelectorAll('.adm-drop').forEach((x) => x.classList.remove('adm-drop')); drag = null; });
-    const ok = (c) => c && drag && c.dataset.sort === drag.parentElement.dataset.sort && c.closest('.panel') === drag.closest('.panel');
+    /* fixas: qualquer grade reordenável da mesma página; imagens de bloco adicionado: só dentro do próprio bloco */
+    const ok = (c) => c && drag && (c === drag.parentElement || (c.dataset.sort && drag.parentElement.dataset.sort && c.closest('.panel') === drag.closest('.panel')));
     document.addEventListener('dragover', (e) => {
       if (!drag) return;
-      const c = e.target.closest && e.target.closest('[data-sort]'); if (!ok(c)) return;
+      const c = e.target.closest && e.target.closest('[data-sort], [data-addimgs]'); if (!ok(c)) return;
       e.preventDefault();
-      const over = e.target.closest('[data-sitem]');
+      const over = e.target.closest('[data-sitem], [data-addimg]');
       if (over && over !== drag && over.parentElement === c) { const r = over.getBoundingClientRect(); const after = (e.clientX - r.left) > r.width / 2; c.insertBefore(drag, after ? over.nextSibling : over); }
       else if (!over) c.appendChild(drag);
       document.querySelectorAll('.adm-drop').forEach((x) => x !== c && x.classList.remove('adm-drop')); c.classList.add('adm-drop');
     });
-    document.addEventListener('drop', (e) => { if (!drag) return; e.preventDefault(); const c = drag.parentElement; saveSort(c.closest('.panel'), c.dataset.sort); });
+    document.addEventListener('drop', (e) => {
+      if (!drag) return; e.preventDefault(); const c = drag.parentElement;
+      if (c.dataset.addimgs) {
+        const box = c.closest('[data-added]'), { sid, id } = addedItem(box), order = [...c.children].map((x) => +x.dataset.addimg);
+        commit((d) => { const x = (d.added[sid] || []).find((y) => String(y.id) === id); if (x && x.imgs) x.imgs = order.map((i) => x.imgs[i]); });
+        box.outerHTML = addedHTML(sid, (D.added[sid] || []).find((x) => String(x.id) === id));
+        return;
+      }
+      saveSort(c.closest('.panel'));
+    });
   })();
   const commit = (fn) => {
     const h = store.hist; h.push(JSON.stringify(D)); store.hist = h;
@@ -397,7 +423,7 @@
     F.innerHTML = el === col
       ? `<button type="button" data-f="color">Editar cor</button>`
       : img
-      ? `${img.tagName === 'IMG' && (img.closest('.panel') || {}).dataset?.id?.startsWith('pos-') ? '<button type="button" data-f="frame">Enquadrar</button>' : ''}${img.tagName === 'IMG' && visPage((img.closest('.panel') || {}).dataset?.id) && !img.closest('.sig-stage') && img.closest('.box') ? '<button type="button" data-f="boxbg">Fundo do quadro</button>' : ''}<button type="button" data-f="swap">Trocar imagem</button><button type="button" data-f="del">Remover</button>`
+      ? `${img.tagName === 'IMG' && !img.closest('[data-addimg]') && (img.closest('.panel') || {}).dataset?.id?.startsWith('pos-') ? '<button type="button" data-f="frame">Enquadrar</button>' : ''}${img.tagName === 'IMG' && !img.closest('[data-addimg]') && visPage((img.closest('.panel') || {}).dataset?.id) && !img.closest('.sig-stage') && img.closest('.box') ? '<button type="button" data-f="boxbg">Fundo do quadro</button>' : ''}<button type="button" data-f="swap">Trocar imagem</button><button type="button" data-f="del">Remover</button>`
       : `<button type="button" data-f="del">Remover bloco</button>`;
     F.hidden = false;
   });
@@ -407,6 +433,16 @@
     const act = e.target.dataset.f; if (!act || !target) return;
     const el = target;
     const added = el.closest('[data-added]');
+    const ai = el.closest && el.closest('[data-addimg]');
+    if (ai && (act === 'del' || act === 'swap')) {
+      const box = ai.closest('[data-added]'), { sid, id } = addedItem(box), i = +ai.dataset.addimg;
+      let src = null;
+      if (act === 'swap') { src = await pick(); if (!src) return; }
+      else if (!(await uiConfirm('Remover esta imagem do bloco?'))) return;
+      commit((d) => { const x = (d.added[sid] || []).find((y) => String(y.id) === id); if (x && x.imgs) { if (src) x.imgs[i] = src; else x.imgs.splice(i, 1); } });
+      box.outerHTML = addedHTML(sid, (D.added[sid] || []).find((x) => String(x.id) === id));
+      F.hidden = true; target = null; return;
+    }
     if (act === 'del') {
       if (!(await uiConfirm('Remover este item? Dá para desfazer.'))) return;
       if (added) { const [, sid, id] = added.dataset.added.split('|'); commit((d) => { d.added[sid] = (d.added[sid] || []).filter((x) => String(x.id) !== id); }); added.remove(); }
@@ -434,6 +470,14 @@
   });
 
   /* ---------- enquadrar imagem adicionada: proporção + ponto de foco (não altera o arquivo) ---------- */
+  const addedItem = (box) => { const [, sid, id] = box.dataset.added.split('|'); return { sid, id, it: (D.added[sid] || []).find((x) => String(x.id) === id) }; };
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-addimg-btn]'); if (!b) return;
+    const box = b.closest('[data-added]'); const { sid, id } = addedItem(box);
+    const src = await pick(); if (!src) return;
+    commit((d) => { const x = (d.added[sid] || []).find((y) => String(y.id) === id); if (x) (x.imgs = x.imgs || []).push(src); });
+    box.outerHTML = addedHTML(sid, (D.added[sid] || []).find((x) => String(x.id) === id));
+  });
   function frameEditor(img) {
     if (!img) return;
     const box = img.closest('[data-added]'), sid = img.closest('.panel').dataset.id;
@@ -680,7 +724,7 @@
         return path;
       };
       for (const k of Object.keys(out.images)) out.images[k] = await up(out.images[k]);
-      for (const sid of Object.keys(out.added)) for (const it of out.added[sid]) if (it.src) it.src = await up(it.src);
+      for (const sid of Object.keys(out.added)) for (const it of out.added[sid]) { if (it.src) it.src = await up(it.src); if (it.imgs) for (let i = 0; i < it.imgs.length; i++) it.imgs[i] = await up(it.imgs[i]); }
       const file = `/* GERADO PELO MODO EDIÇÃO (engine/admin.js). Não edite à mão: use "Área do administrador". */\nwindow.OVERRIDES = ${JSON.stringify(out, null, 1)};\n`;
       await gh('content/overrides.js', { message: 'manual: atualização pelo modo edição', content: b64(file) });
       store.draft = out; store.hist = [];
