@@ -217,8 +217,8 @@
         </div>
         <div class="flow">
           ${T.lbl('Exemplos aplicados')}
-          <div class="grid cols-3">${ex.ok.map((c, i) => exPic(true, c, i)).join('')}</div>
-          <div class="grid cols-3">${ex.no.map((c, i) => exPic(false, c, i)).join('')}</div>
+          ${ex.ok && ex.ok.length ? `<div class="grid cols-2">${ex.ok.map((c, i) => exPic(true, c, i)).join('')}</div>` : ''}
+          ${ex.no && ex.no.length ? `<div class="grid cols-2">${ex.no.map((c, i) => exPic(false, c, i)).join('')}</div>` : ''}
         </div>
       </div>`;
       },

@@ -75,9 +75,10 @@ window.BRAND = {
       minContrast: 3,   // combinações abaixo disso não aparecem em "Combinações possíveis"
       backgrounds: [],  // vazio = todas as cores da paleta
       overrides: {},    // { 'BG|FG': 'evitar' } para esconder uma combinação manualmente
+      /* exemplos aplicados (imagens 4:5 em assets/diagramas/figura-fundo): ok = corretos, no = evite. Lista vazia oculta o grupo */
       exemplos: {
-        ok: ['[preencher] Grafismo em X e texto em Y sobre fundo Z.', '[preencher] Grafismo em X e texto em Y sobre fundo Z.', '[preencher] Grafismo em X e texto em Y sobre fundo Z.'],
-        no: ['[preencher] Não utilize elementos em X sobre fundo Y.', '[preencher] Não utilize texto em X sobre fundo Y: contraste insuficiente.', '[preencher] Não utilize X como cor de fundo.'],
+        ok: ['[preencher] Grafismo em X e texto em Y sobre fundo Z.', '[preencher] Grafismo em X e texto em Y sobre fundo Z.', '[preencher] Grafismo em X e texto em Y sobre fundo Z.', '[preencher] Grafismo em X e texto em Y sobre fundo Z.'],
+        no: [],
       },
     },
     /* Aplicação da marca (Expressão visual → Aplicação da marca). TODOS os valores abaixo são PLACEHOLDER e variam por marca.
