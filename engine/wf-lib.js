@@ -185,7 +185,7 @@
     /* regra (até X cores, X = maior combinação) + faixas. Tudo automático: não editável como texto */
     ffBlock(list, all) {
       const max = Math.max(0, ...list.map((l) => l.colors.length));
-      return `<div class="ff-rule"><span class="ff-num">até ${max || '[preencher]'} ${max === 1 ? 'cor' : 'cores'} da paleta num mesmo layout</span><p class="hint">Abaixo, as principais combinações e suas devidas proporções.</p></div>
+      return `<div class="ff-rule"><span class="ff-num">Até ${max || '[preencher]'} ${max === 1 ? 'cor' : 'cores'} da paleta num mesmo layout</span><p class="hint">Abaixo, as principais combinações e suas devidas proporções.</p></div>
         <div class="grid cols-2" data-ff-list>${list.map((l) => T.layoutStrip(l, all)).join('')}</div>`;
     },
     /* matriz: uma faixa por fundo; figuras ordenadas do maior para o menor contraste; abaixo do mínimo não aparece */
@@ -203,7 +203,9 @@
           .sort((a, b) => b.r - a.r);
         return `<div class="ff-row${T.contrast(bg.hex, paper) < 1.25 ? ' near-paper' : ''}" data-ff-bg="${bg.hex.toUpperCase()}" style="background:${bg.hex}; color:${fg(bg.hex)}">
           <span class="ff-row-name">${bg.name}<br><small style="font-weight:500; opacity:.8">${bg.hex}</small></span>
-          <div class="ff-dots">${figs.map((c) => `<button type="button" class="ff-dot" data-copy="${c.hex}" title="${c.name} · ${c.hex} · copiar"><i style="background:${c.hex}"></i><small>${c.r.toFixed(1)}:1</small></button>`).join('')}</div>
+          <div class="ff-dots">${figs.map((c) => (c.r < min
+            ? `<button type="button" class="ff-dot low" data-copy="${c.hex}" aria-label="${c.name} · ${c.hex} · combinação de baixo contraste"><i style="background:${c.hex}"></i><span class="ff-warn" aria-hidden="true">!</span><span class="ff-tip" role="tooltip">Combinação de baixo contraste. Utilize apenas para elementos não essenciais do layout.</span><small>${c.r.toFixed(1)}:1</small></button>`
+            : `<button type="button" class="ff-dot" data-copy="${c.hex}" title="${c.name} · ${c.hex} · copiar"><i style="background:${c.hex}"></i><small>${c.r.toFixed(1)}:1</small></button>`)).join('')}</div>
         </div>`;
       }).join('')}</div>`;
     },

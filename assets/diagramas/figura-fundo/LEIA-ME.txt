@@ -1,3 +1,7 @@
-Exemplos aplicados de figura e fundo (Cores → Figura e fundo). Arquivos atuais são PLACEHOLDERS (proporção 4:5).
+Exemplos aplicados de figura e fundo (Cores → Figura e fundo).
 correto-01..03.svg / indevido-01..03.svg — legendas em content/brand.js → colors.figuraFundo.exemplos
-As combinações principais e a matriz de contraste são geradas automaticamente a partir das cores; não precisam de imagem.
+
+FORMATO: 800 × 1000 px (4:5, vertical). O manual mostra a imagem inteira nessa proporção.
+No arquivo de placeholders (Figma/Illustrator): pranchetas "correto-01" ... "indevido-03".
+
+As amostras por layout, os exemplos de impacto e manchas densas e a matriz de contraste são gerados pelas cores; não precisam de imagem.

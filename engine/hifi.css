@@ -258,7 +258,10 @@
 .ff-matrix{ display:flex; flex-direction:column; gap:10px; }
 .ff-row{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; padding:14px 20px; border-radius:var(--radius); }
 .ff-row.near-paper{ border:1px solid var(--line); }
-.ff-row .adm-ffrowedit{ margin-left:auto; }
+.ff-row .adm-ffrowedit{ margin-left:auto; background:#fff !important; color:#111 !important; border:1px solid rgba(0,0,0,.25) !important; }
+.ff-dot .ff-warn{ position:absolute; top:-4px; right:-4px; z-index:2; width:18px; height:18px; border-radius:50%; display:grid; place-items:center; background:#FFD23F; color:#111; font-size:12px; font-weight:800; line-height:1; box-shadow:0 0 0 2px rgba(0,0,0,.25); }
+.ff-dot .ff-tip{ position:absolute; bottom:calc(100% + 10px); left:50%; transform:translateX(-50%); z-index:5; width:220px; padding:9px 11px; border-radius:8px; background:#111; color:#fff; font-size:12px; font-weight:500; line-height:1.4; text-align:left; box-shadow:0 6px 20px rgba(0,0,0,.3); opacity:0; pointer-events:none; transition:opacity .12s; }
+.ff-dot.low:hover .ff-tip, .ff-dot.low:focus-visible .ff-tip{ opacity:1; }
 .ff-row-name{ width:120px; flex:0 0 120px; font-weight:700; font-size:13px; }
 .ff-dots{ display:flex; gap:14px; flex-wrap:wrap; flex:1; }
 .ff-dot{ position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; background:none; border:0; padding:0; color:inherit; font:inherit; cursor:pointer; }
