@@ -1,14 +1,14 @@
 Elementos gráficos (Elementos → Elementos gráficos)
 
-FORMATO: todas as imagens em 4:5 vertical, 800 × 1000 px (SVG ou PNG/JPG com o mesmo nome base .svg).
-O manual mostra a imagem inteira nessa proporção, sem cortar.
+FORMATO: todas as imagens em 4:5 vertical, 800 × 1000 px (SVG; o manual mostra a imagem inteira, sem cortar).
 
-NOMES (a posição na lista de content/brand.js → elementos define o número):
-  grafismo-01.svg, grafismo-02.svg ...   Os grafismos (um por grafismo/família)
-  composicao-01.svg ...                  Composição (com texto, com foto + texto...)
-  correto-01.svg ...                     Aplicações corretas
-  indevido-01.svg ...                    Aplicações a evitar
+NOMES (a posição na lista de content/brand.js → elementos define os números):
+  elemento-01.svg, elemento-02.svg ...        Visão geral: uma imagem por elemento (formas, selo, mascote, padrão...)
+  elemento-01-correto-01.svg ...              Exemplos corretos do elemento 01
+  elemento-01-indevido-01.svg ...             Exemplos a evitar do elemento 01
+  composicao-01.svg ...                       (opcional) Composição geral
+  correto-01.svg / indevido-01.svg ...        (opcional) Exemplos gerais, para marcas que não separam por elemento
 
-QUANTIDADE: igual ao tamanho de cada lista em brand.js. Lista vazia ([]) oculta o grupo.
-No arquivo de placeholders (Figma/Illustrator): uma prancheta por imagem, com o nome exato do arquivo.
-Textos de cada grupo e legendas: doc de Expressão visual → 11. Elementos gráficos.
+QUANTIDADE: igual ao tamanho de cada lista em brand.js. Lista vazia ([]) ou ausente oculta o bloco.
+No arquivo de placeholders (Figma/Illustrator): uma Section por elemento, com as pranchetas dentro, cada uma com o nome exato do arquivo.
+Textos e legendas: doc de Expressão visual → 11. Elementos gráficos.
