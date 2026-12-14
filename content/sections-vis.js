@@ -230,22 +230,19 @@
       render: () => {
         const A = B.colors.aplicacao || {}, FP = A.foraPaleta || {}, FO = A.fotos || {};
         return `<div class="flow">
-        ${A.destaques && A.destaques.length ? `<div class="box flow">
+        <div class="box flow">
           ${T.lbl('Principais variações')}
           ${T.body(`As assinaturas ${T.de()} possuem variações de cores, recomendadas para diferentes contextos e tipos de fundo. Sempre que possível, priorize a aplicação em [preencher: duas cores], por garantir melhor legibilidade e consistência visual.`)}
-          <div class="grid cols-2">${A.destaques.map((d) => `<div class="ap-feature" style="background:${d.bg}; color:${window.isDark(d.bg) ? '#fff' : '#1a1a1a'}${d.logos.length > 1 ? '; grid-column:1 / -1' : ''}">
-            <span class="ap-fl">${d.label}</span>
-            <div class="ap-flogos">${d.logos.map(([c1, c2]) => T.logoArt(c1, c2)).join('')}</div>
-          </div>`).join('')}</div>
-        </div>` : ''}
+          <div class="grid cols-2" data-ap-hl data-noedit>${T.apHLHtml()}</div>
+        </div>
         ${[
-          ['Marca colorida', A.colorido || [], 'colorido'],
-          ['Positivo e negativo', (A.pn || []).map((h) => [h, h]), 'pn'],
-          ['Monocromática', (A.mono || []).map((h) => [h, h]), 'mono'],
-        ].filter(([, p]) => p.length).map(([t, p, k]) => `<div class="box flow">
+          ['Marca colorida', 'colorido'],
+          ['Positivo e negativo', 'pn'],
+          ['Monocromática', 'mono'],
+        ].filter(([, k]) => T.apVersions(k).length).map(([t, k]) => `<div class="box flow">
           ${T.lbl(t)}
           ${(A.textos || {})[k] ? T.body(A.textos[k]) : ''}
-          ${T.apGroup(p, A)}
+          ${T.apGroup(k)}
         </div>`).join('')}
         ${A.importante ? `<div class="box"><p class="ap-note"><b>IMPORTANTE!</b> ${A.importante}</p></div>` : ''}
         <div class="box flow">
@@ -253,8 +250,8 @@
           ${T.body('Para aplicar a marca em monocromia (preto e branco) sobre um fundo em escala de cinza, deve-se observar onde os contrastes são mais visíveis. São os casos de etiquetas com código de barra, documentos que podem ser fotocopiados ou impressos em preto e branco, entre outros.')}
           <div class="tone-strip">${[10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((p) => `<div style="background:rgba(0,0,0,${p / 100}); color:${p >= 60 ? '#fff' : '#000'}">${p}%</div>`).join('')}</div>
           <div class="grid cols-2">
-            ${T.dd(true, '≤ 50% preto', `<div class="grid cols-2">${T.apTile('#FFFFFF', '#000000', '#000000', 'ok')}${T.apTile('#808080', '#000000', '#000000', 'ok')}</div>` + T.hint('Marca na versão positiva (preta).'))}
-            ${T.dd(true, '≥ 60% preto', `<div class="grid cols-2">${T.apTile('#666666', '#FFFFFF', '#FFFFFF', 'ok')}${T.apTile('#000000', '#FFFFFF', '#FFFFFF', 'ok')}</div>` + T.hint('Marca na versão negativa (branca).'))}
+            ${T.dd(true, '≤ 50% preto', `<div class="grid cols-2">${T.apTileImg('#FFFFFF', 'positivo', 'ok', '', true)}${T.apTileImg('#808080', 'positivo', 'ok', '', true)}</div>` + T.hint('Marca na versão positiva (preta).'))}
+            ${T.dd(true, '≥ 60% preto', `<div class="grid cols-2">${T.apTileImg('#666666', 'negativo', 'ok', '', true)}${T.apTileImg('#000000', 'negativo', 'ok', '', true)}</div>` + T.hint('Marca na versão negativa (branca).'))}
           </div>
         </div>
         ${FP.exemplos && FP.exemplos.length ? `<div class="box flow">

@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   const B = window.BRAND || {}, CFG = B.admin || {};
-  const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [], frames: {}, sort: {}, sigbg: {}, boxbg: {}, dd: {}, alignoff: {}, reduce: {}, fflayouts: null, ffcombos: null, ffmatrix: null, caps: {} }, window.OVERRIDES || {});
+  const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [], frames: {}, sort: {}, sigbg: {}, boxbg: {}, dd: {}, alignoff: {}, reduce: {}, fflayouts: null, ffcombos: null, ffmatrix: null, caps: {}, ap: {}, aphl: null }, window.OVERRIDES || {});
   const KEY = 'manual-admin:' + (B.name || 'marca');
   const TEXT_SEL = '.copytext, .lbl, .dd-t, .hint, .quote, .sb-txt, li, .lvl-title, .lvl-eyebrow, figcaption, .hc-tt, .hc-sb, .hero-line, .hero-intro, .dt-q, h2, h3, .chip, .part-tag, .sb-lbl, .am-lbl, .nt-row > span, .nt-group, .nt-head > span, .ap-fl, .ap-note, .lvl-name, .ff-num';
   const BLOCK_SEL = '.box, figure, .slogan-banner';
@@ -183,6 +183,24 @@
       const add = document.createElement('div'); add.innerHTML = `<button type="button" class="btn adm-ffadd" data-ffc-edit="${kind}|-1">+ Amostra</button>`; g.appendChild(add);
     });
   }
+  /* Aplicação da marca: combinações (D.ap = { 'BG|versão': ok/no/off }) e principais variações (D.aphl) */
+  function apPaint() {
+    document.querySelectorAll('[data-ap-group]').forEach((g) => {
+      g.innerHTML = T.apTiles(g.dataset.apGroup, D.ap);
+      const box = g.closest('.box'); if (box) box.hidden = false;
+      if (isAdmin && !(g.nextElementSibling && g.nextElementSibling.matches('[data-ap-edit]'))) g.insertAdjacentHTML('afterend', `<button type="button" class="btn adm-capbtn" data-ap-edit="${g.dataset.apGroup}">Editar amostras</button>`);
+    });
+    document.querySelectorAll('[data-ap-hl]').forEach((w) => {
+      w.innerHTML = T.apHLHtml(D.aphl || null);
+      if (!isAdmin) return;
+      [...w.children].forEach((f, i) => {
+        const it = document.createElement('div'); it.className = 'adm-ffitem'; it.style.gridColumn = f.style.gridColumn;
+        it.innerHTML = `<div class="adm-ffbtns"><button type="button" class="btn" data-aphl-edit="${i}">Editar amostra</button><button type="button" class="btn" data-ff-del="aphl|${i}">Remover amostra</button><span class="adm-ffgrip" title="Arraste para reordenar">⠿</span></div>`;
+        it.draggable = true; it.dataset.ffi = i; f.replaceWith(it); it.appendChild(f);
+      });
+      w.insertAdjacentHTML('beforeend', '<div><button type="button" class="btn adm-ffadd" data-aphl-edit="-1">+ Amostra</button></div>');
+    });
+  }
   function apply() {
     index();
     document.querySelectorAll('[data-kt]').forEach((el) => { const v = D.texts[el.dataset.kt]; if (v != null) el.innerHTML = v; });
@@ -211,6 +229,7 @@
     applySort();
     document.querySelectorAll('[data-reduce-page]').forEach((pg) => T.__redPaint(pg, T.reduceState(D.reduce)));
     ffPaint();
+    apPaint();
     /* legendas opcionais */
     document.querySelectorAll('#panels [data-cap]').forEach((c) => {
       const k = c.dataset.cap, t = D.caps && D.caps[k] !== undefined ? D.caps[k] : c.dataset.capDef || '';
@@ -459,6 +478,7 @@
       sort: JSON.stringify(d.sort || {}) === JSON.stringify(p.sort || {}) ? 0 : Object.keys(Object.assign({}, d.sort, p.sort || {})).filter((k) => JSON.stringify(d.sort[k]) !== JSON.stringify((p.sort || {})[k])).length,
       reduce: JSON.stringify(d.reduce || {}) === JSON.stringify(p.reduce || {}) ? 0 : 1,
       caps: JSON.stringify(d.caps || {}) === JSON.stringify(p.caps || {}) ? 0 : 1,
+      ap: JSON.stringify(d.ap || {}) === JSON.stringify(p.ap || {}) && JSON.stringify(d.aphl || null) === JSON.stringify(p.aphl || null) ? 0 : 1,
       fflayouts: JSON.stringify(d.fflayouts || null) === JSON.stringify(p.fflayouts || null) && JSON.stringify(d.ffcombos || null) === JSON.stringify(p.ffcombos || null) && JSON.stringify(d.ffmatrix || null) === JSON.stringify(p.ffmatrix || null) ? 0 : 1,
       dd: Object.keys(Object.assign({}, d.dd, p.dd || {})).filter((k) => d.dd[k] !== (p.dd || {})[k]).length,
       alignoff: Object.keys(Object.assign({}, d.alignoff, p.alignoff || {})).filter((k) => JSON.stringify(d.alignoff[k]) !== JSON.stringify((p.alignoff || {})[k])).length,
@@ -474,7 +494,7 @@
   B_.className = 'adm-bar';
   document.body.appendChild(B_);
   function bar() {
-    const c = changes(), total = c.texts + c.images + c.removed + c.added + c.trees + c.positions + c.colors + c.modules + c.frames + c.sort + c.sigbg + c.boxbg + c.dd + c.alignoff + c.reduce + c.fflayouts + c.caps;
+    const c = changes(), total = c.texts + c.images + c.removed + c.added + c.trees + c.positions + c.colors + c.modules + c.frames + c.sort + c.sigbg + c.boxbg + c.dd + c.alignoff + c.reduce + c.fflayouts + c.caps + c.ap;
     B_.innerHTML = `
       <span class="adm-st"><b>Modo edição</b> · ${total ? `rascunho com ${total} alteração(ões) não publicada(s)` : 'sem alterações pendentes'}</span>
       <span class="adm-actions">
@@ -537,7 +557,7 @@
     if (e.target.closest('.adm-float, .adm-bar, .adm-modal')) return;
     const col = e.target.closest('#panels .swatch, #panels [data-copy]');
     const colHex = col && (col.classList.contains('swatch') ? (col.querySelector('.copybtn') || {}).dataset?.copy : col.dataset.copy);
-    const img = isHex(colHex) ? null : e.target.closest('#panels img, #panels .imgph');
+    const img = isHex(colHex) || e.target.closest('.ap-tile, .ap-feature') ? null : e.target.closest('#panels img, #panels .imgph');
     const kb = e.target.closest('#panels [data-kb]');
     const blk = e.target.closest('#panels [data-added]') || (kb && !kb.classList.contains('alignmock') ? kb : null) || e.target.closest('#panels .dd');
     const el = (isHex(colHex) && col) || img || blk;
@@ -817,6 +837,13 @@
     if (e.target.closest('[data-ff-add]')) ffEditor(-1);
     const b = e.target.closest('[data-ff-edit]'); if (b) ffEditor(+b.dataset.ffEdit);
     const c = e.target.closest('[data-ffc-edit]'); if (c) { const [k, i] = c.dataset.ffcEdit.split('|'); ffComboEditor(k, +i); }
+    const apt = e.target.closest('#panels .ap-tile[data-ap]:not([data-ap-fixed])');
+    if (apt && !e.target.closest('.adm-float')) {
+      const k = apt.dataset.ap, cur = apt.dataset.apSt || apt.dataset.apAuto || 'ok';
+      commit((d) => { d.ap = Object.assign({}, d.ap, { [k]: cur === 'no' ? 'ok' : 'no' }); }); apPaint(); recolor();
+    }
+    const ape = e.target.closest('[data-ap-edit]'); if (ape) apGroupEditor(ape.dataset.apEdit);
+    const aph = e.target.closest('[data-aphl-edit]'); if (aph) apHLEditor(+aph.dataset.aphlEdit);
     const cb = e.target.closest('[data-cap-edit]');
     if (cb) {
       const k = cb.dataset.capEdit, c = cb.previousElementSibling, cur = (D.caps && D.caps[k] !== undefined ? D.caps[k] : (c && c.dataset.capDef) || '');
@@ -828,6 +855,42 @@
     const mx = e.target.closest('[data-ffm-edit]'); if (mx) ffMatrixEditor(mx.dataset.ffmEdit);
     const r = e.target.closest('[data-ff-del]'); if (r) { const [k, i] = r.dataset.ffDel.split('|'); uiConfirm('Remover esta amostra?').then((ok) => { if (ok) ffSet(k, (l) => { l.splice(+i, 1); return l; }); }); }
   });
+  /* Aplicação da marca: estado de cada combinação de um grupo */
+  function apGroupEditor(kind) {
+    const g = document.querySelector(`[data-ap-group="${kind}"]`), pal = T.ffPalette();
+    const auto = {}; if (g) g.querySelectorAll('.ap-tile[data-ap]').forEach((t) => { auto[t.dataset.ap] = t.dataset.apAuto || ''; });
+    const bgs = [...new Set(pal.map((c) => c.hex.toUpperCase()))], vers = T.apVersions(kind), ov = D.ap || {};
+    const nm = (h) => esc((pal.find((c) => c.hex.toUpperCase() === h) || {}).name || h);
+    const rows = vers.map((v) => bgs.map((bg) => {
+      const k = `${bg}|${v}`, a = auto[k]; if (a === 'missing') return '';
+      const s = ov[k] || '', autoTxt = a === 'skip' ? 'mesma cor' : a === 'no' ? 'não recomendada' : 'recomendada';
+      return `<label class="adm-aprow"><i style="background:${bg}"></i><span>${esc(T.apVerLabel(v))} sobre ${nm(bg)}</span><select data-k="${k}"><option value=""${s ? '' : ' selected'}>Automático (${autoTxt})</option><option value="ok"${s === 'ok' ? ' selected' : ''}>Recomendada</option><option value="no"${s === 'no' ? ' selected' : ''}>Não recomendada</option><option value="off"${s === 'off' ? ' selected' : ''}>Ocultar</option></select></label>`;
+    }).join('')).join('');
+    const m = modal(`<h3>Editar amostras</h3><p class="hint">Automático segue o contraste entre o arquivo da assinatura e o fundo. Também dá para clicar num quadro para alternar entre recomendada e não recomendada.</p><div class="adm-aplist">${rows || '<p class="hint">Nenhuma versão encontrada em assets/logos/assinaturas.</p>'}</div><div class="adm-row"><button type="button" data-close>Cancelar</button><button type="button" class="pri" data-save>Salvar</button></div>`);
+    m.querySelector('[data-save]').addEventListener('click', () => {
+      commit((d) => { const x = Object.assign({}, d.ap); m.querySelectorAll('select[data-k]').forEach((s) => { if (s.value) x[s.dataset.k] = s.value; else delete x[s.dataset.k]; }); d.ap = x; });
+      apPaint(); recolor(); m.remove();
+    });
+  }
+  /* Aplicação da marca: uma das principais variações (fundo + versões da assinatura) */
+  function apHLEditor(idx) {
+    const list = T.apHL(D.aphl || null), isNew = idx < 0 || idx >= list.length, pal = T.ffPalette();
+    const cur = isNew ? { bg: '#FFFFFF', vers: ['positivo'], label: '' } : JSON.parse(JSON.stringify(list[idx]));
+    const vers = ['principal', 'positivo', 'negativo', ...T.apVersions('mono')];
+    const m = modal(`<h3>${isNew ? 'Nova amostra' : 'Editar amostra'}</h3>
+      <div class="adm-ffrow adm-ffrow2"><i data-sw style="background:${cur.bg}"></i><span>Fundo</span><select data-bg>${pal.map((c) => `<option value="${c.hex}"${c.hex.toUpperCase() === String(cur.bg).toUpperCase() ? ' selected' : ''}>${esc(c.name)} · ${c.hex}</option>`).join('')}</select></div>
+      <label class="adm-field">Título (vazio = "Fundo + nome da cor")<input data-label value="${esc(cur.label || '')}"></label>
+      <div class="lbl" style="margin:12px 0 4px">Versões da assinatura</div>
+      <div class="adm-ffchecks">${vers.map((v) => `<label><input type="checkbox" value="${v}"${cur.vers.includes(v) ? ' checked' : ''}><img src="${T.apFile(v)}" alt="" style="width:26px; height:26px; object-fit:contain; background:${cur.bg}; border-radius:6px" onerror="this.closest('label').remove()"><span>${esc(T.apVerLabel(v))}</span><small></small></label>`).join('')}</div>
+      <div class="adm-row">${isNew ? '' : '<button type="button" data-delc style="margin-right:auto">Remover amostra</button>'}<button type="button" data-close>Cancelar</button><button type="button" class="pri" data-save>Salvar</button></div>`);
+    m.querySelector('[data-bg]').addEventListener('change', (e) => { m.querySelector('[data-sw]').style.background = e.target.value; m.querySelectorAll('.adm-ffchecks img').forEach((i) => { i.style.background = e.target.value; }); });
+    m.querySelector('[data-save]').addEventListener('click', () => {
+      const it = { bg: m.querySelector('[data-bg]').value, vers: [...m.querySelectorAll('.adm-ffchecks input:checked')].map((i) => i.value), label: m.querySelector('[data-label]').value.trim() };
+      ffSet('aphl', (l) => { if (isNew) l.push(it); else l[idx] = it; return l; }); m.remove();
+    });
+    const del = m.querySelector('[data-delc]');
+    if (del) del.addEventListener('click', async () => { m.remove(); if (await uiConfirm('Remover esta amostra?')) ffSet('aphl', (l) => { l.splice(idx, 1); return l; }); });
+  }
   /* combinações possíveis: marcar quais cores aparecem sobre um fundo */
   function ffMatrixEditor(bg) {
     const pal = T.ffPalette(), FF = (B.colors || {}).figuraFundo || {}, min = FF.minContrast || 3;
@@ -845,6 +908,7 @@
   }
   /* altera a lista de amostras: k = 'layouts' (cores por layout) ou o tipo de exemplo ('impacto', 'denso') */
   function ffSet(k, fn) {
+    if (k === 'aphl') { const l = fn(T.apHL(D.aphl || null)); commit((d) => { d.aphl = l; }); apPaint(); recolor(); return; }
     if (k === 'layouts') { const l = fn(T.ffLayouts(D.fflayouts || null)); commit((d) => { d.fflayouts = l; }); }
     else { const l = fn(T.ffCombos(k, (D.ffcombos || {})[k])); commit((d) => { d.ffcombos = Object.assign({}, d.ffcombos, { [k]: l }); }); }
     ffPaint(); recolor();
@@ -852,7 +916,7 @@
   /* arrastar para reordenar amostras (só dentro da mesma lista) */
   (function ffDrag() {
     let drag = null;
-    const listKey = (el) => { const c = el && el.parentElement; return c && (c.dataset.ffList != null ? 'layouts' : c.dataset.ffCombos); };
+    const listKey = (el) => { const c = el && el.parentElement; return c && (c.dataset.ffList != null ? 'layouts' : c.dataset.apHl != null ? 'aphl' : c.dataset.ffCombos); };
     document.addEventListener('dragstart', (e) => { const it = e.target.closest && e.target.closest('.adm-ffitem[data-ffi]'); if (!it) return; drag = it; it.classList.add('adm-dragging'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', 'ff'); } catch (x) {} });
     document.addEventListener('dragover', (e) => {
       if (!drag) return; const over = e.target.closest && e.target.closest('.adm-ffitem[data-ffi]');
@@ -1060,7 +1124,7 @@
     if (a === 'review') {
       const c = changes();
       const m = modal(`<h3>Revisar alterações</h3>
-        <ul class="adm-sum"><li>Textos alterados: <b>${c.texts}</b></li><li>Imagens trocadas: <b>${c.images}</b></li><li>Imagens reenquadradas: <b>${c.frames}</b></li><li>Imagens reordenadas: <b>${c.sort}</b></li><li>Fundos de assinatura alterados: <b>${c.sigbg}</b></li><li>Fundos de quadro alterados: <b>${c.boxbg}</b></li><li>Certo/errado alternados: <b>${c.dd}</b></li><li>Logos ajustados no alinhamento: <b>${c.alignoff}</b></li><li>Redução alterada: <b>${c.reduce ? 'sim' : 'não'}</b></li><li>Legendas alteradas: <b>${c.caps ? 'sim' : 'não'}</b></li><li>Amostras de figura e fundo alteradas: <b>${c.fflayouts ? 'sim' : 'não'}</b></li><li>Itens removidos ou restaurados: <b>${c.removed}</b></li><li>Blocos adicionados: <b>${c.added}</b></li><li>Árvores de decisão alteradas: <b>${c.trees}</b></li><li>Pontos da matriz movidos: <b>${c.positions}</b></li><li>Cores alteradas: <b>${c.colors}</b></li><li>Módulos do projeto alterados: <b>${c.modules ? 'sim' : 'não'}</b></li></ul>
+        <ul class="adm-sum"><li>Textos alterados: <b>${c.texts}</b></li><li>Imagens trocadas: <b>${c.images}</b></li><li>Imagens reenquadradas: <b>${c.frames}</b></li><li>Imagens reordenadas: <b>${c.sort}</b></li><li>Fundos de assinatura alterados: <b>${c.sigbg}</b></li><li>Fundos de quadro alterados: <b>${c.boxbg}</b></li><li>Certo/errado alternados: <b>${c.dd}</b></li><li>Logos ajustados no alinhamento: <b>${c.alignoff}</b></li><li>Redução alterada: <b>${c.reduce ? 'sim' : 'não'}</b></li><li>Aplicação da marca alterada: <b>${c.ap ? 'sim' : 'não'}</b></li><li>Legendas alteradas: <b>${c.caps ? 'sim' : 'não'}</b></li><li>Amostras de figura e fundo alteradas: <b>${c.fflayouts ? 'sim' : 'não'}</b></li><li>Itens removidos ou restaurados: <b>${c.removed}</b></li><li>Blocos adicionados: <b>${c.added}</b></li><li>Árvores de decisão alteradas: <b>${c.trees}</b></li><li>Pontos da matriz movidos: <b>${c.positions}</b></li><li>Cores alteradas: <b>${c.colors}</b></li><li>Módulos do projeto alterados: <b>${c.modules ? 'sim' : 'não'}</b></li></ul>
         <p class="hint">Publicar grava as alterações no repositório${store.gh.repo ? ` <b>${esc(store.gh.repo)}</b>` : ''} e elas ficam visíveis para todos.</p>
         <div class="adm-row"><button type="button" data-close>Continuar editando</button><button type="button" class="pri" data-pub>Publicar</button></div>`);
       m.querySelector('[data-pub]').addEventListener('click', (ev) => publish(ev.target));

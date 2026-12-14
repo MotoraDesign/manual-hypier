@@ -8,3 +8,8 @@ A lista de assinaturas fica em content/brand.js → signatures. Remova as que a 
 Versões extras de cor: <assinatura>-<cor>.svg (ex.: horizontal-roxo.svg) viram botões automaticamente.
 Se uma assinatura não tiver o arquivo de uma versão, o manual mostra "Esta assinatura não tem a versão X" e desativa o download.
 O fundo da prévia de cada versão pode ser ajustado no modo edição (não muda o SVG baixado, que é transparente).
+
+APLICAÇÃO DA MARCA (Cores → Aplicação da marca)
+  Usa os arquivos da assinatura principal (a 1ª da lista): -principal (Marca colorida), -positivo e -negativo,
+  e as versões com o nome de uma cor da paleta (ex.: horizontal-rosa-claro.svg) para a Monocromática.
+  Grupo sem nenhum arquivo some sozinho. O contraste é calculado a partir das cores do próprio SVG.

@@ -241,10 +241,78 @@
       }));
       return `<div class="ap-grid">${tiles.join('')}</div>`;
     },
+    /* ---- Aplicação da marca: arquivos reais da assinatura principal (assets/logos/assinaturas/<principal>-<versão>.svg) ---- */
+    slug: (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+    apSig: () => ((B().signatures || [])[0] || {}).id || 'horizontal',
+    apFile: (ver) => `${B().signaturesDir || 'assets/logos/assinaturas'}/${T.apSig()}-${ver}.svg`,
+    /* versões de cada grupo: colorida = principal; positivo e negativo; monocromática = uma versão por cor da paleta (arquivo com o nome da cor) */
+    apVersions(kind) {
+      if (kind === 'colorido') return ['principal'];
+      if (kind === 'pn') return ['positivo', 'negativo'];
+      const fixed = ['principal', 'positivo', 'negativo'];
+      return T.ffPalette().map((c) => T.slug(c.name)).filter((v, i, a) => v && a.indexOf(v) === i && !fixed.includes(v));
+    },
+    apVerLabel(ver) {
+      const c = T.ffPalette().find((x) => T.slug(x.name) === ver);
+      return c ? c.name : ({ principal: 'Principal', positivo: 'Positivo', negativo: 'Negativo' }[ver] || ver);
+    },
+    /* estado de uma combinação: ajuste do modo edição (ok / no / off) ou automático (pelo contraste do arquivo) */
+    apOv: (ov) => ov || (window.OVERRIDES || {}).ap || {},
+    apTileImg(bg, ver, st, extra = '', fixed) {
+      return `<div class="ap-tile${st === 'no' ? ' no' : ''}" data-ap="${String(bg).toUpperCase()}|${ver}"${st ? ` data-ap-st="${st}"` : ''}${fixed ? ' data-ap-fixed' : ''} style="background-color:${bg}${extra}"><img class="ap-img" src="${T.apFile(ver)}" alt="${T.apVerLabel(ver)}" onload="T.__apLoad(this)" onerror="T.__apMiss(this)"></div>`;
+    },
+    apTiles(kind, ov) {
+      const o = T.apOv(ov), bgs = [...new Set(T.ffPalette().map((c) => c.hex.toUpperCase()))];
+      const out = [];
+      T.apVersions(kind).forEach((ver) => bgs.forEach((bg) => { const st = o[`${bg}|${ver}`] || ''; if (st !== 'off') out.push(T.apTileImg(bg, ver, st)); }));
+      return out.join('');
+    },
+    apGroup: (kind, ov) => `<div class="ap-grid" data-ap-group="${kind}">${T.apTiles(kind, ov)}</div>`,
+    /* principais variações: [{ bg, vers:['principal', ...], label? }] */
+    apHL(list) {
+      const o = Array.isArray(list) ? list : (window.OVERRIDES || {}).aphl;
+      const A = (B().colors || {}).aplicacao || {};
+      const l = Array.isArray(o) ? o : (Array.isArray(A.destaques) && A.destaques.length && A.destaques[0].vers ? A.destaques : [{ bg: '#FFFFFF', vers: ['principal', 'positivo'] }, { bg: '#000000', vers: ['negativo'] }]);
+      return l.map((d) => ({ bg: d.bg, vers: (d.vers || []).slice(), label: d.label || '' }));
+    },
+    apHLHtml(list) {
+      return T.apHL(list).map((d) => `<div class="ap-feature" data-ap-hl-item style="background:${d.bg}; color:${window.isDark && window.isDark(d.bg) ? '#fff' : '#1a1a1a'}${d.vers.length > 1 ? '; grid-column:1 / -1' : ''}">
+            <span class="ap-fl">${d.label || `Fundo ${String(T.colorName(d.bg, T.ffPalette())).toLowerCase()}`}</span>
+            <div class="ap-flogos">${d.vers.map((v) => `<img class="ap-img" src="${T.apFile(v)}" alt="${T.apVerLabel(v)}" onerror="this.remove()">`).join('')}</div>
+          </div>`).join('');
+    },
+    /* cores usadas num SVG (para o contraste automático) */
+    __apColors: {},
+    __apFileColors(src) {
+      if (!T.__apColors[src]) T.__apColors[src] = fetch(src).then((r) => (r.ok ? r.text() : '')).then((t) => {
+        const norm = (h) => { h = h.toLowerCase(); if (h === 'white') return '#ffffff'; if (h === 'black') return '#000000'; if (/^#[0-9a-f]{3}$/.test(h)) h = '#' + h.slice(1).split('').map((c) => c + c).join(''); return /^#[0-9a-f]{6}$/.test(h) ? h : null; };
+        const found = [...t.matchAll(/(?:fill|stroke)\s*[:=]\s*["']?\s*(#[0-9a-fA-F]{3,6}\b|white|black)/g)].map((m) => norm(m[1])).filter(Boolean);
+        return t ? [...new Set(found.length ? found : ['#000000'])] : null;
+      }).catch(() => null);
+      return T.__apColors[src];
+    },
+    __apLoad(img) {
+      const tile = img.closest('.ap-tile'); if (!tile || tile.hasAttribute('data-ap-fixed') || tile.dataset.apSt) return;
+      const A = (B().colors || {}).aplicacao || {}, bg = tile.dataset.ap.split('|')[0];
+      T.__apFileColors(img.getAttribute('src')).then((cols) => {
+        if (!cols || tile.dataset.apSt) return;
+        const r = cols.map((c) => T.contrast(bg, c)), max = Math.max(...r), min = Math.min(...r);
+        if (max < 1.15) { tile.dataset.apAuto = 'skip'; tile.hidden = true; T.__apEmpty(tile); return; }
+        tile.dataset.apAuto = max >= (A.minContrast || 3) && min >= (A.minSecondary || 1.8) ? 'ok' : 'no';
+        tile.classList.toggle('no', tile.dataset.apAuto === 'no');
+      });
+    },
+    __apMiss(img) { const tile = img.closest('.ap-tile'); if (!tile) return; tile.dataset.apAuto = 'missing'; tile.hidden = true; T.__apEmpty(tile); },
+    /* grupo sem nenhuma combinação (ex.: marca sem versão colorida) some da página */
+    __apEmpty(tile) {
+      const g = tile.closest('[data-ap-group]'); if (!g) return;
+      const box = g.closest('.box'); if (box && ![...g.children].some((t) => !t.hidden)) box.hidden = !document.body.classList.contains('adm');
+    },
+    /* fundos livres e fotos: positivo (preto) ou negativo (branco), o de maior contraste */
     apFree(ex) {
-      if (ex.photo) return T.apTile('#9AA3AE', ex.logo, ex.logo, 'ok', `; background-image:url('${ex.photo}')`);
+      if (ex.photo) return T.apTileImg('#9AA3AE', String(ex.logo).toUpperCase() === '#FFFFFF' ? 'negativo' : 'positivo', 'ok', `; background-image:url('${ex.photo}')`, true);
       const logo = ex.logo || (T.contrast(ex.bg, '#000000') >= T.contrast(ex.bg, '#FFFFFF') ? '#000000' : '#FFFFFF');
-      return T.apTile(ex.bg, logo, logo, 'ok');
+      return T.apTileImg(ex.bg, logo.toUpperCase() === '#FFFFFF' ? 'negativo' : 'positivo', 'ok', '', true);
     },
 
     /* ---- imagens ---- */

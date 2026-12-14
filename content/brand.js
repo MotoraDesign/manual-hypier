@@ -85,21 +85,13 @@ window.BRAND = {
        Cores em HEX. Logo em duas cores = [cor do símbolo, cor do nome]; uma cor = mesmo HEX nas duas posições.
        A matriz decide sozinha o que é recomendado pelo contraste (minContrast para o nome, minSecondary para o símbolo).
        overrides: { 'FUNDO|SIMBOLO|NOME': 'ok' | 'no' } para decisões manuais. */
+    /* Aplicação da marca: os quadros usam os arquivos da assinatura PRINCIPAL (a 1ª de signatures)
+       em assets/logos/assinaturas: <principal>-principal.svg (Marca colorida), -positivo/-negativo,
+       e uma versão por cor da paleta com o nome da cor (ex.: horizontal-rosa-claro.svg → Monocromática).
+       Fundos = cores da paleta. Recomendada/não recomendada sai do contraste; ajuste no modo edição. */
     aplicacao: {
-      minContrast: 3,
-      minSecondary: 1.8,
-      destaques: [
-        { label: 'Fundo areia', bg: '#F4F1EC', logos: [['#E2725B', '#000000'], ['#DD3BF9', '#14202E']] },
-        { label: 'Fundo azul noite', bg: '#000000', logos: [['#E2725B', '#F4F1EC']] },
-        { label: 'Fundo grafite', bg: '#14202E', logos: [['#EF5329', '#FFFFFF']] },
-        { label: 'Fundo terracota', bg: '#E2725B', logos: [['#000000', '#14202E']] },
-        { label: 'Fundo âmbar', bg: '#EF5329', logos: [['#E2725B', '#000000']] },
-      ],
-      backgrounds: ['#000000', '#14202E', '#E2725B', '#EF5329', '#DD3BF9', '#F4F1EC', '#FFFFFF'],
-      pn: ['#000000', '#FFFFFF'],
-      colorido: [['#E2725B', '#000000'], ['#E2725B', '#F4F1EC'], ['#EF5329', '#FFFFFF'], ['#DD3BF9', '#14202E']],
-      mono: ['#000000', '#E2725B', '#EF5329', '#F4F1EC'],
-      overrides: {},
+      minContrast: 3,      // contraste mínimo da cor da assinatura sobre o fundo
+      minSecondary: 1.8,   // em assinaturas de mais de uma cor: mínimo da cor de menor contraste
       importante: '[preencher] Observação importante, se houver (ex.: versões claras sobre fundos escuros com compensação óptica de espessura). Deixe vazio para ocultar.',
       textos: {
         colorido: 'Abaixo, combinações de cor de assinatura e cor de fundo recomendadas e não recomendadas, dentro da paleta de cor da marca. [preencher] regra específica, se houver (ex.: qual parte da assinatura fica na cor de maior contraste).',
@@ -199,7 +191,6 @@ window.BRAND = {
     /* logo principal em SVG inline para os exemplos de Aplicação da marca.
        Troque os fills por style="fill:var(--c1)" (símbolo) e style="fill:var(--c2)" (nome) — o manual recolore sozinho.
        Se vazio, usa máscara CSS de logos.principal (uma cor só). */
-    principalSvg: '<svg viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg"><path style="fill:var(--c1)" fill-rule="evenodd" d="M50 6a44 44 0 1 1 0 88a44 44 0 0 1 0-88zm0 24a20 20 0 1 0 0 40a20 20 0 0 0 0-40z"/><text x="110" y="68" font-family="Trebuchet MS, Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-1" style="fill:var(--c2)">aurora</text></svg>',
   },
 
   /* ---- assinaturas (Expressão visual → Assinaturas) ----
