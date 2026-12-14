@@ -162,6 +162,20 @@ window.BRAND = {
   /* ---- tipografia ----
      files: [{ src:'assets/fonts/arquivo-sem-acento.otf', weight:400, style:'normal' }]
      Sem arquivos, o manual usa o fallback. cssLinks: folhas externas opcionais (ex.: Google Fonts). */
+  /* ---- Elementos gráficos (página Elementos gráficos) ----
+     Imagens 4:5 em assets/diagramas/grafismos/, nome pela posição na lista (grafismo-01, correto-01, indevido-01...).
+     A quantidade de imagens = tamanho da lista. Lista vazia oculta o grupo. Legendas: '' = sem legenda (dá pra adicionar no modo edição). */
+  elementos: {
+    intro: '[preencher: de onde vêm e o que representam (ex.: derivados do símbolo, inspirados em…)]',
+    grafismos: {
+      texto: '[preencher] Quantos grafismos a marca tem e como se dividem.',
+      itens: [{ nome: 'Grafismo 1', desc: '' }, { nome: 'Grafismo 2', desc: '' }, { nome: 'Grafismo 3', desc: '' }, { nome: 'Grafismo 4', desc: '' }],
+    },
+    composicao: { texto: 'Nas composições, os grafismos podem ser utilizados das seguintes maneiras:', itens: [] },
+    corretos: { texto: 'A seguir, os principais exemplos de aplicações corretas dos grafismos.', itens: Array(15).fill('') },
+    indevidos: { texto: 'Abaixo, as principais aplicações a evitar com os grafismos.', itens: Array(15).fill('') },
+  },
+
   fonts: {
     /* download: arquivo ou .zip em assets/fonts/ · license: arquivo de licença ou URL do site da fundição. Vazio = botão desativado.
        importante: aviso em destaque (vazio oculta; também dá pra ocultar em Módulos do projeto) · weightNames: { 800: 'Black' } (padrão: Regular, Bold...)

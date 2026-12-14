@@ -1,6 +1,14 @@
-Elementos gráficos / grafismos (Elementos → Elementos gráficos). Arquivos atuais são PLACEHOLDERS (proporção 4:5).
-grafismo-01..03.svg ..... Os grafismos (um por família/configuração)
-composicao-01..03.svg ... Composição (com texto / com fotografia + texto)
-correto-01..03.svg ...... Aplicações corretas
-indevido-01..06.svg ..... Aplicações a evitar
-Quantidade e legendas: content/sections-vis.js → seção 'elementos-editoriais' (GRUPOS, USOS, CORRETOS, INDEVIDOS).
+Elementos gráficos (Elementos → Elementos gráficos)
+
+FORMATO: todas as imagens em 4:5 vertical, 800 × 1000 px (SVG ou PNG/JPG com o mesmo nome base .svg).
+O manual mostra a imagem inteira nessa proporção, sem cortar.
+
+NOMES (a posição na lista de content/brand.js → elementos define o número):
+  grafismo-01.svg, grafismo-02.svg ...   Os grafismos (um por grafismo/família)
+  composicao-01.svg ...                  Composição (com texto, com foto + texto...)
+  correto-01.svg ...                     Aplicações corretas
+  indevido-01.svg ...                    Aplicações a evitar
+
+QUANTIDADE: igual ao tamanho de cada lista em brand.js. Lista vazia ([]) oculta o grupo.
+No arquivo de placeholders (Figma/Illustrator): uma prancheta por imagem, com o nome exato do arquivo.
+Textos de cada grupo e legendas: doc de Expressão visual → 11. Elementos gráficos.

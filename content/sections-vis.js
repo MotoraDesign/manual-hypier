@@ -307,64 +307,29 @@
     {
       id: 'elementos-editoriais', label: 'Elementos gráficos', group: '03 · Elementos',
       crumb: 'Elementos', title: 'Elementos gráficos',
-      sub: `Os elementos gráficos ${T.de()} [preencher: de onde vêm e o que representam — ex.: derivados do símbolo, inspirados em…]. Eles complementam a marca em cards, capas e posts, reforçando a identidade visual com as seguintes recomendações:`,
+      sub: `Os elementos gráficos ${T.de()} ${(B.elementos || {}).intro || '[preencher: de onde vêm e o que representam (ex.: derivados do símbolo, inspirados em…)]'}. Eles complementam a marca em cards, capas e posts, reforçando a identidade visual com as seguintes recomendações:`,
       render: () => {
-        /* Grafismos: um grupo por família/configuração. Imagens em assets/diagramas/grafismos/ (placeholders com nome final). */
-        const dir = 'assets/diagramas/grafismos';
-        const GRUPOS = [
-          { nome: 'Grafismo 1', desc: `${P} o que representa e quando usar.` },
-          { nome: 'Grafismo 2', desc: `${P} o que representa e quando usar.` },
-          { nome: 'Grafismo 3', desc: `${P} o que representa e quando usar.` },
-        ];
-        const USOS = [
-          ['Com texto', `${P} ex.: em larga escala, sangrado nas bordas, mantendo proporção e equilíbrio.`],
-          ['Com texto', `${P} ex.: em tamanho médio, sempre seguindo as combinações de cores.`],
-          ['Com fotografia e texto', `${P} ex.: nas bordas do layout, como apoio à foto.`],
-        ];
-        const CORRETOS = [
-          `${P} ex.: mantenha sempre uma única cor e utilize os grafismos em alta qualidade.`,
-          `${P} ex.: use apenas um grafismo por layout.`,
-          `${P} ex.: quando não houver contraste suficiente entre texto e grafismo, aplique um retângulo de cor sólida atrás do texto.`,
-        ];
-        const INDEVIDOS = [
-          `${P} ex.: não utilize os grafismos em baixa qualidade ou resolução.`,
-          `${P} ex.: não misture dois grafismos no mesmo layout.`,
-          `${P} ex.: não use mais de uma cor no grafismo.`,
-          `${P} ex.: não distorça os grafismos (rotacionar é permitido, desde que mantenham a proporção).`,
-          `${P} ex.: não utilize molduras ao redor dos grafismos.`,
-          `${P} ex.: não utilize os grafismos como máscara de imagem ou em outline.`,
-        ];
-        const ex = (ok, file, cap, title) => `<figure class="dd ${ok ? 'ok' : 'no'} flow" style="margin:0; padding:14px">
-          <div class="hd" style="margin:0; font-size:15px"><span class="badge" style="width:20px; height:20px; font-size:11px">${ok ? '✓' : '✕'}</span> <span class="dd-t">${title || (ok ? 'Correto' : 'Evite')}</span></div>
-          ${T.pic(`${dir}/${file}`, title || (ok ? 'exemplo correto' : 'exemplo indevido'), 300)}
-          <figcaption class="hint" style="margin:0">${cap}</figcaption>
-        </figure>`;
+        /* Tudo vem de brand.js → elementos. Imagens 4:5 em assets/diagramas/grafismos/ com nome fixo pela posição:
+           grafismo-01.., composicao-01.., correto-01.., indevido-01.. Lista vazia oculta o grupo. */
+        const E = B.elementos || {}, dir = 'assets/diagramas/grafismos';
         const n2 = (i) => String(i + 1).padStart(2, '0');
+        const pic = (file, alt) => `<div class="el-pic"><img src="${dir}/${file}" alt="${alt}" data-ph="${alt} · ${file} · 800 × 1000 (4:5)" onerror="T.__missing(this, 320)"></div>`;
+        const card = (kind, i, file, title, cap) => `<figure class="${kind === 'no' ? 'dd no' : kind === 'ok' ? 'dd ok' : ''} flow el-card" style="margin:0">
+          ${kind ? `<div class="hd" style="margin:0; font-size:15px"><span class="badge" style="width:20px; height:20px; font-size:11px">${kind === 'ok' ? '✓' : '✕'}</span> <span class="dd-t">${title}</span></div>` : `<div class="lbl" style="margin:0">${title}</div>`}
+          ${pic(file, title)}
+          ${T.cap(`elementos|${file.replace(/\.\w+$/, '')}`, cap || '')}
+        </figure>`;
+        const grp = (g, label, body, items) => (items && items.length ? `<div class="box flow">
+          ${T.lbl(label)}
+          ${body ? T.body(body) : ''}
+          <div class="grid cols-3">${items}</div>
+        </div>` : '');
+        const G = E.grafismos || {}, C = E.composicao || {}, OK = E.corretos || {}, NO = E.indevidos || {};
         return `<div class="flow">
-        <div class="box flow">
-          ${T.lbl('Os grafismos')}
-          ${T.body(`${P} Quantos grafismos a marca tem e como se dividem (ex.: três famílias, configurações diferentes, ilustrações em grupos).`)}
-          <div class="grid cols-3">${GRUPOS.map((g, i) => `<figure class="flow" style="margin:0; gap:10px">
-            <div class="lbl" style="margin:0">${g.nome}</div>
-            ${T.pic(`${dir}/grafismo-${n2(i)}.svg`, g.nome, 300)}
-            <figcaption class="hint" style="margin:0">${g.desc}</figcaption>
-          </figure>`).join('')}</div>
-        </div>
-        <div class="box flow">
-          ${T.lbl('Composição')}
-          ${T.body('Nas composições, os grafismos podem ser utilizados das seguintes maneiras:')}
-          <div class="grid cols-3">${USOS.map(([t, c], i) => ex(true, `composicao-${n2(i)}.svg`, c, t)).join('')}</div>
-        </div>
-        <div class="box flow">
-          ${T.lbl('Aplicações corretas')}
-          ${T.body('A seguir, os principais exemplos de aplicações corretas a serem utilizadas nos grafismos.')}
-          <div class="grid cols-3">${CORRETOS.map((c, i) => ex(true, `correto-${n2(i)}.svg`, c)).join('')}</div>
-        </div>
-        <div class="box flow">
-          ${T.lbl('Aplicações a evitar')}
-          ${T.body('Abaixo, as principais diretrizes sobre aplicações a serem evitadas nos grafismos.')}
-          <div class="grid cols-3">${INDEVIDOS.map((c, i) => ex(false, `indevido-${n2(i)}.svg`, c)).join('')}</div>
-        </div>
+        ${grp('g', 'Os grafismos', G.texto, (G.itens || []).map((g, i) => card('', i, `grafismo-${n2(i)}.svg`, g.nome || `Grafismo ${i + 1}`, g.desc)).join(''))}
+        ${grp('c', 'Composição', C.texto, (C.itens || []).map((c, i) => card('ok', i, `composicao-${n2(i)}.svg`, c.titulo || 'Composição', c.desc)).join(''))}
+        ${grp('ok', 'Aplicações corretas', OK.texto, (OK.itens || []).map((c, i) => card('ok', i, `correto-${n2(i)}.svg`, 'Correto', c)).join(''))}
+        ${grp('no', 'Aplicações a evitar', NO.texto, (NO.itens || []).map((c, i) => card('no', i, `indevido-${n2(i)}.svg`, 'Evite', c)).join(''))}
       </div>`;
       },
     },
