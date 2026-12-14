@@ -24,7 +24,7 @@
     info(info) {
       if (!info || (!info.what && !info.why)) return '';
       const row = (k, v) => v ? `<span class="info-row"><span class="info-k">${k}</span><span class="info-v">${v}</span></span>` : '';
-      return `<span class="info" tabindex="0" role="button" aria-label="Sobre este texto"><span class="info-i" aria-hidden="true">i</span><span class="info-pop" role="tooltip">${row('O que é esse texto?', info.what)}${row('Para que serve?', info.why)}</span></span>`;
+      return `<span class="info" tabindex="0" role="button" aria-label="Sobre este texto"><span class="info-i" aria-hidden="true">i</span><span class="info-pop" role="tooltip">${row('O que é esse texto?', info.what)}${row('Para que serve?', info.why)}${info.more ? row(info.moreLabel || 'Saiba mais', info.more) : ''}</span></span>`;
     },
     hint: (t) => `<div class="hint">${t}</div>`,
     /* "da Hypier" / "do Nubank" / "de Motora": usa brand.article ('a', 'o' ou vazio) */
@@ -189,16 +189,19 @@
         <div class="grid cols-2" data-ff-list>${list.map((l) => T.layoutStrip(l, all)).join('')}</div>`;
     },
     /* matriz: uma faixa por fundo; figuras ordenadas do maior para o menor contraste; abaixo do mínimo não aparece */
-    contrastMatrix(all, ff = {}) {
+    /* ov (modo edição / overrides.ffmatrix): { BGHEX: [figuras escolhidas] } substitui o cálculo automático daquela faixa */
+    contrastMatrix(all, ff = {}, ov) {
       const min = ff.minContrast || 3;
+      ov = ov || (window.OVERRIDES || {}).ffmatrix || {};
+      const paper = (B().ui || {}).paper || '#FFFFFF';
       const hidden = (bg, c) => Object.entries(ff.overrides || {}).some(([k, v]) => v === 'evitar' && k.toUpperCase() === `${bg}|${c}`.toUpperCase());
       const bgs = ff.backgrounds && ff.backgrounds.length ? ff.backgrounds.map((h) => all.find((c) => c.hex.toUpperCase() === h.toUpperCase())).filter(Boolean) : all;
       return `<div class="ff-matrix">${bgs.map((bg) => {
         const figs = all.filter((c) => c.hex.toUpperCase() !== bg.hex.toUpperCase())
           .map((c) => ({ ...c, r: T.contrast(bg.hex, c.hex) }))
-          .filter((c) => c.r >= min && !hidden(bg.hex, c.hex))
+          .filter((c) => { const pick = ov[bg.hex.toUpperCase()]; return Array.isArray(pick) ? pick.some((h) => h.toUpperCase() === c.hex.toUpperCase()) : c.r >= min && !hidden(bg.hex, c.hex); })
           .sort((a, b) => b.r - a.r);
-        return `<div class="ff-row" style="background:${bg.hex}; color:${fg(bg.hex)}">
+        return `<div class="ff-row${T.contrast(bg.hex, paper) < 1.25 ? ' near-paper' : ''}" data-ff-bg="${bg.hex.toUpperCase()}" style="background:${bg.hex}; color:${fg(bg.hex)}">
           <span class="ff-row-name">${bg.name}<br><small style="font-weight:500; opacity:.8">${bg.hex}</small></span>
           <div class="ff-dots">${figs.map((c) => `<button type="button" class="ff-dot" data-copy="${c.hex}" title="${c.name} · ${c.hex} · copiar"><i style="background:${c.hex}"></i><small>${c.r.toFixed(1)}:1</small></button>`).join('')}</div>
         </div>`;

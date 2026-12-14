@@ -23,7 +23,7 @@
     reducao: { what: 'Os tamanhos mínimos de reprodução da marca, no impresso e no digital.', why: 'Garantir que a marca continue legível mesmo em aplicações pequenas.' },
     paleta: { what: 'As cores oficiais da marca, com seus códigos HEX, RGB, CMYK e Pantone.', why: 'Garantir fidelidade de cor em qualquer meio. Clique nos códigos para copiar.' },
     'figura-fundo': { what: 'As combinações de cor entre figura (textos, grafismos, ilustrações) e fundo.', why: 'Garantir legibilidade, hierarquia e harmonia, mantendo o equilíbrio e a acessibilidade das peças.' },
-    matriz: { what: 'Um guia de consulta rápida com todas as combinações de figura e fundo que funcionam dentro da paleta da marca.', why: 'Garantir legibilidade e equilíbrio nos layouts. As combinações que não aparecem aqui têm contraste insuficiente e não devem ser utilizadas.' },
+    matriz: { what: 'Um guia de consulta rápida com todas as combinações de figura e fundo que funcionam dentro da paleta da marca.', why: 'Garantir legibilidade e equilíbrio nos layouts. As combinações que não aparecem aqui têm contraste insuficiente e não devem ser utilizadas.', moreLabel: 'E os números?', more: 'São a razão de contraste entre a figura e o fundo, de 1:1 (sem contraste) a 21:1 (preto sobre branco), pelo padrão internacional de acessibilidade (WCAG). Como referência: 4,5:1 ou mais para textos pequenos; 3:1 ou mais para títulos grandes, grafismos e logos.' },
     'aplicacao-cor': { what: 'A variação da marca indicada para cada tipo de fundo.', why: 'Facilitar a escolha da versão certa do logotipo sobre cores da paleta ou fora dela, fotos e fundos variados.' },
     monocromia: { what: 'O uso da marca em preto e branco.', why: 'Orientar aplicações em uma cor só, como impressões P&B, carimbos e gravações.' },
     'elementos-editoriais': { what: 'Os grafismos e elementos de apoio do sistema visual.', why: 'Enriquecer as peças com elementos próprios da identidade, de forma consistente.' },
@@ -212,8 +212,8 @@
         ${group('Manchas gráficas densas', 'denso')}
         <div class="box flow">
           ${T.lbl('Combinações possíveis', INFO.matriz)}
-          ${T.body('Cada faixa representa uma cor de fundo. Sobre ela estão as cores que podem ser aplicadas como figura, da combinação de maior contraste para a de menor. Para textos, priorize sempre as primeiras cores de cada faixa: quanto menor o texto, mais o contraste importa.')}
-          ${T.contrastMatrix(all, FF)}
+          ${T.body('Cada faixa representa uma cor de fundo. Sobre ela estão as cores que podem ser aplicadas como figura (grafismo, texto, logo, símbolo…), ordenadas da combinação de maior contraste para a de menor. Para textos, priorize sempre as primeiras cores de cada faixa: quanto menor o texto, mais o contraste importa.')}
+          <div data-ff-matrix data-noedit>${T.contrastMatrix(all, FF)}</div>
         </div>
         <div class="flow">
           ${T.lbl('Exemplos aplicados')}

@@ -257,6 +257,8 @@
 .ff-legend span{ display:inline-flex; align-items:center; gap:7px; }
 .ff-matrix{ display:flex; flex-direction:column; gap:10px; }
 .ff-row{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; padding:14px 20px; border-radius:var(--radius); }
+.ff-row.near-paper{ border:1px solid var(--line); }
+.ff-row .adm-ffrowedit{ margin-left:auto; }
 .ff-row-name{ width:120px; flex:0 0 120px; font-weight:700; font-size:13px; }
 .ff-dots{ display:flex; gap:14px; flex-wrap:wrap; flex:1; }
 .ff-dot{ position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; background:none; border:0; padding:0; color:inherit; font:inherit; cursor:pointer; }
@@ -283,6 +285,11 @@
 .ff-combo.k-denso .ff-aa{ font-family:var(--font-text); font-weight:500; }
 .adm-ffshapes button.on{ border-color:var(--accent) !important; }
 .adm-ffshapes span{ display:block; width:100%; height:100%; -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; }
+.adm-ffchecks{ display:flex; flex-direction:column; gap:6px; margin:10px 0; }
+.adm-ffchecks label{ display:grid !important; grid-template-columns:20px 26px 1fr auto; align-items:center; gap:10px; font-size:14px; }
+.adm-ffchecks i{ width:26px; height:26px; border-radius:50%; border:1px solid var(--line); display:block; }
+.adm-ffchecks small{ font-size:12px; opacity:.7; }
+.adm-ffchecks small.low{ color:#E5322D; opacity:1; }
 .adm-ffrow2{ grid-template-columns:30px 70px 1fr 30px; }
 .adm-ffrow2:not(:has(span)){ grid-template-columns:30px 1fr 30px; }
 .adm-ffrow2:not(:has(button)){ grid-template-columns:30px 70px 1fr; }

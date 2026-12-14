@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   const B = window.BRAND || {}, CFG = B.admin || {};
-  const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [], frames: {}, sort: {}, sigbg: {}, boxbg: {}, dd: {}, alignoff: {}, reduce: {}, fflayouts: null, ffcombos: null }, window.OVERRIDES || {});
+  const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [], frames: {}, sort: {}, sigbg: {}, boxbg: {}, dd: {}, alignoff: {}, reduce: {}, fflayouts: null, ffcombos: null, ffmatrix: null }, window.OVERRIDES || {});
   const KEY = 'manual-admin:' + (B.name || 'marca');
   const TEXT_SEL = '.copytext, .lbl, .dd-t, .hint, .quote, .sb-txt, li, .lvl-title, .lvl-eyebrow, figcaption, .hc-tt, .hc-sb, .hero-line, .hero-intro, .dt-q, h2, h3, .chip, .part-tag, .sb-lbl, .am-lbl, .nt-row > span, .nt-group, .nt-head > span, .ap-fl, .ap-note, .lvl-name, .ff-num';
   const BLOCK_SEL = '.box, figure, .slogan-banner';
@@ -162,6 +162,11 @@
         it.innerHTML = `<div class="adm-ffbtns"><button type="button" class="btn" data-ff-edit="${i}">Editar amostra</button><button type="button" class="btn" data-ff-del="layouts|${i}">Remover amostra</button><span class="adm-ffgrip" title="Arraste para reordenar">⠿</span></div>`;
         it.draggable = true; it.dataset.ffi = i; s.replaceWith(it); it.appendChild(s);
       });
+    });
+    /* combinações possíveis: cada faixa pode ter as figuras escolhidas à mão */
+    document.querySelectorAll('[data-ff-matrix]').forEach((w) => {
+      w.innerHTML = T.contrastMatrix(T.ffPalette(), (B.colors || {}).figuraFundo || {}, D.ffmatrix || undefined);
+      if (isAdmin) w.querySelectorAll('.ff-row[data-ff-bg]').forEach((row) => row.insertAdjacentHTML('beforeend', `<button type="button" class="btn adm-ffrowedit" data-ffm-edit="${row.dataset.ffBg}" style="color:inherit">Editar cores</button>`));
     });
     /* exemplos de impacto / manchas densas */
     document.querySelectorAll('[data-ff-combos]').forEach((g) => {
@@ -445,7 +450,7 @@
       positions: Object.keys(Object.assign({}, d.positions, p.positions || {})).filter((k) => JSON.stringify(d.positions[k]) !== JSON.stringify((p.positions || {})[k])).length,
       sort: JSON.stringify(d.sort || {}) === JSON.stringify(p.sort || {}) ? 0 : Object.keys(Object.assign({}, d.sort, p.sort || {})).filter((k) => JSON.stringify(d.sort[k]) !== JSON.stringify((p.sort || {})[k])).length,
       reduce: JSON.stringify(d.reduce || {}) === JSON.stringify(p.reduce || {}) ? 0 : 1,
-      fflayouts: JSON.stringify(d.fflayouts || null) === JSON.stringify(p.fflayouts || null) && JSON.stringify(d.ffcombos || null) === JSON.stringify(p.ffcombos || null) ? 0 : 1,
+      fflayouts: JSON.stringify(d.fflayouts || null) === JSON.stringify(p.fflayouts || null) && JSON.stringify(d.ffcombos || null) === JSON.stringify(p.ffcombos || null) && JSON.stringify(d.ffmatrix || null) === JSON.stringify(p.ffmatrix || null) ? 0 : 1,
       dd: Object.keys(Object.assign({}, d.dd, p.dd || {})).filter((k) => d.dd[k] !== (p.dd || {})[k]).length,
       alignoff: Object.keys(Object.assign({}, d.alignoff, p.alignoff || {})).filter((k) => JSON.stringify(d.alignoff[k]) !== JSON.stringify((p.alignoff || {})[k])).length,
       boxbg: Object.keys(Object.assign({}, d.boxbg, p.boxbg || {})).filter((k) => d.boxbg[k] !== (p.boxbg || {})[k]).length,
@@ -803,8 +808,24 @@
     if (e.target.closest('[data-ff-add]')) ffEditor(-1);
     const b = e.target.closest('[data-ff-edit]'); if (b) ffEditor(+b.dataset.ffEdit);
     const c = e.target.closest('[data-ffc-edit]'); if (c) { const [k, i] = c.dataset.ffcEdit.split('|'); ffComboEditor(k, +i); }
+    const mx = e.target.closest('[data-ffm-edit]'); if (mx) ffMatrixEditor(mx.dataset.ffmEdit);
     const r = e.target.closest('[data-ff-del]'); if (r) { const [k, i] = r.dataset.ffDel.split('|'); uiConfirm('Remover esta amostra?').then((ok) => { if (ok) ffSet(k, (l) => { l.splice(+i, 1); return l; }); }); }
   });
+  /* combinações possíveis: marcar quais cores aparecem sobre um fundo */
+  function ffMatrixEditor(bg) {
+    const pal = T.ffPalette(), FF = (B.colors || {}).figuraFundo || {}, min = FF.minContrast || 3;
+    const row = document.querySelector(`[data-ff-matrix] .ff-row[data-ff-bg="${bg}"]`);
+    const shown = row ? [...row.querySelectorAll('.ff-dot')].map((d) => d.dataset.copy.toUpperCase()) : [];
+    const opts = pal.filter((c) => c.hex.toUpperCase() !== bg).map((c) => ({ ...c, r: T.contrast(bg, c.hex) })).sort((a, b) => b.r - a.r);
+    const name = (pal.find((c) => c.hex.toUpperCase() === bg) || {}).name || bg;
+    const m = modal(`<h3>Cores sobre ${esc(name)}</h3>
+      <p class="hint">Marque as cores que podem ser aplicadas sobre este fundo. A ordem é sempre do maior para o menor contraste.</p>
+      <div class="adm-ffchecks">${opts.map((c) => `<label><input type="checkbox" value="${c.hex.toUpperCase()}"${shown.includes(c.hex.toUpperCase()) ? ' checked' : ''}><i style="background:${c.hex}"></i><span>${esc(c.name)}</span><small${c.r < min ? ' class="low"' : ''}>${c.r.toFixed(1)}:1${c.r < min ? ' · contraste baixo' : ''}</small></label>`).join('')}</div>
+      <div class="adm-row"><button type="button" data-reset style="margin-right:auto">Voltar ao automático</button><button type="button" data-close>Cancelar</button><button type="button" class="pri" data-save>Salvar</button></div>`);
+    const done = (fn) => { commit((d) => { const x = Object.assign({}, d.ffmatrix); fn(x); d.ffmatrix = Object.keys(x).length ? x : null; }); ffPaint(); recolor(); m.remove(); };
+    m.querySelector('[data-save]').addEventListener('click', () => done((x) => { x[bg] = [...m.querySelectorAll('input:checked')].map((i) => i.value); }));
+    m.querySelector('[data-reset]').addEventListener('click', () => done((x) => { delete x[bg]; }));
+  }
   /* altera a lista de amostras: k = 'layouts' (cores por layout) ou o tipo de exemplo ('impacto', 'denso') */
   function ffSet(k, fn) {
     if (k === 'layouts') { const l = fn(T.ffLayouts(D.fflayouts || null)); commit((d) => { d.fflayouts = l; }); }
