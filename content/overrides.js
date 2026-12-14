@@ -111,5 +111,31 @@ window.OVERRIDES = {
  },
  "reduce": {
   "by": "largura"
+ },
+ "fflayouts": null,
+ "ffcombos": {
+  "denso": [
+   {
+    "bg": "#FFFFFF",
+    "figure": "#FFC9FF",
+    "text": "#000000",
+    "shape": "",
+    "colors": [
+     "#FFFFFF",
+     "#FFC9FF",
+     "#000000"
+    ]
+   },
+   {
+    "bg": "#FFC9FF",
+    "figure": "#FFFFFF",
+    "text": "#470047",
+    "shape": "assets/logos/grafismo-01.svg",
+    "colors": [
+     "#470047",
+     "#FFFFFF"
+    ]
+   }
+  ]
  }
 };
