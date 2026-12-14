@@ -166,14 +166,57 @@ window.BRAND = {
      Imagens 4:5 em assets/diagramas/grafismos/, nome pela posição na lista (grafismo-01, correto-01, indevido-01...).
      A quantidade de imagens = tamanho da lista. Lista vazia oculta o grupo. Legendas: '' = sem legenda (dá pra adicionar no modo edição). */
   elementos: {
-    intro: '[preencher: de onde vêm e o que representam (ex.: derivados do símbolo, inspirados em…)]',
+    intro: 'são as formas, os selos, os mascotes e o padrão da marca',
     grafismos: {
-      texto: '[preencher] Quantos grafismos a marca tem e como se dividem.',
-      itens: [{ nome: 'Grafismo 1', desc: '' }, { nome: 'Grafismo 2', desc: '' }, { nome: 'Grafismo 3', desc: '' }, { nome: 'Grafismo 4', desc: '' }],
+      texto: 'Para compor layouts, são utilizadas as formas, selos, mascotes e o padrão da marca, conforme exemplificado abaixo.',
+      itens: [
+        { nome: 'Formas', desc: '' },
+        { nome: 'Selo', desc: '' },
+        { nome: 'Mascote', desc: 'Os mascotes apresentam duas variações: com pernas e sem pernas.' },
+        { nome: 'Padrão', desc: 'Criado a partir da repetição do logotipo. Deve ser aplicado de forma pontual, em layouts de grande impacto e sempre nas cores preto e branco.' },
+      ],
     },
     composicao: { texto: 'Nas composições, os grafismos podem ser utilizados das seguintes maneiras:', itens: [] },
-    corretos: { texto: 'A seguir, os principais exemplos de aplicações corretas dos grafismos.', itens: Array(15).fill('') },
-    indevidos: { texto: 'Abaixo, as principais aplicações a evitar com os grafismos.', itens: Array(15).fill('') },
+    corretos: {
+      texto: 'A seguir, os principais exemplos de aplicações corretas de cada elemento.',
+      itens: [
+        'Formas: sangradas em relação ao fundo e em escala bem maior que o mascote, caso apareçam simultaneamente.',
+        'Formas: inteiras na composição, como fundo para textos, observando sempre o contraste entre os elementos.',
+        'Formas: inteiras na composição, interagindo com fotos (e não como máscaras). As imagens devem ser aplicadas sempre em formas retangulares ou circulares.',
+        'Selo: em layouts com poucos elementos, agregado à composição dos títulos.',
+        'Selo: em layouts com o mascote, sem outros títulos.',
+        'Selo: acompanhando o logo principal.',
+        'Mascote com pernas: sempre com os pés em algum plano (recurso gráfico ou borda do layout).',
+        'Mascote com pernas: sangrado no layout.',
+        'Mascote com pernas: dentro das formas.',
+        'Mascote sem pernas: acompanhando o título.',
+        'Mascote sem pernas: sangrado no layout, como se estivesse "espiando".',
+        'Mascote sem pernas: aplicado em layouts apenas com um título. A escala pode variar.',
+        'Padrão: fundo para aplicação de imagens na máscara redonda.',
+        'Padrão: aplicação em negativo.',
+        'Padrão: aplicação em metade da página.',
+      ],
+    },
+    indevidos: {
+      texto: 'A aplicação dos elementos fora do padrão estabelecido descaracteriza a identidade visual da Hypier. Abaixo, alguns exemplos indevidos.',
+      itens: [
+        'Formas: não aplique mais de uma forma no layout.',
+        'Formas: não utilize as formas em tamanho similar ao mascote, ou seja, sem cobri-lo completamente.',
+        'Formas: não utilize as formas com contornos.',
+        'Selo: não aplique mais de um selo nem crie layouts com muitos elementos.',
+        'Selo: não aplique os selos sem fundo (ou com o fundo da mesma cor do background do layout).',
+        'Selo: não utilize os selos como elemento focal e/ou em tamanhos muito grandes.',
+        'Mascote: não modifique a cor e o posicionamento original dos olhos. Os mascotes nunca devem ser aplicados na cor branca, rosa claro ou roxa.',
+        'Mascote: não utilize mais de um mascote por layout.',
+        'Mascote com pernas: não aplique sem uma base (flutuantes).',
+        'Mascote sem pernas: não aplique mais de um mascote no layout.',
+        'Mascote sem pernas: não aplique textos em cima dos mascotes.',
+        'Mascote sem pernas: não aplique sombras ou traçados nos mascotes.',
+        'Padrão: não modifique a cor do padrão nem o utilize com o logotipo no mesmo layout. Os padrões devem ser aplicados sempre em preto e branco.',
+        'Padrão: não aplique o padrão inclinado.',
+        'Padrão: não aplique o padrão em proporções parecidas com o tamanho das fontes dos títulos.',
+      ],
+    },
   },
 
   fonts: {

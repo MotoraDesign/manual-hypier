@@ -335,6 +335,16 @@
 .ap-tile .ap-img{ position:absolute; left:16%; top:22%; width:68%; height:56%; object-fit:contain; display:block; }
 .ap-flogos .ap-img{ width:min(220px, 70%); height:80px; object-fit:contain; display:block; }
 .el-card{ gap:10px; }
+[data-zoom] img{ cursor:zoom-in; }
+body.adm [data-zoom] img{ cursor:default; }
+.zm{ position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,.88); display:flex; align-items:center; justify-content:center; gap:16px; padding:32px; }
+.zm figure{ margin:0; display:flex; flex-direction:column; align-items:center; gap:12px; max-width:min(1100px, 100%); }
+.zm-img{ max-width:100%; max-height:calc(100vh - 140px); object-fit:contain; display:block; border-radius:8px; }
+.zm-cap{ color:#fff; font-size:15px; line-height:1.5; text-align:center; max-width:70ch; }
+.zm-n{ color:rgba(255,255,255,.6); font-size:12px; }
+.zm button{ background:rgba(255,255,255,.12); color:#fff; border:0; border-radius:99px; width:48px; height:48px; font-size:28px; line-height:1; cursor:pointer; flex:0 0 auto; }
+.zm button:hover{ background:rgba(255,255,255,.25); }
+.zm-close{ position:absolute; top:18px; right:18px; font-size:20px !important; }
 .el-pic{ aspect-ratio:4 / 5; border-radius:calc(var(--radius) - 4px); overflow:hidden; }
 .el-pic img{ width:100%; height:100%; object-fit:contain; display:block; }
 .ap-photo{ position:relative; aspect-ratio:16 / 9; border-radius:var(--radius); overflow:hidden; background:#777; }

@@ -418,6 +418,42 @@
     const t = thumbs[i], row = t.parentElement;
     row.scrollTo({ left: t.offsetLeft - row.clientWidth / 2 + t.clientWidth / 2, behavior: 'smooth' });
   }
+  /* ---------- ampliar imagens: clique numa imagem de um grupo [data-zoom] abre em tela cheia; ← → passam, Esc fecha (fora do modo edição) ---------- */
+  (function zoom() {
+    let list = [], idx = 0, box = null;
+    const capOf = (img) => { const f = img.closest('figure'); const c = f && f.querySelector('figcaption:not([hidden])'); return c ? c.textContent.trim() : ''; };
+    const show = () => {
+      const img = list[idx]; if (!img) return;
+      box.querySelector('.zm-img').src = img.currentSrc || img.src;
+      box.querySelector('.zm-img').alt = img.alt || '';
+      box.querySelector('.zm-cap').textContent = capOf(img);
+      box.querySelector('.zm-n').textContent = list.length > 1 ? `${idx + 1} / ${list.length}` : '';
+      box.querySelectorAll('.zm-prev, .zm-next').forEach((b) => { b.hidden = list.length < 2; });
+    };
+    const close = () => { if (box) { box.remove(); box = null; document.body.style.overflow = ''; } };
+    const go = (d) => { idx = (idx + d + list.length) % list.length; show(); };
+    document.addEventListener('click', (e) => {
+      if (box) {
+        if (e.target.closest('.zm-prev')) return go(-1);
+        if (e.target.closest('.zm-next')) return go(1);
+        if (e.target.closest('.zm-close') || !e.target.closest('.zm-img')) return close();
+        return;
+      }
+      if (document.body.classList.contains('adm')) return;
+      const img = e.target.closest('[data-zoom] img'); if (!img || img.closest('.imgph')) return;
+      const grp = img.closest('.box') || img.closest('[data-zoom]');
+      list = [...grp.querySelectorAll('[data-zoom] img')].filter((x) => !x.closest('.imgph') && x.naturalWidth);
+      idx = Math.max(0, list.indexOf(img));
+      box = document.createElement('div'); box.className = 'zm';
+      box.innerHTML = '<button type="button" class="zm-close" aria-label="Fechar">✕</button><button type="button" class="zm-prev" aria-label="Anterior">‹</button><figure><img class="zm-img" alt=""><figcaption class="zm-cap"></figcaption><div class="zm-n"></div></figure><button type="button" class="zm-next" aria-label="Próxima">›</button>';
+      document.body.appendChild(box); document.body.style.overflow = 'hidden'; show();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!box) return;
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'ArrowRight') go(1);
+    });
+  })();
+
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     if (/input|textarea|select/i.test(document.activeElement.tagName)) return;

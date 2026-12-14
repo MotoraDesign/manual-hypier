@@ -219,8 +219,8 @@
         </div>
         <div class="flow">
           ${T.lbl('Exemplos aplicados')}
-          ${ex.ok && ex.ok.length ? `<div class="grid cols-2">${ex.ok.map((c, i) => exPic(true, c, i)).join('')}</div>` : ''}
-          ${ex.no && ex.no.length ? `<div class="grid cols-2">${ex.no.map((c, i) => exPic(false, c, i)).join('')}</div>` : ''}
+          ${ex.ok && ex.ok.length ? `<div class="grid cols-2" data-zoom>${ex.ok.map((c, i) => exPic(true, c, i)).join('')}</div>` : ''}
+          ${ex.no && ex.no.length ? `<div class="grid cols-2" data-zoom>${ex.no.map((c, i) => exPic(false, c, i)).join('')}</div>` : ''}
         </div>
       </div>`;
       },
@@ -322,7 +322,7 @@
         const grp = (g, label, body, items) => (items && items.length ? `<div class="box flow">
           ${T.lbl(label)}
           ${body ? T.body(body) : ''}
-          <div class="grid cols-3">${items}</div>
+          <div class="grid cols-2" data-zoom>${items}</div>
         </div>` : '');
         const G = E.grafismos || {}, C = E.composicao || {}, OK = E.corretos || {}, NO = E.indevidos || {};
         return `<div class="flow">
