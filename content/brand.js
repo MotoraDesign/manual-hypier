@@ -119,11 +119,11 @@ window.BRAND = {
         ],
       },
     },
-    /* Cores por produto / serviço / editoria (opcional).
+    /* Cores por produto / serviço / iniciativa (opcional).
        groups: [{ label, note?, palette: [{ name, hex, rgb, cmyk, use }] }]
        groups: null → usa as paletas de "themes" abaixo. groups: [] → oculta o bloco (também dá pra ocultar em Módulos do projeto). */
     porAplicacao: {
-      title: 'Cores por produto, serviço ou editoria',
+      title: 'Cores por produto, serviço ou iniciativa',
       intro: '',
       groups: [],
     },

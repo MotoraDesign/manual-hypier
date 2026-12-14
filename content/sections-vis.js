@@ -174,8 +174,8 @@
           const A = B.colors.porAplicacao || {};
           const groups = A.groups || (B.themes || []).map((t) => ({ label: t.label, palette: t.palette }));
           if (!groups.length) return '';
-          return T.opt('cores-aplicacao', 'Cores por produto, serviço ou editoria', `<div class="flow">
-            <div>${T.lbl(A.title || 'Cores por produto, serviço ou editoria')}${T.hint(A.intro || `${P} Quando a arquitetura da marca exigir, cada produto, serviço ou editoria tem sua cor ou combinação de cores.`)}</div>
+          return T.opt('cores-aplicacao', 'Cores por produto, serviço ou iniciativa', `<div class="flow">
+            <div>${T.lbl(A.title || 'Cores por produto, serviço ou iniciativa')}${T.hint(A.intro || `${P} Quando a arquitetura da marca exigir, cada produto, serviço ou iniciativa tem sua cor ou combinação de cores.`)}</div>
             ${groups.map((g) => `<div class="box flow" style="padding:18px">
               <div class="lbl" style="margin:0">${g.label}</div>
               ${g.note ? T.hint(g.note) : ''}
