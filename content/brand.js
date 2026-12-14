@@ -100,8 +100,11 @@ window.BRAND = {
       },
       foraPaleta: {
         texts: ['Para aplicações sobre fundos fora da paleta de cor, utilize a versão positiva ou negativa da marca, levando sempre em consideração os contrastes.'],
-        /* cores escuras fora da paleta: a marca entra na versão negativa (branca) */
-        exemplos: [{ bg: '#1E2A5A' }, { bg: '#1F4D3A' }, { bg: '#5A1E2E' }, { bg: '#0F4C5C' }, { bg: '#4A2C1A' }, { bg: '#2E3A1F' }],
+        /* cores fora da paleta: claras recebem a versão positiva (preta), escuras a negativa (branca) — escolha automática pelo contraste */
+        exemplos: [
+          { bg: '#8B74E0' }, { bg: '#CC8A2E' }, { bg: '#5FD068' }, { bg: '#3AD6F0' }, { bg: '#C46FC8' }, { bg: '#F2CC4A' },
+          { bg: '#1E2A5A' }, { bg: '#1F4D3A' }, { bg: '#5A1E2E' }, { bg: '#0F4C5C' }, { bg: '#4A2C1A' }, { bg: '#2E3A1F' },
+        ],
       },
       /* fotos: uma foto do estilo fotográfico da marca (fica em P&B com véus 70% preto e branco) */
       fotos: {
