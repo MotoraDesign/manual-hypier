@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   const B = window.BRAND || {}, CFG = B.admin || {};
-  const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [], frames: {}, sort: {}, sigbg: {}, boxbg: {}, dd: {}, alignoff: {}, reduce: {}, fflayouts: null }, window.OVERRIDES || {});
+  const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [], frames: {}, sort: {}, sigbg: {}, boxbg: {}, dd: {}, alignoff: {}, reduce: {}, fflayouts: null, ffcombos: null }, window.OVERRIDES || {});
   const KEY = 'manual-admin:' + (B.name || 'marca');
   const TEXT_SEL = '.copytext, .lbl, .dd-t, .hint, .quote, .sb-txt, li, .lvl-title, .lvl-eyebrow, figcaption, .hc-tt, .hc-sb, .hero-line, .hero-intro, .dt-q, h2, h3, .chip, .part-tag, .sb-lbl, .am-lbl, .nt-row > span, .nt-group, .nt-head > span, .ap-fl, .ap-note, .lvl-name, .ff-num';
   const BLOCK_SEL = '.box, figure, .slogan-banner';
@@ -162,6 +162,18 @@
         it.innerHTML = `<button type="button" class="btn" data-ff-edit="${i}">Editar amostra</button>`;
         s.replaceWith(it); it.appendChild(s);
       });
+    });
+    /* exemplos de impacto / manchas densas */
+    document.querySelectorAll('[data-ff-combos]').forEach((g) => {
+      const kind = g.dataset.ffCombos;
+      g.innerHTML = T.ffCombos(kind, (D.ffcombos || {})[kind]).map((c) => T.comboTile(c)).join('');
+      if (!isAdmin) return;
+      [...g.children].forEach((fig, i) => {
+        const it = document.createElement('div'); it.className = 'adm-ffitem';
+        it.innerHTML = `<button type="button" class="btn" data-ffc-edit="${kind}|${i}">Editar amostra</button>`;
+        fig.replaceWith(it); it.appendChild(fig);
+      });
+      const add = document.createElement('div'); add.innerHTML = `<button type="button" class="btn adm-ffadd" data-ffc-edit="${kind}|-1">+ Amostra</button>`; g.appendChild(add);
     });
   }
   function apply() {
@@ -431,7 +443,7 @@
       positions: Object.keys(Object.assign({}, d.positions, p.positions || {})).filter((k) => JSON.stringify(d.positions[k]) !== JSON.stringify((p.positions || {})[k])).length,
       sort: JSON.stringify(d.sort || {}) === JSON.stringify(p.sort || {}) ? 0 : Object.keys(Object.assign({}, d.sort, p.sort || {})).filter((k) => JSON.stringify(d.sort[k]) !== JSON.stringify((p.sort || {})[k])).length,
       reduce: JSON.stringify(d.reduce || {}) === JSON.stringify(p.reduce || {}) ? 0 : 1,
-      fflayouts: JSON.stringify(d.fflayouts || null) === JSON.stringify(p.fflayouts || null) ? 0 : 1,
+      fflayouts: JSON.stringify(d.fflayouts || null) === JSON.stringify(p.fflayouts || null) && JSON.stringify(d.ffcombos || null) === JSON.stringify(p.ffcombos || null) ? 0 : 1,
       dd: Object.keys(Object.assign({}, d.dd, p.dd || {})).filter((k) => d.dd[k] !== (p.dd || {})[k]).length,
       alignoff: Object.keys(Object.assign({}, d.alignoff, p.alignoff || {})).filter((k) => JSON.stringify(d.alignoff[k]) !== JSON.stringify((p.alignoff || {})[k])).length,
       boxbg: Object.keys(Object.assign({}, d.boxbg, p.boxbg || {})).filter((k) => d.boxbg[k] !== (p.boxbg || {})[k]).length,
@@ -788,7 +800,48 @@
     if (!isAdmin) return;
     if (e.target.closest('[data-ff-add]')) ffEditor(-1);
     const b = e.target.closest('[data-ff-edit]'); if (b) ffEditor(+b.dataset.ffEdit);
+    const c = e.target.closest('[data-ffc-edit]'); if (c) { const [k, i] = c.dataset.ffcEdit.split('|'); ffComboEditor(k, +i); }
   });
+  /* exemplo de impacto / mancha densa: cor de fundo, texto, grafismo e cores da composição (só cores da paleta) */
+  function ffComboEditor(kind, idx) {
+    const list = T.ffCombos(kind, (D.ffcombos || {})[kind]);
+    const isNew = idx < 0 || idx >= list.length, pal = T.ffPalette();
+    const h0 = (i) => (pal[i] || pal[0] || { hex: '#000000' }).hex;
+    const shapes = T.ffShapes();
+    const cur = isNew ? { bg: h0(0), figure: h0(1), text: h0(2), shape: shapes[0] || '', colors: [h0(0), h0(1), h0(2)] } : JSON.parse(JSON.stringify(list[idx]));
+    const shapeName = (s) => s.split('/').pop().replace(/\.svg$/i, '');
+    const sel = (k, h) => `<select data-k="${k}">${pal.map((c) => `<option value="${c.hex}"${c.hex.toUpperCase() === String(h).toUpperCase() ? ' selected' : ''}>${esc(c.name)} · ${c.hex}</option>`).join('')}${pal.some((c) => c.hex.toUpperCase() === String(h).toUpperCase()) ? '' : `<option value="${h}" selected>${h} (fora da paleta)</option>`}</select>`;
+    const row = (k, label, h, i) => `<div class="adm-ffrow adm-ffrow2"${i != null ? ` data-i="${i}"` : ''}><i style="background:${h}"></i>${label ? `<span>${label}</span>` : ''}${sel(k, h)}${i != null ? `<button type="button" data-rm title="Remover cor" aria-label="Remover cor"${cur.colors.length < 2 ? ' disabled' : ''}>✕</button>` : ''}</div>`;
+    const m = modal(`<h3>${isNew ? 'Nova amostra' : 'Editar amostra'}</h3>
+      ${shapes.length > 1 ? '<div class="lbl" style="margin:0">Grafismo</div><div class="adm-ffshapes" data-shapes></div>' : ''}
+      <div data-main></div>
+      <div class="lbl" style="margin:14px 0 0">Cores da composição</div>
+      <p class="hint" style="margin:2px 0 0">As cores que aparecem na lateral do exemplo.</p>
+      <div data-cols></div>
+      <div class="adm-row" style="justify-content:flex-start"><button type="button" data-addc>+ Cor</button></div>
+      <div class="adm-row">${isNew ? '' : '<button type="button" data-delc style="margin-right:auto">Remover amostra</button>'}<button type="button" data-close>Cancelar</button><button type="button" class="pri" data-save>Salvar</button></div>`);
+    const draw = () => {
+      const sh = m.querySelector('[data-shapes]');
+      if (sh) sh.innerHTML = shapes.map((s) => `<button type="button" data-shape="${s}" title="${esc(shapeName(s))}" class="${(cur.shape || shapes[0]) === s ? 'on' : ''}" style="background:${cur.bg}"><span style="background:${cur.figure}; -webkit-mask-image:url('${s}'); mask-image:url('${s}')"></span></button>`).join('');
+      m.querySelector('[data-main]').innerHTML = row('bg', 'Fundo', cur.bg) + row('text', 'Texto', cur.text) + row('figure', 'Grafismo', cur.figure);
+      m.querySelector('[data-cols]').innerHTML = cur.colors.map((h, i) => row('col', '', h, i)).join('');
+    };
+    m.addEventListener('change', (e) => {
+      const k = e.target.dataset.k; if (!k) return;
+      if (k === 'col') cur.colors[+e.target.closest('[data-i]').dataset.i] = e.target.value; else cur[k] = e.target.value;
+      draw();
+    });
+    m.addEventListener('click', (e) => {
+      const rm = e.target.closest('[data-rm]'); if (rm) { cur.colors.splice(+rm.closest('[data-i]').dataset.i, 1); draw(); }
+      const sp = e.target.closest('[data-shape]'); if (sp) { cur.shape = sp.dataset.shape; draw(); }
+    });
+    m.querySelector('[data-addc]').addEventListener('click', () => { const used = cur.colors.map((h) => h.toUpperCase()); cur.colors.push((pal.find((c) => !used.includes(c.hex.toUpperCase())) || pal[0] || { hex: '#FFFFFF' }).hex); draw(); });
+    const put = (next) => { commit((d) => { d.ffcombos = Object.assign({}, d.ffcombos, { [kind]: next }); }); ffPaint(); recolor(); };
+    m.querySelector('[data-save]').addEventListener('click', () => { const next = list.slice(); if (isNew) next.push(cur); else next[idx] = cur; put(next); m.remove(); });
+    const del = m.querySelector('[data-delc]');
+    if (del) del.addEventListener('click', async () => { m.remove(); if (await uiConfirm('Remover esta amostra?')) { const next = list.slice(); next.splice(idx, 1); put(next); } });
+    draw();
+  }
 
   /* ---------- editor de cor ---------- */
   const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -940,7 +993,7 @@
     if (a === 'review') {
       const c = changes();
       const m = modal(`<h3>Revisar alterações</h3>
-        <ul class="adm-sum"><li>Textos alterados: <b>${c.texts}</b></li><li>Imagens trocadas: <b>${c.images}</b></li><li>Imagens reenquadradas: <b>${c.frames}</b></li><li>Imagens reordenadas: <b>${c.sort}</b></li><li>Fundos de assinatura alterados: <b>${c.sigbg}</b></li><li>Fundos de quadro alterados: <b>${c.boxbg}</b></li><li>Certo/errado alternados: <b>${c.dd}</b></li><li>Logos ajustados no alinhamento: <b>${c.alignoff}</b></li><li>Redução alterada: <b>${c.reduce ? 'sim' : 'não'}</b></li><li>Combinações por layout alteradas: <b>${c.fflayouts ? 'sim' : 'não'}</b></li><li>Itens removidos ou restaurados: <b>${c.removed}</b></li><li>Blocos adicionados: <b>${c.added}</b></li><li>Árvores de decisão alteradas: <b>${c.trees}</b></li><li>Pontos da matriz movidos: <b>${c.positions}</b></li><li>Cores alteradas: <b>${c.colors}</b></li><li>Módulos do projeto alterados: <b>${c.modules ? 'sim' : 'não'}</b></li></ul>
+        <ul class="adm-sum"><li>Textos alterados: <b>${c.texts}</b></li><li>Imagens trocadas: <b>${c.images}</b></li><li>Imagens reenquadradas: <b>${c.frames}</b></li><li>Imagens reordenadas: <b>${c.sort}</b></li><li>Fundos de assinatura alterados: <b>${c.sigbg}</b></li><li>Fundos de quadro alterados: <b>${c.boxbg}</b></li><li>Certo/errado alternados: <b>${c.dd}</b></li><li>Logos ajustados no alinhamento: <b>${c.alignoff}</b></li><li>Redução alterada: <b>${c.reduce ? 'sim' : 'não'}</b></li><li>Amostras de figura e fundo alteradas: <b>${c.fflayouts ? 'sim' : 'não'}</b></li><li>Itens removidos ou restaurados: <b>${c.removed}</b></li><li>Blocos adicionados: <b>${c.added}</b></li><li>Árvores de decisão alteradas: <b>${c.trees}</b></li><li>Pontos da matriz movidos: <b>${c.positions}</b></li><li>Cores alteradas: <b>${c.colors}</b></li><li>Módulos do projeto alterados: <b>${c.modules ? 'sim' : 'não'}</b></li></ul>
         <p class="hint">Publicar grava as alterações no repositório${store.gh.repo ? ` <b>${esc(store.gh.repo)}</b>` : ''} e elas ficam visíveis para todos.</p>
         <div class="adm-row"><button type="button" data-close>Continuar editando</button><button type="button" class="pri" data-pub>Publicar</button></div>`);
       m.querySelector('[data-pub]').addEventListener('click', (ev) => publish(ev.target));

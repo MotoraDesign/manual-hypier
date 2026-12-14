@@ -118,18 +118,35 @@
       const c = (all || []).find((x) => x.hex.toUpperCase() === String(hex).toUpperCase());
       return c ? c.name : hex;
     },
-    /* tile "Aa": fundo + grafismo + texto, gerado das cores (sem imagem) */
+    /* grafismos disponíveis (arquivos SVG de 1 cor): logos.grafismos (lista) ou logos.grafismo (um só) */
+    ffShapes: () => { const l = B().logos || {}; return (Array.isArray(l.grafismos) ? l.grafismos : (l.grafismo ? [l.grafismo] : [])).filter(Boolean); },
+    /* grafismo recolorível dos exemplos: arquivo escolhido (src) ou o primeiro da lista > logos.grafismoSvg (inline) > símbolo */
+    ffShape(color, src) {
+      const l = B().logos || {}, list = T.ffShapes(), f = src && list.includes(src) ? src : list[0];
+      if (f) return `<span class="ff-shape ff-mask" style="background:${color}; -webkit-mask-image:url('${f}'); mask-image:url('${f}')"></span>`;
+      if (l.grafismoSvg) return `<span class="ff-shape" style="color:${color}">${l.grafismoSvg}</span>`;
+      if (l.simboloSvg) return `<span class="ff-shape" style="color:${color}">${l.simboloSvg}</span>`;
+      return `<span class="ff-shape ff-mask" style="background:${color}; -webkit-mask-image:url('${l.simbolo || ''}'); mask-image:url('${l.simbolo || ''}')"></span>`;
+    },
+    /* exemplos de impacto / manchas densas: [{ bg, figure, text, shape?, colors? }]. shape = arquivo de logos.grafismos; colors = cores da composição (lateral); vazio = fundo, grafismo e texto */
+    ffCombos(kind, ov) {
+      const o = ov !== undefined ? ov : ((window.OVERRIDES || {}).ffcombos || {})[kind];
+      const FF = (B().colors || {}).figuraFundo || {};
+      return (Array.isArray(o) ? o : ((FF[kind] || {}).combos || [])).map((c) => ({ bg: c.bg, figure: c.figure, text: c.text, shape: c.shape || '', colors: Array.isArray(c.colors) && c.colors.length ? c.colors.slice() : [c.bg, c.figure, c.text] }));
+    },
+    /* tile "Aa": fundo + grafismo + texto + cores da composição, gerado das cores (sem imagem) */
     comboTile(combo, all) {
-      const g = (B().logos || {}).grafismoSvg || (B().logos || {}).simboloSvg || '';
+      all = all || T.ffPalette();
       const nm = (h) => T.colorName(h, all);
       const sw = (h) => `<button type="button" class="swcopy" data-copy="${h}" title="Copiar ${h}" style="background:${h}; color:${fg(h)}; font-size:11px">${nm(h)}<br>${h}</button>`;
+      const cols = combo.colors && combo.colors.length ? combo.colors : [combo.bg, combo.figure, combo.text];
       return `<figure class="ff-combo">
         <div class="ff-tile">
           <div class="ff-main" style="background:${combo.bg}">
-            <span class="ff-shape" style="color:${combo.figure}">${g}</span>
+            ${T.ffShape(combo.figure, combo.shape)}
             <span class="ff-aa" style="color:${combo.text}">Aa</span>
           </div>
-          <div class="ff-side">${sw(combo.bg)}${sw(combo.figure)}${sw(combo.text)}</div>
+          <div class="ff-side" title="Cores da composição">${cols.map(sw).join('')}</div>
         </div>
         <figcaption class="hint" style="margin:0">Grafismo em <b>${nm(combo.figure)}</b> e texto em <b>${nm(combo.text)}</b> sobre fundo <b>${nm(combo.bg)}</b>.</figcaption>
       </figure>`;

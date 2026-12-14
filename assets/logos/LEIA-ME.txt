@@ -1,0 +1,13 @@
+LOGOS DO MANUAL
+
+logo-principal.svg, logo-simplificada.svg, logo-negativo.svg, simbolo.svg
+  Usados na capa, no menu e no favicon (caminhos em content/brand.js → logos).
+
+grafismo-01.svg, grafismo-02.svg, ...
+  Formas usadas nos exemplos de Figura e fundo (Layouts de impacto e Manchas gráficas densas).
+  O manual recolore a forma com a cor escolhida para o grafismo em cada exemplo.
+  Em "Editar amostra" (modo edição) escolhe-se qual forma cada exemplo usa.
+  Liste os arquivos em content/brand.js → logos.grafismos.
+  · SVG de UMA cor, fundo transparente (sem retângulo de fundo), recorte justo na forma.
+  · Sem grafismo próprio: exporte o símbolo da marca como grafismo-01.svg.
+  · No arquivo de placeholders (Figma/Illustrator): pranchetas "grafismo-01", "grafismo-02"...

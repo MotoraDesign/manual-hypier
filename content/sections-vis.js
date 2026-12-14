@@ -198,18 +198,18 @@
           ${T.pic(`assets/diagramas/figura-fundo/${ok ? 'correto' : 'indevido'}-0${i + 1}.svg`, ok ? 'exemplo correto' : 'exemplo indevido', 280)}
           <figcaption class="hint" style="margin:0">${cap}</figcaption>
         </figure>`;
-        const group = (title, g) => g && g.combos && g.combos.length ? `<div class="box flow">
+        const group = (title, kind) => { const g = FF[kind] || {}, list = T.ffCombos(kind); return list.length ? `<div class="box flow">
           ${T.lbl(title)}
           ${g.text ? T.body(g.text) : ''}
-          <div class="grid cols-3">${g.combos.map((c) => T.comboTile(c, all)).join('')}</div>
-        </div>` : '';
+          <div class="grid cols-3" data-ff-combos="${kind}" data-noedit>${list.map((c) => T.comboTile(c, all)).join('')}</div>
+        </div>` : ''; };
         return `<div class="flow">
         <div class="box flow">
           ${T.lbl('Cores por layout')}
           <div class="flow" data-ff-wrap data-noedit>${T.ffBlock(T.ffLayouts(), all)}</div>
         </div>
-        ${group('Layouts de impacto', FF.impacto)}
-        ${group('Manchas gráficas densas', FF.denso)}
+        ${group('Layouts de impacto', 'impacto')}
+        ${group('Manchas gráficas densas', 'denso')}
         <div class="box flow">
           ${T.lbl('Combinações possíveis', INFO.matriz)}
           ${T.body('Cada faixa representa uma cor de fundo. Sobre ela estão as cores que podem ser aplicadas como figura, da combinação de maior contraste para a de menor. Para textos, priorize sempre as primeiras cores de cada faixa: quanto menor o texto, mais o contraste importa.')}
