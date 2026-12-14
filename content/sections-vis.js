@@ -196,7 +196,7 @@
         const exPic = (ok, cap, i) => `<figure class="dd ${ok ? 'ok' : 'no'} flow" style="margin:0; padding:14px">
           <div class="hd" style="margin:0; font-size:15px"><span class="badge" style="width:20px; height:20px; font-size:11px">${ok ? '✓' : '✕'}</span> <span class="dd-t">${ok ? 'Correto' : 'Evite'}</span></div>
           ${T.pic(`assets/diagramas/figura-fundo/${ok ? 'correto' : 'indevido'}-0${i + 1}.svg`, ok ? 'exemplo correto' : 'exemplo indevido', '4/5')}
-          <figcaption class="hint" style="margin:0">${cap}</figcaption>
+          ${T.cap(`figura-fundo|${ok ? 'ok' : 'no'}|${i}`, cap)}
         </figure>`;
         const group = (title, kind) => { const g = FF[kind] || {}, list = T.ffCombos(kind); return list.length ? `<div class="box flow">
           ${T.lbl(title)}

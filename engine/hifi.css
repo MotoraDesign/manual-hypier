@@ -282,6 +282,7 @@
 .adm-ffrow select, .adm-ffrow input[type=number]{ font:inherit; font-size:13px; padding:6px 8px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink); min-width:0; }
 .adm-ffrow button{ padding:4px 8px !important; }
 .adm-ffadd{ margin-top:12px; }
+.adm-capbtn{ align-self:flex-start; padding:4px 12px !important; font-size:13px !important; }
 .adm-ffshapes{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 10px; }
 .adm-ffshapes button{ width:64px; height:64px; padding:8px !important; border-radius:10px !important; border:2px solid var(--line) !important; }
 .adm-ffshapes .adm-ffnone{ font-size:12px !important; font-weight:700; }

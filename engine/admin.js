@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   const B = window.BRAND || {}, CFG = B.admin || {};
-  const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [], frames: {}, sort: {}, sigbg: {}, boxbg: {}, dd: {}, alignoff: {}, reduce: {}, fflayouts: null, ffcombos: null, ffmatrix: null }, window.OVERRIDES || {});
+  const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [], frames: {}, sort: {}, sigbg: {}, boxbg: {}, dd: {}, alignoff: {}, reduce: {}, fflayouts: null, ffcombos: null, ffmatrix: null, caps: {} }, window.OVERRIDES || {});
   const KEY = 'manual-admin:' + (B.name || 'marca');
   const TEXT_SEL = '.copytext, .lbl, .dd-t, .hint, .quote, .sb-txt, li, .lvl-title, .lvl-eyebrow, figcaption, .hc-tt, .hc-sb, .hero-line, .hero-intro, .dt-q, h2, h3, .chip, .part-tag, .sb-lbl, .am-lbl, .nt-row > span, .nt-group, .nt-head > span, .ap-fl, .ap-note, .lvl-name, .ff-num';
   const BLOCK_SEL = '.box, figure, .slogan-banner';
@@ -211,6 +211,14 @@
     applySort();
     document.querySelectorAll('[data-reduce-page]').forEach((pg) => T.__redPaint(pg, T.reduceState(D.reduce)));
     ffPaint();
+    /* legendas opcionais */
+    document.querySelectorAll('#panels [data-cap]').forEach((c) => {
+      const k = c.dataset.cap, t = D.caps && D.caps[k] !== undefined ? D.caps[k] : c.dataset.capDef || '';
+      c.innerHTML = t; c.hidden = !t;
+      if (!isAdmin) return;
+      let b = c.nextElementSibling; if (!b || !b.matches('[data-cap-edit]')) { b = document.createElement('button'); b.type = 'button'; b.className = 'btn adm-capbtn'; b.dataset.capEdit = k; c.after(b); }
+      b.textContent = t ? 'Editar legenda' : '+ Adicionar legenda';
+    });
     document.querySelectorAll('#panels .dd[data-ddkey]').forEach((el) => { const v = D.dd[el.dataset.ddkey]; if (v) setDD(el, v === 'ok'); });
     document.querySelectorAll('#panels .alignmock[data-alk]').forEach((m) => { const o = D.alignoff[`${m.closest('.panel').dataset.id}|${m.dataset.alk}`]; const lg = m.querySelector('.al-logo'); if (lg) lg.style.translate = o ? `${o.x}cqw ${o.y}cqw` : ''; });
     document.querySelectorAll('#panels > .panel img[data-orig]').forEach((img) => { if (D.boxbg[boxKey(img)]) paintBox(img); });
@@ -450,6 +458,7 @@
       positions: Object.keys(Object.assign({}, d.positions, p.positions || {})).filter((k) => JSON.stringify(d.positions[k]) !== JSON.stringify((p.positions || {})[k])).length,
       sort: JSON.stringify(d.sort || {}) === JSON.stringify(p.sort || {}) ? 0 : Object.keys(Object.assign({}, d.sort, p.sort || {})).filter((k) => JSON.stringify(d.sort[k]) !== JSON.stringify((p.sort || {})[k])).length,
       reduce: JSON.stringify(d.reduce || {}) === JSON.stringify(p.reduce || {}) ? 0 : 1,
+      caps: JSON.stringify(d.caps || {}) === JSON.stringify(p.caps || {}) ? 0 : 1,
       fflayouts: JSON.stringify(d.fflayouts || null) === JSON.stringify(p.fflayouts || null) && JSON.stringify(d.ffcombos || null) === JSON.stringify(p.ffcombos || null) && JSON.stringify(d.ffmatrix || null) === JSON.stringify(p.ffmatrix || null) ? 0 : 1,
       dd: Object.keys(Object.assign({}, d.dd, p.dd || {})).filter((k) => d.dd[k] !== (p.dd || {})[k]).length,
       alignoff: Object.keys(Object.assign({}, d.alignoff, p.alignoff || {})).filter((k) => JSON.stringify(d.alignoff[k]) !== JSON.stringify((p.alignoff || {})[k])).length,
@@ -465,7 +474,7 @@
   B_.className = 'adm-bar';
   document.body.appendChild(B_);
   function bar() {
-    const c = changes(), total = c.texts + c.images + c.removed + c.added + c.trees + c.positions + c.colors + c.modules + c.frames + c.sort + c.sigbg + c.boxbg + c.dd + c.alignoff + c.reduce + c.fflayouts;
+    const c = changes(), total = c.texts + c.images + c.removed + c.added + c.trees + c.positions + c.colors + c.modules + c.frames + c.sort + c.sigbg + c.boxbg + c.dd + c.alignoff + c.reduce + c.fflayouts + c.caps;
     B_.innerHTML = `
       <span class="adm-st"><b>Modo edição</b> · ${total ? `rascunho com ${total} alteração(ões) não publicada(s)` : 'sem alterações pendentes'}</span>
       <span class="adm-actions">
@@ -808,6 +817,14 @@
     if (e.target.closest('[data-ff-add]')) ffEditor(-1);
     const b = e.target.closest('[data-ff-edit]'); if (b) ffEditor(+b.dataset.ffEdit);
     const c = e.target.closest('[data-ffc-edit]'); if (c) { const [k, i] = c.dataset.ffcEdit.split('|'); ffComboEditor(k, +i); }
+    const cb = e.target.closest('[data-cap-edit]');
+    if (cb) {
+      const k = cb.dataset.capEdit, c = cb.previousElementSibling, cur = (D.caps && D.caps[k] !== undefined ? D.caps[k] : (c && c.dataset.capDef) || '');
+      const m = modal(`<h3>Legenda</h3><textarea data-t rows="3" style="width:100%">${esc(cur)}</textarea><div class="adm-row">${cur ? '<button type="button" data-del style="margin-right:auto">Remover legenda</button>' : ''}<button type="button" data-close>Cancelar</button><button type="button" class="pri" data-save>Salvar</button></div>`);
+      const put = (v) => { commit((d) => { d.caps = Object.assign({}, d.caps, { [k]: v }); }); apply(); m.remove(); };
+      m.querySelector('[data-save]').addEventListener('click', () => put(m.querySelector('[data-t]').value.trim()));
+      const del = m.querySelector('[data-del]'); if (del) del.addEventListener('click', () => put(''));
+    }
     const mx = e.target.closest('[data-ffm-edit]'); if (mx) ffMatrixEditor(mx.dataset.ffmEdit);
     const r = e.target.closest('[data-ff-del]'); if (r) { const [k, i] = r.dataset.ffDel.split('|'); uiConfirm('Remover esta amostra?').then((ok) => { if (ok) ffSet(k, (l) => { l.splice(+i, 1); return l; }); }); }
   });
@@ -1043,7 +1060,7 @@
     if (a === 'review') {
       const c = changes();
       const m = modal(`<h3>Revisar alterações</h3>
-        <ul class="adm-sum"><li>Textos alterados: <b>${c.texts}</b></li><li>Imagens trocadas: <b>${c.images}</b></li><li>Imagens reenquadradas: <b>${c.frames}</b></li><li>Imagens reordenadas: <b>${c.sort}</b></li><li>Fundos de assinatura alterados: <b>${c.sigbg}</b></li><li>Fundos de quadro alterados: <b>${c.boxbg}</b></li><li>Certo/errado alternados: <b>${c.dd}</b></li><li>Logos ajustados no alinhamento: <b>${c.alignoff}</b></li><li>Redução alterada: <b>${c.reduce ? 'sim' : 'não'}</b></li><li>Amostras de figura e fundo alteradas: <b>${c.fflayouts ? 'sim' : 'não'}</b></li><li>Itens removidos ou restaurados: <b>${c.removed}</b></li><li>Blocos adicionados: <b>${c.added}</b></li><li>Árvores de decisão alteradas: <b>${c.trees}</b></li><li>Pontos da matriz movidos: <b>${c.positions}</b></li><li>Cores alteradas: <b>${c.colors}</b></li><li>Módulos do projeto alterados: <b>${c.modules ? 'sim' : 'não'}</b></li></ul>
+        <ul class="adm-sum"><li>Textos alterados: <b>${c.texts}</b></li><li>Imagens trocadas: <b>${c.images}</b></li><li>Imagens reenquadradas: <b>${c.frames}</b></li><li>Imagens reordenadas: <b>${c.sort}</b></li><li>Fundos de assinatura alterados: <b>${c.sigbg}</b></li><li>Fundos de quadro alterados: <b>${c.boxbg}</b></li><li>Certo/errado alternados: <b>${c.dd}</b></li><li>Logos ajustados no alinhamento: <b>${c.alignoff}</b></li><li>Redução alterada: <b>${c.reduce ? 'sim' : 'não'}</b></li><li>Legendas alteradas: <b>${c.caps ? 'sim' : 'não'}</b></li><li>Amostras de figura e fundo alteradas: <b>${c.fflayouts ? 'sim' : 'não'}</b></li><li>Itens removidos ou restaurados: <b>${c.removed}</b></li><li>Blocos adicionados: <b>${c.added}</b></li><li>Árvores de decisão alteradas: <b>${c.trees}</b></li><li>Pontos da matriz movidos: <b>${c.positions}</b></li><li>Cores alteradas: <b>${c.colors}</b></li><li>Módulos do projeto alterados: <b>${c.modules ? 'sim' : 'não'}</b></li></ul>
         <p class="hint">Publicar grava as alterações no repositório${store.gh.repo ? ` <b>${esc(store.gh.repo)}</b>` : ''} e elas ficam visíveis para todos.</p>
         <div class="adm-row"><button type="button" data-close>Continuar editando</button><button type="button" class="pri" data-pub>Publicar</button></div>`);
       m.querySelector('[data-pub]').addEventListener('click', (ev) => publish(ev.target));

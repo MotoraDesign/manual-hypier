@@ -75,9 +75,9 @@ window.BRAND = {
       minContrast: 3,   // combinações abaixo disso não aparecem em "Combinações possíveis"
       backgrounds: [],  // vazio = todas as cores da paleta
       overrides: {},    // { 'BG|FG': 'evitar' } para esconder uma combinação manualmente
-      /* exemplos aplicados (imagens 4:5 em assets/diagramas/figura-fundo): ok = corretos, no = evite. Lista vazia oculta o grupo */
+      /* exemplos aplicados (imagens 4:5 em assets/diagramas/figura-fundo): ok = corretos, no = evite: um item por imagem, com a legenda ('' = sem legenda; dá pra adicionar no modo edição). Lista vazia oculta o grupo */
       exemplos: {
-        ok: ['[preencher] Grafismo em X e texto em Y sobre fundo Z.', '[preencher] Grafismo em X e texto em Y sobre fundo Z.', '[preencher] Grafismo em X e texto em Y sobre fundo Z.', '[preencher] Grafismo em X e texto em Y sobre fundo Z.'],
+        ok: ['', '', '', ''],
         no: [],
       },
     },

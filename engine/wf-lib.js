@@ -27,6 +27,11 @@
       return `<span class="info" tabindex="0" role="button" aria-label="Sobre este texto"><span class="info-i" aria-hidden="true">i</span><span class="info-pop" role="tooltip">${row('O que é esse texto?', info.what)}${row('Para que serve?', info.why)}${info.more ? row(info.moreLabel || 'Saiba mais', info.more) : ''}</span></span>`;
     },
     hint: (t) => `<div class="hint">${t}</div>`,
+    /* legenda opcional com chave fixa: vazia = não aparece; no modo edição vira "Adicionar legenda" (overrides.caps[key]) */
+    cap(key, text) {
+      const o = ((window.OVERRIDES || {}).caps || {})[key], t = o !== undefined ? o : (text || '');
+      return `<figcaption class="hint" style="margin:0" data-cap="${key}" data-cap-def="${String(text || '').replace(/"/g, '&quot;')}" data-noedit${t ? '' : ' hidden'}>${t}</figcaption>`;
+    },
     /* "da Hypier" / "do Nubank" / "de Motora": usa brand.article ('a', 'o' ou vazio) */
     de: () => { const B = window.BRAND || {}; return ({ a: 'da ', o: 'do ' }[B.article] || 'de ') + B.name; },
     /* bloco opcional: pode ser ocultado em "Módulos do projeto" (fica salvo como opt:<id>) */
