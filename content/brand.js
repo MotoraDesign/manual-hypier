@@ -28,10 +28,13 @@ window.BRAND = {
     guide: '#DD3BF9',          // linhas-guia (eixo pontilhado do Alinhamento). Vazio = cor de acento
   },
 
-  /* ---- paleta (HEX/RGB/CMYK — sempre com copiar) ---- */
+  /* ---- paleta (HEX/RGB/CMYK — sempre com copiar) ----
+     principais: cores institucionais (se a marca é preto e branco, as duas entram aqui)
+     neutras: OPCIONAL, não repita cores das principais. [] oculta o grupo (também dá pra ocultar em Módulos do projeto) */
   colors: {
     principais: [
       { name: 'Preto', hex: '#000000', rgb: '0, 0, 0', cmyk: '0, 0, 0, 100', pantone: 'Black 6C', use: 'principal' },
+      { name: 'Branco', hex: '#FFFFFF', rgb: '255, 255, 255', cmyk: '0, 0, 0, 0', use: 'principal' },
   ],
     secundarias: [
       { name: 'Laranja', hex: '#EF5329', rgb: '239, 83, 41', cmyk: '0, 80, 90, 0', pantone: '172 C', use: 'apoio' },
@@ -39,10 +42,7 @@ window.BRAND = {
       { name: 'Rosa Claro', hex: '#FFC9FF', rgb: '255, 201, 255', cmyk: '0, 30, 0, 0', pantone: '243 C', use: 'apoio' },
       { name: 'Roxo', hex: '#470047', rgb: '71, 0, 71', cmyk: '65, 100, 35, 40', pantone: '261 C', use: 'apoio' },
   ],
-    neutras: [
-      { name: 'Preto', hex: '#000000', rgb: '0, 0, 0', cmyk: '0, 0, 0, 100' },
-      { name: 'Branco', hex: '#FFFFFF', rgb: '255, 255, 255', cmyk: '0, 0, 0, 0' },
-  ],
+    neutras: [],
     /* Figura e fundo (Expressão visual → Figura e fundo). Cores sempre em HEX da paleta acima.
        layouts: combinações por layout · impacto / denso: exemplos de combinações principais
        backgrounds: cores que podem ser fundo (vazio = todas)
@@ -121,11 +121,11 @@ window.BRAND = {
     },
     /* Cores por produto / serviço / editoria (opcional).
        groups: [{ label, note?, palette: [{ name, hex, rgb, cmyk, use }] }]
-       groups: null → usa as paletas de "themes" abaixo. groups: [] → oculta o bloco. */
+       groups: null → usa as paletas de "themes" abaixo. groups: [] → oculta o bloco (também dá pra ocultar em Módulos do projeto). */
     porAplicacao: {
       title: 'Cores por produto, serviço ou editoria',
       intro: '',
-      groups: null,
+      groups: [],
     },
   },
 

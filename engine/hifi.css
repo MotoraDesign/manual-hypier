@@ -95,6 +95,7 @@
 /* ---------- swatches (sempre com copiar) ---------- */
 .swatch{ border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--paper); }
 .swatch .fill{ height:120px; display:grid; place-items:center; padding:8px; }
+.swatch.near-paper .fill{ border-bottom:1px solid var(--line); } /* cor igual ao fundo do manual: linha separa do texto */
 .swatch .fill .hexname{ font-family:var(--font-display); font-weight:700; font-size:17px; text-align:center; }
 .swatch .meta{ padding:13px 15px; display:flex; flex-direction:column; align-items:flex-start; gap:5px; }
 .swatch .meta .name{ font-size:13px; font-weight:500; color:var(--ink-soft); }

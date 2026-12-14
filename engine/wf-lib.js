@@ -284,7 +284,7 @@
     /* ---- cores (sempre com copiar) ---- */
     swatch(name, hex, sub, rgb, cmyk) {
       return `
-      <div class="swatch">
+      <div class="swatch${T.contrast(hex, (B().ui || {}).paper || '#FFFFFF') < 1.25 ? ' near-paper' : ''}">
         <div class="fill" style="background:${hex}; color:${fg(hex)}"><span class="hexname">${name}</span></div>
         <div class="meta">
           ${sub ? `<span class="name">${sub}</span>` : ''}
