@@ -1,3 +1,4 @@
-Fotos para os exemplos de marca sobre fundos fora da paleta (Cores → Aplicação da marca).
-Arquivos atuais são PLACEHOLDERS: substitua mantendo os nomes aplicacao-foto-01..02.jpg.
-A cor da marca sobre cada foto fica em content/brand.js → colors.aplicacao.foraPaleta.exemplos.
+Foto do exemplo "Sobre fotos" (Cores → Aplicação da marca).
+aplicacao-foto.jpg: 1600 × 900 px (16:9). Pode ser colorida: o manual deixa em preto e branco,
+aplica um véu preto 70% com a versão negativa à esquerda e um véu branco 70% com a versão positiva à direita.
+Use uma das fotos do estilo fotográfico da marca. No modo edição dá para trocar a foto.

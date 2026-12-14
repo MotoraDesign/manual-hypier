@@ -241,7 +241,7 @@
           ['Monocromática', 'mono'],
         ].filter(([, k]) => T.apVersions(k).length).map(([t, k]) => `<div class="box flow">
           ${T.lbl(t)}
-          ${(A.textos || {})[k] ? T.body(A.textos[k]) : ''}
+          ${k === 'mono' ? T.body(`A marca ${T.de()} pode ser aplicada em sua variação monocromática sobre diferentes cores de fundo. Abaixo, combinações recomendadas e não recomendadas, dentro da paleta de cor da marca.`) : (A.textos || {})[k] ? T.body(A.textos[k]) : ''}
           ${T.apGroup(k)}
         </div>${k === 'pn' && A.importante ? `<div class="box"><p class="ap-note"><b>IMPORTANTE!</b> ${A.importante}</p></div>` : ''}`).join('')}
         <div class="box flow">
@@ -254,10 +254,10 @@
           ${(FP.texts || []).map(T.body).join('')}
           <div class="ap-grid">${FP.exemplos.map(T.apFree).join('')}</div>
         </div>` : ''}
-        ${FO.exemplos && FO.exemplos.length ? `<div class="box flow">
+        ${FO.photo ? `<div class="box flow">
           ${T.lbl('Sobre fotos')}
           ${(FO.texts || []).map(T.body).join('')}
-          <div class="grid cols-2">${FO.exemplos.map(T.apFree).join('')}</div>
+          ${T.apPhoto(FO.photo)}
         </div>` : ''}
       </div>`;
       },

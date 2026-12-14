@@ -97,19 +97,16 @@ window.BRAND = {
       textos: {
         colorido: 'Abaixo, combinações de cor de assinatura e cor de fundo recomendadas e não recomendadas, dentro da paleta de cor da marca.',
         pn: 'Abaixo, a versão positiva (preta) e a negativa (branca) da marca.',
-        mono: 'Nas aplicações monocromáticas, a marca é aplicada em uma única cor da paleta. [preencher] quando usar.',
       },
       foraPaleta: {
-        texts: ['Para aplicações sobre fundos fora da paleta de cor, utilize a versão da marca em preto ou branco, levando sempre em consideração os contrastes.'],
-        exemplos: [{ bg: '#8B74E0' }, { bg: '#CC8A2E' }, { bg: '#5FD068' }, { bg: '#3AD6F0' }, { bg: '#C46FC8' }, { bg: '#F2CC4A' }],
+        texts: ['Para aplicações sobre fundos fora da paleta de cor, utilize a versão positiva ou negativa da marca, levando sempre em consideração os contrastes.'],
+        /* cores escuras fora da paleta: a marca entra na versão negativa (branca) */
+        exemplos: [{ bg: '#1E2A5A' }, { bg: '#1F4D3A' }, { bg: '#5A1E2E' }, { bg: '#0F4C5C' }, { bg: '#4A2C1A' }, { bg: '#2E3A1F' }],
       },
-      /* fotos: { photo, logo } — logo = cor da marca sobre a foto */
+      /* fotos: uma foto do estilo fotográfico da marca (fica em P&B com véus 70% preto e branco) */
       fotos: {
-        texts: ['Sobre fotos, utilize a versão da marca em preto ou branco, escolhendo a de maior contraste com a área da imagem onde a marca será aplicada.', 'Para raras aplicações em tons de cinza, utilize a versão positiva (preta) da marca.'],
-        exemplos: [
-          { photo: 'assets/fotos/aplicacao/aplicacao-foto-01.jpg', logo: '#FFFFFF' },
-          { photo: 'assets/fotos/aplicacao/aplicacao-foto-02.jpg', logo: '#000000' },
-        ],
+        texts: ['Sobre fotos, utilize a versão da marca em preto ou branco, escolhendo a de maior contraste com a área da imagem onde a marca será aplicada.'],
+        photo: 'assets/fotos/aplicacao/aplicacao-foto.jpg',
       },
     },
     /* Cores por produto / serviço / iniciativa (opcional).

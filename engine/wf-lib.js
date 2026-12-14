@@ -284,6 +284,8 @@
             <div class="ap-flogos">${d.vers.map((v) => `<img class="ap-img" src="${T.apFile(v)}" alt="${T.apVerLabel(v)}" onerror="this.remove()">`).join('')}</div>
           </div>`).join('');
     },
+    /* sobre fotos: foto em P&B, metade esquerda com véu preto 70% + negativa, metade direita com véu branco 70% + positiva */
+    apPhoto: (src) => `<div class="ap-photo"><img class="ap-ph" src="${src}" alt="foto de exemplo" data-ph="foto de exemplo · ${src}" onerror="T.__missing(this, 320)"><div class="ap-ph-half dk"><img class="ap-ph-logo" src="${T.apFile('negativo')}" alt="Negativo" onerror="this.remove()"></div><div class="ap-ph-half lt"><img class="ap-ph-logo" src="${T.apFile('positivo')}" alt="Positivo" onerror="this.remove()"></div></div>`,
     /* "priorize a aplicação em X e Y": cores de fundo das principais variações */
     apHLText(list) {
       const pal = T.ffPalette(), n = [...new Set(T.apHL(list).map((d) => String(T.colorName(d.bg, pal)).toLowerCase()))];

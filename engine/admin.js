@@ -558,7 +558,7 @@
     if (e.target.closest('.adm-float, .adm-bar, .adm-modal')) return;
     const col = e.target.closest('#panels .swatch, #panels [data-copy]');
     const colHex = col && (col.classList.contains('swatch') ? (col.querySelector('.copybtn') || {}).dataset?.copy : col.dataset.copy);
-    const img = isHex(colHex) || e.target.closest('.ap-tile, .ap-feature') ? null : e.target.closest('#panels img, #panels .imgph');
+    const img = isHex(colHex) || e.target.closest('.ap-tile, .ap-feature, .ap-ph-half') ? null : e.target.closest('#panels img, #panels .imgph');
     const kb = e.target.closest('#panels [data-kb]');
     const blk = e.target.closest('#panels [data-added]') || (kb && !kb.classList.contains('alignmock') ? kb : null) || e.target.closest('#panels .dd');
     const el = (isHex(colHex) && col) || img || blk;
