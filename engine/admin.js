@@ -167,7 +167,7 @@
     document.querySelectorAll('[data-ff-combos]').forEach((g) => {
       const kind = g.dataset.ffCombos;
       const list = T.ffCombos(kind, (D.ffcombos || {})[kind]);
-      g.innerHTML = list.map((c) => T.comboTile(c)).join('');
+      g.innerHTML = list.map((c) => T.comboTile(c, undefined, kind)).join('');
       document.querySelectorAll(`[data-ff-text="${kind}"]`).forEach((t) => { t.innerHTML = T.ffComboText(kind, list); });
       if (!isAdmin) return;
       [...g.children].forEach((fig, i) => {
@@ -841,7 +841,7 @@
     const sel = (k, h) => `<select data-k="${k}">${pal.map((c) => `<option value="${c.hex}"${c.hex.toUpperCase() === String(h).toUpperCase() ? ' selected' : ''}>${esc(c.name)} · ${c.hex}</option>`).join('')}${pal.some((c) => c.hex.toUpperCase() === String(h).toUpperCase()) ? '' : `<option value="${h}" selected>${h} (fora da paleta)</option>`}</select>`;
     const row = (k, label, h, i) => `<div class="adm-ffrow adm-ffrow2"${i != null ? ` data-i="${i}"` : ''}><i style="background:${h}"></i>${label ? `<span>${label}</span>` : ''}${sel(k, h)}${i != null ? `<button type="button" data-rm title="Remover cor" aria-label="Remover cor"${cur.colors.length < 2 ? ' disabled' : ''}>✕</button>` : ''}</div>`;
     const m = modal(`<h3>${isNew ? 'Nova amostra' : 'Editar amostra'}</h3>
-      ${shapes.length > 1 ? '<div class="lbl" style="margin:0">Grafismo</div><div class="adm-ffshapes" data-shapes></div>' : ''}
+      <div class="lbl" style="margin:0">Grafismo</div><div class="adm-ffshapes" data-shapes></div>
       <div data-main></div>
       <div class="lbl" style="margin:14px 0 0">Cores da composição</div>
       <p class="hint" style="margin:2px 0 0">As cores que aparecem na lateral do exemplo.</p>
@@ -850,8 +850,9 @@
       <div class="adm-row">${isNew ? '' : '<button type="button" data-delc style="margin-right:auto">Remover amostra</button>'}<button type="button" data-close>Cancelar</button><button type="button" class="pri" data-save>Salvar</button></div>`);
     const draw = () => {
       const sh = m.querySelector('[data-shapes]');
-      if (sh) sh.innerHTML = shapes.map((s) => `<button type="button" data-shape="${s}" title="${esc(shapeName(s))}" class="${(cur.shape || shapes[0]) === s ? 'on' : ''}" style="background:${cur.bg}"><span style="background:${cur.figure}; -webkit-mask-image:url('${s}'); mask-image:url('${s}')"></span></button>`).join('');
-      m.querySelector('[data-main]').innerHTML = row('bg', 'Fundo', cur.bg) + row('text', 'Texto', cur.text) + row('figure', 'Grafismo', cur.figure);
+      const none = cur.shape === 'none', on = (s) => (s === 'none' ? none : !none && (cur.shape && shapes.includes(cur.shape) ? cur.shape : shapes[0]) === s);
+      if (sh) sh.innerHTML = shapes.map((s) => `<button type="button" data-shape="${s}" title="${esc(shapeName(s))}" class="${on(s) ? 'on' : ''}" style="background:${cur.bg}"><span style="background:${cur.figure}; -webkit-mask-image:url('${s}'); mask-image:url('${s}')"></span></button>`).join('') + `<button type="button" data-shape="none" class="adm-ffnone${none ? ' on' : ''}" title="Sem grafismo" style="background:${cur.bg}; color:${cur.text}">sem</button>`;
+      m.querySelector('[data-main]').innerHTML = row('bg', 'Fundo', cur.bg) + row('text', 'Texto', cur.text) + (none ? '' : row('figure', 'Grafismo', cur.figure || cur.text));
       m.querySelector('[data-cols]').innerHTML = cur.colors.map((h, i) => row('col', '', h, i)).join('');
     };
     m.addEventListener('change', (e) => {
@@ -861,7 +862,7 @@
     });
     m.addEventListener('click', (e) => {
       const rm = e.target.closest('[data-rm]'); if (rm) { cur.colors.splice(+rm.closest('[data-i]').dataset.i, 1); draw(); }
-      const sp = e.target.closest('[data-shape]'); if (sp) { cur.shape = sp.dataset.shape; draw(); }
+      const sp = e.target.closest('[data-shape]'); if (sp) { cur.shape = sp.dataset.shape; if (cur.shape !== 'none' && !cur.figure) cur.figure = cur.text; draw(); }
     });
     m.querySelector('[data-addc]').addEventListener('click', () => { const used = cur.colors.map((h) => h.toUpperCase()); cur.colors.push((pal.find((c) => !used.includes(c.hex.toUpperCase())) || pal[0] || { hex: '#FFFFFF' }).hex); draw(); });
     const put = (next) => { commit((d) => { d.ffcombos = Object.assign({}, d.ffcombos, { [kind]: next }); }); ffPaint(); recolor(); };

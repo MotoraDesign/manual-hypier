@@ -4,8 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Manual da marca</title>
-  <link rel="stylesheet" href="engine/styles.css">
-  <link rel="stylesheet" href="engine/hifi.css">
+  <!-- versão: version.txt nunca fica em cache; muda a cada atualização do motor/seções e força o navegador a buscar os arquivos novos -->
+  <script>
+    window.__V = (function () { try { var x = new XMLHttpRequest(); x.open('GET', 'version.txt?t=' + Date.now(), false); x.send(); if (x.status === 200 && x.responseText.trim()) return x.responseText.trim(); } catch (e) {} return String(Date.now()); })();
+    document.write('<link rel="stylesheet" href="engine/styles.css?v=' + __V + '"><link rel="stylesheet" href="engine/hifi.css?v=' + __V + '">');
+  </script>
+  <noscript><link rel="stylesheet" href="engine/styles.css"><link rel="stylesheet" href="engine/hifi.css"></noscript>
 </head>
 <body>
   <div class="app">
@@ -34,18 +38,13 @@
     </main>
   </div>
 
-  <!-- conteúdo (muda por marca) -->
-  <script src="content/brand.js"></script>
-  <!-- motor (fixo) -->
-  <script src="engine/wf-lib.js"></script>
-  <!-- seções (muda por marca) -->
-  <script src="content/sections-pos.js"></script>
-  <script src="content/sections-vis.js"></script>
-  <script src="content/sections-sub.js"></script>
-  <script src="content/sections-creditos.js"></script>
-  <script src="content/overrides.js"></script>
-  <!-- motor (fixo) -->
-  <script src="engine/app.js"></script>
-  <script src="engine/admin.js"></script>
+  <!-- ordem: brand (conteúdo) · wf-lib (motor) · seções (conteúdo) · overrides (modo edição) · app + admin (motor).
+       brand.js e overrides.js (alterados pelo painel e pelo modo edição) sempre vêm frescos; o resto segue version.txt -->
+  <script>
+    ['content/brand.js', 'engine/wf-lib.js', 'content/sections-pos.js', 'content/sections-vis.js', 'content/sections-sub.js', 'content/sections-creditos.js', 'content/overrides.js', 'engine/app.js', 'engine/admin.js'].forEach(function (s) {
+      var v = /brand\.js|overrides\.js/.test(s) ? Date.now() : __V;
+      document.write('<script src="' + s + '?v=' + v + '"><\/script>');
+    });
+  </script>
 </body>
 </html>

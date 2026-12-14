@@ -201,7 +201,7 @@
         const group = (title, kind) => { const g = FF[kind] || {}, list = T.ffCombos(kind); return list.length ? `<div class="box flow">
           ${T.lbl(title)}
           <p class="copytext" data-ff-text="${kind}" data-noedit>${T.ffComboText(kind, list, all)}</p>
-          <div class="grid cols-3" data-ff-combos="${kind}" data-noedit>${list.map((c) => T.comboTile(c, all)).join('')}</div>
+          <div class="grid cols-3" data-ff-combos="${kind}" data-noedit>${list.map((c) => T.comboTile(c, all, kind)).join('')}</div>
         </div>` : ''; };
         return `<div class="flow">
         <div class="box flow">

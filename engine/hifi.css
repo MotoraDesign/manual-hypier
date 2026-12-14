@@ -279,6 +279,8 @@
 .adm-ffadd{ margin-top:12px; }
 .adm-ffshapes{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 10px; }
 .adm-ffshapes button{ width:64px; height:64px; padding:8px !important; border-radius:10px !important; border:2px solid var(--line) !important; }
+.adm-ffshapes .adm-ffnone{ font-size:12px !important; font-weight:700; }
+.ff-combo.k-denso .ff-aa{ font-family:var(--font-text); font-weight:500; }
 .adm-ffshapes button.on{ border-color:var(--accent) !important; }
 .adm-ffshapes span{ display:block; width:100%; height:100%; -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; }
 .adm-ffrow2{ grid-template-columns:30px 70px 1fr 30px; }
@@ -477,6 +479,10 @@ body.adm .adm-added [data-ph]:empty::before{ content:attr(data-ph); opacity:.4; 
 
 /* arrastar para reordenar imagens (modo edição) */
 body.adm [data-sitem]{ cursor:grab; }
+/* símbolo de arrastar em tudo que pode ser reordenado (modo edição) */
+body.adm [data-sitem], body.adm [data-addimgs] > [data-addimg]{ position:relative; }
+body.adm .dd[data-sitem]::after{ left:auto; right:8px; }
+body.adm [data-sitem]::after, body.adm [data-addimgs] > [data-addimg]::after{ content:'⠿'; position:absolute; top:8px; left:8px; z-index:3; width:26px; height:26px; display:grid; place-items:center; border-radius:7px; font-size:16px; line-height:1; background:rgba(0,0,0,.55); color:#fff; pointer-events:none; }
 body.adm .adm-dragging{ opacity:.35; }
 body.adm [data-sort].adm-drop{ outline:2px dashed var(--accent); outline-offset:6px; border-radius:var(--radius); min-height:120px; }
 

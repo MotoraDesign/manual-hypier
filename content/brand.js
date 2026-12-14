@@ -68,9 +68,8 @@ window.BRAND = {
       denso: {
         text: '[preencher] fundo claro com texto em cor escura da paleta.',
         combos: [
-          { bg: '#FFFFFF', figure: '#EF5329', text: '#000000' },
-          { bg: '#FFFFFF', figure: '#DD3BF9', text: '#470047' },
-          { bg: '#FFFFFF', figure: '#EF5329', text: '#470047' },
+          { bg: '#FFFFFF', figure: '#FFC9FF', text: '#000000' },
+          { bg: '#FFC9FF', figure: '', shape: 'none', text: '#470047', colors: ['#FFFFFF', '#470047'] },
         ],
       },
       minContrast: 3,   // combinações abaixo disso não aparecem em "Combinações possíveis"

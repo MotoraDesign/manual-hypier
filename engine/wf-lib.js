@@ -122,17 +122,18 @@
     ffShapes: () => { const l = B().logos || {}; return (Array.isArray(l.grafismos) ? l.grafismos : (l.grafismo ? [l.grafismo] : [])).filter(Boolean); },
     /* grafismo recolorível dos exemplos: arquivo escolhido (src) ou o primeiro da lista > logos.grafismoSvg (inline) > símbolo */
     ffShape(color, src) {
+      if (src === 'none' || !color) return '';
       const l = B().logos || {}, list = T.ffShapes(), f = src && list.includes(src) ? src : list[0];
       if (f) return `<span class="ff-shape ff-mask" style="background:${color}; -webkit-mask-image:url('${f}'); mask-image:url('${f}')"></span>`;
       if (l.grafismoSvg) return `<span class="ff-shape" style="color:${color}">${l.grafismoSvg}</span>`;
       if (l.simboloSvg) return `<span class="ff-shape" style="color:${color}">${l.simboloSvg}</span>`;
       return `<span class="ff-shape ff-mask" style="background:${color}; -webkit-mask-image:url('${l.simbolo || ''}'); mask-image:url('${l.simbolo || ''}')"></span>`;
     },
-    /* exemplos de impacto / manchas densas: [{ bg, figure, text, shape?, colors? }]. shape = arquivo de logos.grafismos; colors = cores da composição (lateral); vazio = fundo, grafismo e texto */
+    /* exemplos de impacto / manchas densas: [{ bg, figure, text, shape?, colors? }]. shape = arquivo de logos.grafismos ('none' = sem grafismo); colors = cores da composição (lateral); vazio = fundo, grafismo e texto */
     ffCombos(kind, ov) {
       const o = ov !== undefined ? ov : ((window.OVERRIDES || {}).ffcombos || {})[kind];
       const FF = (B().colors || {}).figuraFundo || {};
-      return (Array.isArray(o) ? o : ((FF[kind] || {}).combos || [])).map((c) => ({ bg: c.bg, figure: c.figure, text: c.text, shape: c.shape || '', colors: Array.isArray(c.colors) && c.colors.length ? c.colors.slice() : [c.bg, c.figure, c.text] }));
+      return (Array.isArray(o) ? o : ((FF[kind] || {}).combos || [])).map((c) => ({ bg: c.bg, figure: c.figure, text: c.text, shape: c.shape || '', colors: Array.isArray(c.colors) && c.colors.length ? c.colors.slice() : [c.bg, c.shape === 'none' ? '' : c.figure, c.text].filter(Boolean) }));
     },
     /* texto do bloco, tirado do primeiro exemplo da lista */
     ffComboText(kind, list, all) {
@@ -140,15 +141,17 @@
       all = all || T.ffPalette();
       const n = (h) => `<b>${String(T.colorName(h, all)).toLowerCase()}</b>`;
       const what = { impacto: 'layouts de impacto', denso: 'manchas gráficas densas' }[kind] || 'esses layouts';
-      return `Para ${what}, recomenda-se como cor de fundo o ${n(c.bg)} com títulos em ${n(c.text)} e elementos em ${n(c.figure)}.${list.length > 1 ? ' As demais combinações abaixo também são possíveis.' : ''}`;
+      const txt = kind === 'denso' ? 'mancha gráfica' : 'títulos', fig = c.shape !== 'none' && c.figure;
+      return `Para ${what}, recomenda-se como cor de fundo o ${n(c.bg)} com ${txt} em ${n(c.text)}${fig ? ` e elementos em ${n(c.figure)}` : ''}.${list.length > 1 ? ' As demais combinações abaixo também são possíveis.' : ''}`;
     },
     /* tile "Aa": fundo + grafismo + texto + cores da composição, gerado das cores (sem imagem) */
-    comboTile(combo, all) {
+    comboTile(combo, all, kind) {
       all = all || T.ffPalette();
       const nm = (h) => T.colorName(h, all);
       const sw = (h) => `<button type="button" class="swcopy" data-copy="${h}" title="Copiar ${h}" style="background:${h}; color:${fg(h)}; font-size:11px">${nm(h)}<br>${h}</button>`;
       const cols = combo.colors && combo.colors.length ? combo.colors : [combo.bg, combo.figure, combo.text];
-      return `<figure class="ff-combo">
+      const fig = combo.shape !== 'none' && combo.figure;
+      return `<figure class="ff-combo${kind ? ` k-${kind}` : ''}">
         <div class="ff-tile">
           <div class="ff-main" style="background:${combo.bg}">
             ${T.ffShape(combo.figure, combo.shape)}
@@ -156,7 +159,7 @@
           </div>
           <div class="ff-side" title="Cores da composição">${cols.map(sw).join('')}</div>
         </div>
-        <figcaption class="hint" style="margin:0">Grafismo em <b>${nm(combo.figure)}</b> e texto em <b>${nm(combo.text)}</b> sobre fundo <b>${nm(combo.bg)}</b>.</figcaption>
+        <figcaption class="hint" style="margin:0">${fig ? `Grafismo em <b>${nm(combo.figure)}</b> e texto` : 'Texto'} em <b>${nm(combo.text)}</b> sobre fundo <b>${nm(combo.bg)}</b>.</figcaption>
       </figure>`;
     },
     /* ---- cores por layout: [{ colors:['#hex',...], pct:[60,30,10] }] (aceita o formato antigo ['#hex',...]) ---- */
