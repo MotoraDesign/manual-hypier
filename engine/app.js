@@ -82,8 +82,9 @@
   }
 
   const fontCss = [];
-  ['display', 'text', 'sub'].forEach((k) => {
-    const f = (B.fonts || {})[k];
+  /* fontes de apoio (alternativas online, ex.: Google Fonts) viram --font-apoio-0, --font-apoio-1... */
+  const fontKeys = ['display', 'text', 'sub'].map((k) => [k, (B.fonts || {})[k]]).concat(((B.fonts || {}).apoio || []).map((f, i) => ['apoio-' + i, f]));
+  fontKeys.forEach(([k, f]) => {
     if (!f) return;
     /* qualquer formato: tenta o arquivo declarado e, se ele não existir, o mesmo nome em woff2, woff, ttf e otf */
     const FMT = { woff2: 'woff2', woff: 'woff', ttf: 'truetype', otf: 'opentype' };
@@ -536,6 +537,19 @@
       const box = sizeBtn.closest('.fontprev');
       sizeBtn.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === sizeBtn));
       box.querySelector('[data-fontprev-out]').style.fontSize = sizeBtn.dataset.size + 'px';
+      const sp = box.querySelector('[data-fontprev-spec]'); if (sp) sp.style.fontSize = sizeBtn.dataset.size + 'px';
+    }
+    /* peso: troca o peso do texto ou, se a fonte é mostrada em imagem, o espécime daquele peso */
+    const wBtn = e.target.closest('[data-fontweight-seg] button');
+    if (wBtn) {
+      const box = wBtn.closest('.fontprev'), w = wBtn.dataset.weight;
+      wBtn.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === wBtn));
+      const out = box.querySelector('[data-fontprev-out]'), sp = box.querySelector('[data-fontprev-spec]'), inp = box.querySelector('[data-fontprev-input]');
+      let specs = {}; try { specs = JSON.parse(box.dataset.specs || '{}'); } catch (x) {}
+      out.style.fontWeight = w;
+      const src = specs[w];
+      if (sp) { sp.hidden = !src; if (src) sp.innerHTML = `<div class="fp-spec" style="-webkit-mask-image:url('${src}'); mask-image:url('${src}')"></div>`; }
+      out.hidden = !!src; if (inp) inp.hidden = !!src;
     }
   });
   /* tooltip (i): vira para a esquerda se não couber na tela */

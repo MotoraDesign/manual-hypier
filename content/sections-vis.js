@@ -268,35 +268,40 @@
       id: 'tipografia', label: 'Tipografia', group: '03 · Elementos',
       crumb: 'Elementos', title: 'Tipografia',
       sub: `As famílias tipográficas usadas em todas as composições ${T.de()} são ${F.display.family} para títulos e ${F.text.family} para textos corridos, aplicadas com as seguintes recomendações:`,
-      render: () => `<div class="flow">
-        <div class="fontprev">
-          ${T.lbl('Preview ao vivo')}
-          <div class="controls">
-            <input type="text" data-fontprev-input placeholder="Digite um texto…" value="${B.slogan.replace(/\*/g, '')}">
-            <div class="seg" data-fontsize-seg><button type="button" data-size="28">P</button><button class="on" type="button" data-size="44">M</button><button type="button" data-size="72">G</button></div>
-          </div>
-          <div class="preview" data-fontprev-out style="font-size:44px">${B.slogan.replace(/\*/g, '')}</div>
-        </div>
-        <div class="grid cols-2">
-          <div class="box flow">
-            ${T.lbl(`${F.display.family} — ${F.display.role}`)}
-            <div class="font-sample" style="font-family:${fontFamily('display')}; font-weight:${F.display.weights[0]}; font-size:48px">Aa Bb Cc</div>
-            <div class="font-sample" style="font-family:${fontFamily('display')}; font-weight:${F.display.weights[0]}; font-size:28px"><span class="no-bold">${B.name}</span> 0123456789</div>
-            ${fontDl(F.display)}
-          </div>
-          <div class="box flow">
-            ${T.lbl(`${F.text.family} — ${F.text.role}`)}
-            ${F.text.weights.map((w) => `<div class="font-sample" style="font-family:${fontFamily('text')}; font-weight:${w}; font-size:22px">Texto de exemplo · peso ${w}</div>`).join('')}
-            ${fontDl(F.text)}
-          </div>
-        </div>
-        ${F.sub && F.sub.family ? `        <div class="box flow">
-          ${T.lbl(`${F.sub.family} — ${F.sub.role}`)}
-          ${T.body(`Reservada à criação de assinaturas de sub-marcas (eventos, experiências, programas). Não é usada em texto corrido nem em títulos institucionais — essa função é da ${F.text.family} e da ${F.display.family}.`)}
-          <div class="font-sample" style="font-family:${fontFamily('sub')}; font-weight:${F.sub.weights[0]}; font-size:48px">Aa Bb Cc</div>
-          ${fontDl(F.sub)}
-        </div>` : ''}
-      </div>`,
+      render: () => {
+        const WN = { 100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold', 900: 'Black' };
+        const wname = (f, w) => (f.weightNames || {})[w] || WN[w] || String(w);
+        /* espécime em imagem (fonte sem licença para web): fonts.X.specimens = { peso: 'assets/fonts/display-800-especime.svg' } */
+        const spec = (f, w) => (f.specimens || {})[w] || '';
+        const specImg = (src) => `<div class="fp-spec" style="-webkit-mask-image:url('${src}'); mask-image:url('${src}')"></div>`;
+        const card = (k, f, sizes, def) => {
+          const ws = f.weights && f.weights.length ? f.weights : [400], w0 = ws[0], s0 = spec(f, w0);
+          return `<div class="box flow" data-font-card="${k}">
+            <div class="ft-head">${T.lbl(`${f.family} · ${f.role}`)}${f.system ? `<span class="ft-sys">${f.system}</span>` : ''}${f.link ? `<a class="ft-link" href="${f.link}" target="_blank" rel="noopener">Site oficial ↗</a>` : ''}</div>
+            <div class="fontprev" data-specs='${JSON.stringify(f.specimens || {}).replace(/'/g, '&#39;')}'>
+              <div class="controls">
+                <input type="text" data-fontprev-input placeholder="Digite um texto…" value="${def}"${s0 ? ' hidden' : ''}>
+                <div class="seg" data-fontsize-seg>${sizes.map((z, i) => `<button type="button"${i === 1 ? ' class="on"' : ''} data-size="${z}">${'PMG'[i]}</button>`).join('')}</div>
+                ${ws.length > 1 ? `<div class="seg" data-fontweight-seg>${ws.map((w, i) => `<button type="button"${i ? '' : ' class="on"'} data-weight="${w}">${wname(f, w)}</button>`).join('')}</div>` : ''}
+              </div>
+              <div class="preview fp-${f.for || k}" data-fontprev-out style="font-family:${fontFamily(k)}; font-weight:${w0}; font-size:${sizes[1]}px"${s0 ? ' hidden' : ''}>${def}</div>
+              <div data-fontprev-spec${s0 ? '' : ' hidden'} style="font-size:${sizes[1]}px">${s0 ? specImg(s0) : ''}</div>
+              ${Object.keys(f.specimens || {}).length ? '<p class="hint-s" style="margin:10px 0 0">Prévia em imagem: a licença desta fonte não permite carregá-la no site.</p>' : ''}
+            </div>
+            <div class="fw-list">${ws.map((w) => `<div class="fw-row"><span class="fw-name">${wname(f, w)}</span>${spec(f, w) ? `<div class="fw-spec">${specImg(spec(f, w))}</div>` : `<div class="font-sample" style="font-family:${fontFamily(k)}; font-weight:${w}; font-size:${(f.for || k) === 'text' ? 22 : 34}px">Aa Bb Cc Dd Ee 0123456789</div>`}</div>`).join('')}</div>
+            ${f.uso ? T.body(f.uso) : ''}
+            ${f.importante ? `<div class="ap-note-box"><p class="ap-note"><b>IMPORTANTE!</b> ${f.importante}</p></div>` : ''}
+            ${fontDl(f)}
+          </div>`;
+        };
+        return `<div class="flow">
+        ${card('display', F.display, [40, 64, 96], B.slogan.replace(/\*/g, ''))}
+        ${card('text', F.text, [16, 20, 28], 'Texto corrido de exemplo para ver o ritmo, a entrelinha e a leitura em parágrafos.')}
+        ${(F.apoio || []).length ? `<div class="flow">${T.lbl('Tipografia de apoio')}${T.body('Alternativas para materiais feitos em plataformas online (Google Slides, web e similares), quando as fontes principais não estiverem disponíveis.')}</div>` : ''}
+        ${(F.apoio || []).map((f, i) => card('apoio-' + i, f, f.for === 'text' ? [16, 20, 28] : [40, 64, 96], f.for === 'text' ? 'Texto corrido de exemplo para ver o ritmo, a entrelinha e a leitura em parágrafos.' : B.slogan.replace(/\*/g, ''))).join('')}
+        ${F.sub && F.sub.family ? card('sub', Object.assign({}, F.sub, { uso: F.sub.uso || `Reservada à criação de assinaturas de sub-marcas (eventos, experiências, programas). Não é usada em texto corrido nem em títulos institucionais: essa função é da ${F.text.family} e da ${F.display.family}.` }), [40, 64, 96], 'Aa Bb Cc') : ''}
+      </div>`;
+      },
     },
     {
       id: 'elementos-editoriais', label: 'Elementos gráficos', group: '03 · Elementos',

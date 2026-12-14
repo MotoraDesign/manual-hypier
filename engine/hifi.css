@@ -123,6 +123,18 @@
 .fontprev input[type=text]:focus{ border-color:var(--primary); background:var(--paper); }
 .fontprev .preview{ font-family:var(--font-display); font-weight:800; line-height:1.1; color:var(--primary); overflow-wrap:anywhere; }
 .font-sample{ color:var(--primary); line-height:1.15; overflow-wrap:anywhere; }
+.fontprev .preview.fp-text{ font-weight:400; line-height:1.5; }
+/* espécime em imagem: SVG de 1 cor recolorido com a cor do texto do manual; altura acompanha o tamanho escolhido */
+.fp-spec{ height:3.2em; background:var(--primary); -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:left center; mask-position:left center; }
+.ft-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.ft-head .lbl{ margin:0; }
+.ft-sys{ font-size:11px; font-weight:700; text-transform:uppercase; padding:3px 8px; border-radius:99px; border:1px solid var(--line-2); color:var(--ink-faint); }
+.ft-link{ font-size:13px; color:var(--ink-soft); margin-left:auto; }
+.fw-list{ display:flex; flex-direction:column; gap:14px; }
+.fw-row{ display:grid; grid-template-columns:110px 1fr; gap:16px; align-items:center; }
+.fw-name{ font-size:13px; color:var(--ink-faint); }
+.fw-spec{ font-size:34px; }
+.ap-note-box{ border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; }
 
 /* ---------- segmento / logo stage ---------- */
 .seg{ display:inline-flex; border:1.5px solid var(--line-2); border-radius:100px; overflow:hidden; }
