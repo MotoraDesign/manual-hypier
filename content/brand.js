@@ -168,10 +168,10 @@ window.BRAND = {
        specimens: { peso: 'assets/fonts/display-800-especime.svg' } → fonte mostrada em imagem (quando a licença não permite web)
        system: etiqueta (ex.: 'Adobe Fonts') · link: página de download da fonte (a etiqueta vira o link)
        apoio: fontes alternativas para uso online (Google Slides, web): [{ for: 'display'|'text', family, role, system, link, weights, files }] */
-     display: { system: 'Adobe Fonts', link: 'https://fonts.adobe.com/search?query=Antripoda', specimens: { 800: 'assets/fonts/display-800-especime.svg' }, importante: '[preencher] Regra essencial, se houver (ex.: títulos sempre em caixa alta).', family: 'ANTRIPODA CONDENSED', role: 'títulos', weights: [800], files: [
+     display: { system: 'Adobe Fonts', link: 'https://fonts.adobe.com/search?query=Antripoda', specimens: { 800: 'assets/fonts/display-800-especime.svg' }, weightNames: { 800: 'Bold' }, importante: 'Utilizada em títulos e destaques, aplicada sempre em caixa alta e com entrelinha igual ao tamanho da fonte.', family: 'ANTRIPODA CONDENSED', role: 'títulos', weights: [800], files: [
       { src: 'assets/fonts/display-800.ttf', weight: 800, style: 'normal' },
   ], fallback: '\'Trebuchet MS\', system-ui, sans-serif' },
-    text:    { system: 'Adobe Fonts', link: 'https://fonts.adobe.com/search?query=Fractul', specimens: { 400: 'assets/fonts/texto-400-especime.svg', 700: 'assets/fonts/texto-700-especime.svg' }, importante: '[preencher] Regra essencial, se houver (ex.: entrelinha, pesos para destaque).', family: 'Fractul', role: 'texto corrido', weights: [400, 700], files: [
+    text:    { system: 'Adobe Fonts', link: 'https://fonts.adobe.com/search?query=Fractul', specimens: { 400: 'assets/fonts/texto-400-especime.svg', 700: 'assets/fonts/texto-700-especime.svg' }, importante: 'Pesos indicados para textos corridos, com entrelinha automática (120% do tamanho da fonte). Pode ser utilizada em materiais promocionais, cards de redes sociais, relatórios e documentos. A versão Regular deve ser usada para compor a mancha gráfica como um todo e a versão Bold para destaques pontuais.', family: 'Fractul', role: 'texto corrido', weights: [400, 700], files: [
       { src: 'assets/fonts/texto-400.ttf', weight: 400, style: 'normal' },
       { src: 'assets/fonts/texto-700.ttf', weight: 700, style: 'normal' },
   ], fallback: 'system-ui, -apple-system, \'Segoe UI\', sans-serif' },
