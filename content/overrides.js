@@ -179,11 +179,7 @@ window.OVERRIDES = {
   {
    "bg": "#FFFFFF",
    "vers": [
-    "positivo",
-    "laranja",
-    "pink",
-    "rosa-claro",
-    "roxo"
+    "positivo"
    ],
    "label": ""
   },
