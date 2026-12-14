@@ -310,26 +310,26 @@
       sub: `Os elementos gráficos ${T.de()} ${(B.elementos || {}).intro || '[preencher: de onde vêm e o que representam (ex.: derivados do símbolo, inspirados em…)]'}. Eles complementam a marca em cards, capas e posts, reforçando a identidade visual com as seguintes recomendações:`,
       render: () => {
         /* Tudo vem de brand.js → elementos. Imagens 4:5 em assets/diagramas/grafismos/, nome fixo pela posição:
-           elemento-01.svg (visão geral) · elemento-01-correto-01.svg / elemento-01-indevido-01.svg (exemplos do elemento)
+           elemento-01.svg (visão geral, 1:1, só com título) · elemento-01-correto-01.svg / elemento-01-indevido-01.svg (exemplos do elemento)
            composicao-01.svg · correto-01.svg / indevido-01.svg (exemplos gerais, opcionais). Lista vazia oculta o bloco. */
         const E = B.elementos || {}, dir = 'assets/diagramas/grafismos';
         const n2 = (i) => String(i + 1).padStart(2, '0');
-        const pic = (file, alt) => `<div class="el-pic"><img src="${dir}/${file}" alt="${alt}" data-ph="${alt} · ${file} · 800 × 1000 (4:5)" onerror="T.__missing(this, 320)"></div>`;
+        const pic = (file, alt, sq) => `<div class="el-pic${sq ? ' sq' : ''}"><img src="${dir}/${file}" alt="${alt}" data-ph="${alt} · ${file} · ${sq ? '800 × 800 (1:1)' : '800 × 1000 (4:5)'}" onerror="T.__missing(this, 320)"></div>`;
         const card = (kind, file, title, cap) => `<figure class="${kind === 'no' ? 'dd no' : kind === 'ok' ? 'dd ok' : ''} flow el-card" style="margin:0">
           ${kind ? `<div class="hd" style="margin:0; font-size:15px"><span class="badge" style="width:20px; height:20px; font-size:11px">${kind === 'ok' ? '✓' : '✕'}</span> <span class="dd-t">${title}</span></div>` : `<div class="lbl" style="margin:0">${title}</div>`}
-          ${pic(file, title)}
-          ${T.cap(`elementos|${file.replace(/\.\w+$/, '')}`, cap || '')}
+          ${pic(file, title, !kind)}
+          ${kind ? T.cap(`elementos|${file.replace(/\.\w+$/, '')}`, cap || '') : ''}
         </figure>`;
         const grid = (items, cols) => `<div class="grid cols-${cols || 2}" data-zoom>${items}</div>`;
         /* exemplos: { texto, itens: ['legenda', ...] } → arquivos <prefixo>correto-NN */
-        const exs = (G, kind, prefix) => (G && G.itens && G.itens.length ? `${G.texto ? T.body(G.texto) : ''}${grid(G.itens.map((c, i) => card(kind, `${prefix}${kind === 'ok' ? 'correto' : 'indevido'}-${n2(i)}.svg`, kind === 'ok' ? 'Correto' : 'Evite', c)).join(''))}` : '');
+        const exs = (G, kind, prefix) => (G && G.itens && G.itens.length ? `<div class="flow el-exs">${G.texto ? T.body(G.texto) : ''}${grid(G.itens.map((c, i) => card(kind, `${prefix}${kind === 'ok' ? 'correto' : 'indevido'}-${n2(i)}.svg`, kind === 'ok' ? 'Correto' : 'Evite', c)).join(''))}</div>` : '');
         const box = (label, body) => (body ? `<div class="box flow">${T.lbl(label)}${body}</div>` : '');
         /* compatível com o formato antigo (elementos.grafismos) */
         const ITENS = E.itens || ((E.grafismos || {}).itens || []).map((g) => ({ nome: g.nome, desc: g.desc }));
         const TXT = E.texto !== undefined ? E.texto : (E.grafismos || {}).texto;
         const C = E.composicao || {};
         return `<div class="flow">
-        ${ITENS.length ? box('Os elementos', `${TXT ? T.body(TXT) : ''}${grid(ITENS.map((g, i) => card('', `elemento-${n2(i)}.svg`, g.nome || `Elemento ${i + 1}`, g.desc)).join(''), Math.min(ITENS.length, 4))}`) : ''}
+        ${ITENS.length ? box('Os elementos', `${TXT ? T.body(TXT) : ''}${grid(ITENS.map((g, i) => card('', `elemento-${n2(i)}.svg`, g.nome || `Elemento ${i + 1}`)).join(''), Math.min(ITENS.length, 4))}`) : ''}
         ${ITENS.map((g, i) => box(g.nome || `Elemento ${i + 1}`, exs(g.corretos, 'ok', `elemento-${n2(i)}-`) + exs(g.indevidos, 'no', `elemento-${n2(i)}-`))).join('')}
         ${C.itens && C.itens.length ? box('Composição', `${C.texto ? T.body(C.texto) : ''}${grid(C.itens.map((c, i) => card('ok', `composicao-${n2(i)}.svg`, c.titulo || 'Composição', c.desc)).join(''))}`) : ''}
         ${box('Aplicações corretas', exs(E.corretos, 'ok', ''))}

@@ -168,7 +168,7 @@ window.BRAND = {
     texto: 'Para compor layouts, são utilizadas as formas, selos, mascotes e o padrão da marca, conforme exemplificado abaixo.',
     itens: [
       {
-        nome: 'Formas', desc: '',
+        nome: 'Formas',
         corretos: { texto: 'As formas podem ser aplicadas das seguintes maneiras:', itens: [
           'Sangradas em relação ao fundo e em escala bem maior que o mascote, caso apareçam simultaneamente.',
           'Inteiras na composição, como fundo para textos, observando sempre o contraste entre os elementos.',
@@ -181,7 +181,7 @@ window.BRAND = {
         ] },
       },
       {
-        nome: 'Selo', desc: '',
+        nome: 'Selo',
         corretos: { texto: 'Os selos podem ser aplicados das seguintes maneiras:', itens: [
           'Em layouts com poucos elementos, agregado à composição dos títulos.',
           'Em layouts com o mascote, sem outros títulos.',
@@ -194,7 +194,7 @@ window.BRAND = {
         ] },
       },
       {
-        nome: 'Mascote com pernas', desc: 'Os mascotes apresentam duas variações: com pernas e sem pernas.',
+        nome: 'Mascote com pernas',
         corretos: { texto: 'Os mascotes com pernas devem ser aplicados seguindo os exemplos abaixo:', itens: [
           'Eles devem sempre estar com os pés em algum plano (recurso gráfico ou borda do layout).',
           'Sangrado no layout.',
@@ -207,7 +207,7 @@ window.BRAND = {
         ] },
       },
       {
-        nome: 'Mascote sem pernas', desc: 'Os mascotes apresentam duas variações: com pernas e sem pernas.',
+        nome: 'Mascote sem pernas',
         corretos: { texto: 'Os mascotes sem pernas devem ser aplicados seguindo os exemplos abaixo:', itens: [
           'Acompanhando o título.',
           'Sangrado no layout, como se o mascote estivesse "espiando".',
@@ -220,7 +220,7 @@ window.BRAND = {
         ] },
       },
       {
-        nome: 'Padrão', desc: 'Criado a partir da repetição do logotipo.',
+        nome: 'Padrão',
         corretos: { texto: 'Os padrões criados a partir da repetição do logotipo devem ser aplicados de forma pontual, em layouts de grande impacto e sempre nas cores preto e branco. Abaixo, alguns exemplos devidos:', itens: [
           'Fundo para aplicação de imagens na máscara redonda.',
           'Aplicação em negativo.',

@@ -427,6 +427,13 @@
       box.querySelector('.zm-img').src = img.currentSrc || img.src;
       box.querySelector('.zm-img').alt = img.alt || '';
       box.querySelector('.zm-cap').textContent = capOf(img);
+      /* título: página · bloco (ex.: Elementos gráficos · Formas) */
+      const pg = img.closest('.panel'), sec = pg && SECTIONS.find((x) => x.id === pg.dataset.id), lb = img.closest('.box') && img.closest('.box').querySelector('.lbl');
+      box.querySelector('.zm-ttl').textContent = [sec && sec.title, lb && lb.textContent.trim()].filter(Boolean).join(' · ');
+      /* correto / evite: etiqueta e contorno na cor do exemplo */
+      const dd = img.closest('.dd'), kind = dd ? (dd.classList.contains('no') ? 'no' : dd.classList.contains('ok') ? 'ok' : '') : '';
+      const tag = box.querySelector('.zm-tag'); tag.hidden = !kind; tag.className = 'zm-tag ' + kind; tag.textContent = kind === 'no' ? '✕ Evite' : '✓ Correto';
+      box.querySelector('.zm-img').className = 'zm-img ' + kind;
       box.querySelector('.zm-n').textContent = list.length > 1 ? `${idx + 1} / ${list.length}` : '';
       box.querySelectorAll('.zm-prev, .zm-next').forEach((b) => { b.hidden = list.length < 2; });
     };
@@ -445,7 +452,7 @@
       list = [...grp.querySelectorAll('[data-zoom] img')].filter((x) => !x.closest('.imgph') && x.naturalWidth);
       idx = Math.max(0, list.indexOf(img));
       box = document.createElement('div'); box.className = 'zm';
-      box.innerHTML = '<button type="button" class="zm-close" aria-label="Fechar">✕</button><button type="button" class="zm-prev" aria-label="Anterior">‹</button><figure><img class="zm-img" alt=""><figcaption class="zm-cap"></figcaption><div class="zm-n"></div></figure><button type="button" class="zm-next" aria-label="Próxima">›</button>';
+      box.innerHTML = '<button type="button" class="zm-close" aria-label="Fechar">✕</button><button type="button" class="zm-prev" aria-label="Anterior">‹</button><figure><div class="zm-ttl"></div><span class="zm-tag" hidden></span><img class="zm-img" alt=""><figcaption class="zm-cap"></figcaption><div class="zm-n"></div></figure><button type="button" class="zm-next" aria-label="Próxima">›</button>';
       document.body.appendChild(box); document.body.style.overflow = 'hidden'; show();
     });
     document.addEventListener('keydown', (e) => {
