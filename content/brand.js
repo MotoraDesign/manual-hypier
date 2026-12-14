@@ -56,7 +56,7 @@ window.BRAND = {
         { colors: ['#FFFFFF', '#EF5329', '#000000'], pct: [60, 30, 10] },
         { colors: ['#FFC9FF', '#470047', '#DD3BF9'], pct: [60, 30, 10] },
       ],
-      /* exemplos { bg, figure (grafismo), text } */
+      /* exemplos { bg, figure (grafismo), text, shape?, colors? }. O texto do bloco é automático (tirado do 1º exemplo); o campo text abaixo não é mais usado */
       impacto: {
         text: '[preencher] cores de fundo recomendadas e as cores de texto que funcionam sobre elas.',
         combos: [

@@ -286,6 +286,9 @@
 .adm-ffrow2:not(:has(button)){ grid-template-columns:30px 70px 1fr; }
 .adm-ffitem{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
 .adm-ffitem .ff-strip, .adm-ffitem > figure{ align-self:stretch; }
+.adm-ffitem[draggable=true]{ cursor:grab; }
+.adm-ffbtns{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.adm-ffgrip{ font-size:18px; opacity:.6; padding:0 4px; cursor:grab; }
 .ff-key{ display:inline-block; width:16px; height:16px; border-radius:50%; background:var(--paper-3); position:relative; overflow:hidden; }
 .ff-key.grafismo{ outline:2px dashed var(--ink-soft); outline-offset:2px; }
 .ff-key.evitar::after{ content:""; position:absolute; left:-10%; top:50%; width:120%; height:2px; background:#E5322D; transform:rotate(-45deg); }

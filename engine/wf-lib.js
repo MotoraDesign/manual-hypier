@@ -134,6 +134,14 @@
       const FF = (B().colors || {}).figuraFundo || {};
       return (Array.isArray(o) ? o : ((FF[kind] || {}).combos || [])).map((c) => ({ bg: c.bg, figure: c.figure, text: c.text, shape: c.shape || '', colors: Array.isArray(c.colors) && c.colors.length ? c.colors.slice() : [c.bg, c.figure, c.text] }));
     },
+    /* texto do bloco, tirado do primeiro exemplo da lista */
+    ffComboText(kind, list, all) {
+      const c = list[0]; if (!c) return '';
+      all = all || T.ffPalette();
+      const n = (h) => `<b>${String(T.colorName(h, all)).toLowerCase()}</b>`;
+      const what = { impacto: 'layouts de impacto', denso: 'manchas gráficas densas' }[kind] || 'esses layouts';
+      return `Para ${what}, recomenda-se como cor de fundo o ${n(c.bg)} com títulos em ${n(c.text)} e elementos em ${n(c.figure)}.${list.length > 1 ? ' As demais combinações abaixo também são possíveis.' : ''}`;
+    },
     /* tile "Aa": fundo + grafismo + texto + cores da composição, gerado das cores (sem imagem) */
     comboTile(combo, all) {
       all = all || T.ffPalette();

@@ -159,19 +159,21 @@
       /* modo edição: "Editar amostra" em cima de cada faixa (o balde em cada cor continua trocando a cor no manual inteiro) */
       if (isAdmin) w.querySelectorAll('[data-ff-list] > .ff-strip').forEach((s, i) => {
         const it = document.createElement('div'); it.className = 'adm-ffitem';
-        it.innerHTML = `<button type="button" class="btn" data-ff-edit="${i}">Editar amostra</button>`;
-        s.replaceWith(it); it.appendChild(s);
+        it.innerHTML = `<div class="adm-ffbtns"><button type="button" class="btn" data-ff-edit="${i}">Editar amostra</button><button type="button" class="btn" data-ff-del="layouts|${i}">Remover amostra</button><span class="adm-ffgrip" title="Arraste para reordenar">⠿</span></div>`;
+        it.draggable = true; it.dataset.ffi = i; s.replaceWith(it); it.appendChild(s);
       });
     });
     /* exemplos de impacto / manchas densas */
     document.querySelectorAll('[data-ff-combos]').forEach((g) => {
       const kind = g.dataset.ffCombos;
-      g.innerHTML = T.ffCombos(kind, (D.ffcombos || {})[kind]).map((c) => T.comboTile(c)).join('');
+      const list = T.ffCombos(kind, (D.ffcombos || {})[kind]);
+      g.innerHTML = list.map((c) => T.comboTile(c)).join('');
+      document.querySelectorAll(`[data-ff-text="${kind}"]`).forEach((t) => { t.innerHTML = T.ffComboText(kind, list); });
       if (!isAdmin) return;
       [...g.children].forEach((fig, i) => {
         const it = document.createElement('div'); it.className = 'adm-ffitem';
-        it.innerHTML = `<button type="button" class="btn" data-ffc-edit="${kind}|${i}">Editar amostra</button>`;
-        fig.replaceWith(it); it.appendChild(fig);
+        it.innerHTML = `<div class="adm-ffbtns"><button type="button" class="btn" data-ffc-edit="${kind}|${i}">Editar amostra</button><button type="button" class="btn" data-ff-del="${kind}|${i}">Remover amostra</button><span class="adm-ffgrip" title="Arraste para reordenar">⠿</span></div>`;
+        it.draggable = true; it.dataset.ffi = i; fig.replaceWith(it); it.appendChild(fig);
       });
       const add = document.createElement('div'); add.innerHTML = `<button type="button" class="btn adm-ffadd" data-ffc-edit="${kind}|-1">+ Amostra</button>`; g.appendChild(add);
     });
@@ -801,7 +803,33 @@
     if (e.target.closest('[data-ff-add]')) ffEditor(-1);
     const b = e.target.closest('[data-ff-edit]'); if (b) ffEditor(+b.dataset.ffEdit);
     const c = e.target.closest('[data-ffc-edit]'); if (c) { const [k, i] = c.dataset.ffcEdit.split('|'); ffComboEditor(k, +i); }
+    const r = e.target.closest('[data-ff-del]'); if (r) { const [k, i] = r.dataset.ffDel.split('|'); uiConfirm('Remover esta amostra?').then((ok) => { if (ok) ffSet(k, (l) => { l.splice(+i, 1); return l; }); }); }
   });
+  /* altera a lista de amostras: k = 'layouts' (cores por layout) ou o tipo de exemplo ('impacto', 'denso') */
+  function ffSet(k, fn) {
+    if (k === 'layouts') { const l = fn(T.ffLayouts(D.fflayouts || null)); commit((d) => { d.fflayouts = l; }); }
+    else { const l = fn(T.ffCombos(k, (D.ffcombos || {})[k])); commit((d) => { d.ffcombos = Object.assign({}, d.ffcombos, { [k]: l }); }); }
+    ffPaint(); recolor();
+  }
+  /* arrastar para reordenar amostras (só dentro da mesma lista) */
+  (function ffDrag() {
+    let drag = null;
+    const listKey = (el) => { const c = el && el.parentElement; return c && (c.dataset.ffList != null ? 'layouts' : c.dataset.ffCombos); };
+    document.addEventListener('dragstart', (e) => { const it = e.target.closest && e.target.closest('.adm-ffitem[data-ffi]'); if (!it) return; drag = it; it.classList.add('adm-dragging'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', 'ff'); } catch (x) {} });
+    document.addEventListener('dragover', (e) => {
+      if (!drag) return; const over = e.target.closest && e.target.closest('.adm-ffitem[data-ffi]');
+      if (!over || over === drag || over.parentElement !== drag.parentElement) return;
+      e.preventDefault(); const r = over.getBoundingClientRect(), after = (e.clientX - r.left) > r.width / 2;
+      over.parentElement.insertBefore(drag, after ? over.nextSibling : over);
+    });
+    document.addEventListener('drop', (e) => { if (drag) e.preventDefault(); });
+    document.addEventListener('dragend', () => {
+      if (!drag) return; const it = drag; drag = null; it.classList.remove('adm-dragging');
+      const k = listKey(it), order = [...it.parentElement.querySelectorAll(':scope > .adm-ffitem[data-ffi]')].map((x) => +x.dataset.ffi);
+      if (order.every((v, i) => v === i)) return;
+      ffSet(k, (l) => order.map((i) => l[i]));
+    });
+  })();
   /* exemplo de impacto / mancha densa: cor de fundo, texto, grafismo e cores da composição (só cores da paleta) */
   function ffComboEditor(kind, idx) {
     const list = T.ffCombos(kind, (D.ffcombos || {})[kind]);
