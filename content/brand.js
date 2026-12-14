@@ -164,21 +164,21 @@ window.BRAND = {
      Sem arquivos, o manual usa o fallback. cssLinks: folhas externas opcionais (ex.: Google Fonts). */
   fonts: {
     /* download: arquivo ou .zip em assets/fonts/ · license: arquivo de licença ou URL do site da fundição. Vazio = botão desativado.
-       uso: texto de uso da fonte · importante: aviso em destaque (vazio oculta) · weightNames: { 800: 'Black' } (padrão: Regular, Bold...)
+       importante: aviso em destaque (vazio oculta; também dá pra ocultar em Módulos do projeto) · weightNames: { 800: 'Black' } (padrão: Regular, Bold...)
        specimens: { peso: 'assets/fonts/display-800-especime.svg' } → fonte mostrada em imagem (quando a licença não permite web)
-       system: etiqueta (ex.: 'Adobe Fonts') · link: site oficial da fonte
+       system: etiqueta (ex.: 'Adobe Fonts') · link: página de download da fonte (a etiqueta vira o link)
        apoio: fontes alternativas para uso online (Google Slides, web): [{ for: 'display'|'text', family, role, system, link, weights, files }] */
-     display: { system: 'Adobe Fonts', specimens: { 800: 'assets/fonts/display-800-especime.svg' }, uso: '[preencher] Como usar a fonte de títulos (ex.: sempre em caixa alta, entrelinha justa, tamanhos mínimos).', importante: '[preencher] Regra essencial, se houver (ex.: títulos sempre em caixa alta). Vazio oculta.', family: 'ANTRIPODA CONDENSED', download: 'assets/fonts/fonte-display.zip', license: 'assets/fonts/fonte-display-licenca.txt', role: 'títulos', weights: [800], files: [
+     display: { system: 'Adobe Fonts', link: 'https://fonts.adobe.com/search?query=Antripoda', specimens: { 800: 'assets/fonts/display-800-especime.svg' }, importante: '[preencher] Regra essencial, se houver (ex.: títulos sempre em caixa alta).', family: 'ANTRIPODA CONDENSED', role: 'títulos', weights: [800], files: [
       { src: 'assets/fonts/display-800.ttf', weight: 800, style: 'normal' },
   ], fallback: '\'Trebuchet MS\', system-ui, sans-serif' },
-    text:    { system: 'Adobe Fonts', specimens: { 400: 'assets/fonts/texto-400-especime.svg', 700: 'assets/fonts/texto-700-especime.svg' }, uso: '[preencher] Como usar a fonte de texto (ex.: entrelinha, alinhamento, pesos para destaque).', importante: '', family: 'Fractul', download: 'assets/fonts/fonte-texto.zip', license: 'assets/fonts/fonte-texto-licenca.txt', role: 'texto corrido', weights: [400, 700], files: [
+    text:    { system: 'Adobe Fonts', link: 'https://fonts.adobe.com/search?query=Fractul', specimens: { 400: 'assets/fonts/texto-400-especime.svg', 700: 'assets/fonts/texto-700-especime.svg' }, importante: '[preencher] Regra essencial, se houver (ex.: entrelinha, pesos para destaque).', family: 'Fractul', role: 'texto corrido', weights: [400, 700], files: [
       { src: 'assets/fonts/texto-400.ttf', weight: 400, style: 'normal' },
       { src: 'assets/fonts/texto-700.ttf', weight: 700, style: 'normal' },
   ], fallback: 'system-ui, -apple-system, \'Segoe UI\', sans-serif' },
     /* OPCIONAL: só para marcas com sub-marcas e orientações de arquitetura. Sem sub-marcas, apague esta linha (o box some da Tipografia). */
     apoio: [
-      { for: 'display', family: 'Encode Sans Semi Condensed', role: 'títulos online', system: 'Google Fonts', link: 'https://fonts.google.com/specimen/Encode+Sans+Semi+Condensed', weights: [800], weightNames: { 800: 'Black' }, files: [{ src: 'assets/fonts/display-800.ttf', weight: 800, style: 'normal' }], fallback: 'sans-serif' },
-      { for: 'text', family: 'Epilogue', role: 'texto online', system: 'Google Fonts', link: 'https://fonts.google.com/specimen/Epilogue', weights: [400, 700], files: [{ src: 'assets/fonts/texto-400.ttf', weight: 400, style: 'normal' }, { src: 'assets/fonts/texto-700.ttf', weight: 700, style: 'normal' }], fallback: 'sans-serif' },
+      { for: 'display', family: 'Encode Sans Semi Condensed', download: 'assets/fonts/fonte-display.zip', license: 'assets/fonts/fonte-display-licenca.txt', role: 'títulos online', system: 'Google Fonts', link: 'https://fonts.google.com/specimen/Encode+Sans+Semi+Condensed', weights: [800], weightNames: { 800: 'Black' }, files: [{ src: 'assets/fonts/display-800.ttf', weight: 800, style: 'normal' }], fallback: 'sans-serif' },
+      { for: 'text', family: 'Epilogue', download: 'assets/fonts/fonte-texto.zip', license: 'assets/fonts/fonte-texto-licenca.txt', role: 'texto online', system: 'Google Fonts', link: 'https://fonts.google.com/specimen/Epilogue', weights: [400, 700], files: [{ src: 'assets/fonts/texto-400.ttf', weight: 400, style: 'normal' }, { src: 'assets/fonts/texto-700.ttf', weight: 700, style: 'normal' }], fallback: 'sans-serif' },
     ],
     cssLinks: [],
   },

@@ -129,7 +129,8 @@
 .ft-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
 .ft-head .lbl{ margin:0; }
 .ft-sys{ font-size:11px; font-weight:700; text-transform:uppercase; padding:3px 8px; border-radius:99px; border:1px solid var(--line-2); color:var(--ink-faint); }
-.ft-link{ font-size:13px; color:var(--ink-soft); margin-left:auto; }
+.ft-sys-link{ text-decoration:none; color:var(--ink); border-color:var(--ink-faint); }
+.ft-sys-link:hover{ background:var(--ink); color:var(--paper); }
 .fw-list{ display:flex; flex-direction:column; gap:14px; }
 .fw-row{ display:grid; grid-template-columns:110px 1fr; gap:16px; align-items:center; }
 .fw-name{ font-size:13px; color:var(--ink-faint); }

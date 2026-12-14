@@ -8,7 +8,9 @@
   const L = B.logos, F = B.fonts;
   const fontFamily = (k) => `var(--font-${k})`;
   /* botões de download da fonte: fonts.X.download (arquivo/zip) e fonts.X.license (arquivo ou URL) */
+  /* botões só quando a fonte pode ser baixada pelo manual (download e/ou licença preenchidos) */
   const fontDl = (f) => {
+    if (!f.download && !f.license) return '';
     const btn = (href, label, ext) => href ? `<a class="btn${ext ? '' : ' accent'}" href="${href}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ' download'}>${label}</a>` : `<a class="btn${ext ? '' : ' accent'}" aria-disabled="true" title="[preencher] caminho em brand.js">${label}</a>`;
     return `<div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:auto; padding-top:12px">${btn(f.download, '↓ Baixar fonte', false)}${btn(f.license, '↓ Licença', true)}</div>`;
   };
@@ -277,7 +279,7 @@
         const card = (k, f, sizes, def) => {
           const ws = f.weights && f.weights.length ? f.weights : [400], w0 = ws[0], s0 = spec(f, w0);
           return `<div class="box flow" data-font-card="${k}">
-            <div class="ft-head">${T.lbl(`${f.family} · ${f.role}`)}${f.system ? `<span class="ft-sys">${f.system}</span>` : ''}${f.link ? `<a class="ft-link" href="${f.link}" target="_blank" rel="noopener">Site oficial ↗</a>` : ''}</div>
+            <div class="ft-head">${T.lbl(`${f.family} · ${f.role}`)}${ws.map((w) => `<span class="ft-sys">${wname(f, w)}</span>`).join('')}${f.system ? (f.link ? `<a class="ft-sys ft-sys-link" href="${f.link}" target="_blank" rel="noopener" title="Abrir página de download">${f.system} ↗</a>` : `<span class="ft-sys">${f.system}</span>`) : ''}</div>
             <div class="fontprev" data-specs='${JSON.stringify(f.specimens || {}).replace(/'/g, '&#39;')}'>
               <div class="controls">
                 <input type="text" data-fontprev-input placeholder="Digite um texto…" value="${def}"${s0 ? ' hidden' : ''}>
@@ -288,13 +290,12 @@
               <div data-fontprev-spec${s0 ? '' : ' hidden'} style="font-size:${sizes[1]}px">${s0 ? specImg(s0) : ''}</div>
               ${Object.keys(f.specimens || {}).length ? '<p class="hint-s" style="margin:10px 0 0">Prévia em imagem: a licença desta fonte não permite carregá-la no site.</p>' : ''}
             </div>
-            <div class="fw-list">${ws.map((w) => `<div class="fw-row"><span class="fw-name">${wname(f, w)}</span>${spec(f, w) ? `<div class="fw-spec">${specImg(spec(f, w))}</div>` : `<div class="font-sample" style="font-family:${fontFamily(k)}; font-weight:${w}; font-size:${(f.for || k) === 'text' ? 22 : 34}px">Aa Bb Cc Dd Ee 0123456789</div>`}</div>`).join('')}</div>
-            ${f.uso ? T.body(f.uso) : ''}
-            ${f.importante ? `<div class="ap-note-box"><p class="ap-note"><b>IMPORTANTE!</b> ${f.importante}</p></div>` : ''}
+            ${f.importante ? T.opt(`fonte-importante-${k}`, `Importante · ${f.family}`, `<div class="ap-note-box"><p class="ap-note"><b>IMPORTANTE!</b> ${f.importante}</p></div>`) : ''}
             ${fontDl(f)}
           </div>`;
         };
         return `<div class="flow">
+        <div class="flow">${T.lbl('Tipografia principal')}${T.body('As fontes oficiais da marca. Devem ser a escolha preferida sempre que possível.')}</div>
         ${card('display', F.display, [40, 64, 96], B.slogan.replace(/\*/g, ''))}
         ${card('text', F.text, [16, 20, 28], 'Texto corrido de exemplo para ver o ritmo, a entrelinha e a leitura em parágrafos.')}
         ${(F.apoio || []).length ? `<div class="flow">${T.lbl('Tipografia de apoio')}${T.body('Alternativas para materiais feitos em plataformas online (Google Slides, web e similares), quando as fontes principais não estiverem disponíveis.')}</div>` : ''}
