@@ -92,11 +92,11 @@ window.BRAND = {
     aplicacao: {
       minContrast: 3,      // contraste mínimo da cor da assinatura sobre o fundo
       minSecondary: 1.8,   // em assinaturas de mais de uma cor: mínimo da cor de menor contraste
-      /* importante: vazio ('') oculta o aviso */
+      /* importante: aparece logo depois de Positivo e negativo. Vazio ('') oculta o aviso */
       importante: '[preencher] Observação importante, se houver (ex.: versões claras sobre fundos escuros com compensação óptica de espessura).',
       textos: {
         colorido: 'Abaixo, combinações de cor de assinatura e cor de fundo recomendadas e não recomendadas, dentro da paleta de cor da marca.',
-        pn: 'A versão positiva (preta) e a negativa (branca) da marca devem ser usadas quando [preencher].',
+        pn: 'Abaixo, a versão positiva (preta) e a negativa (branca) da marca.',
         mono: 'Nas aplicações monocromáticas, a marca é aplicada em uma única cor da paleta. [preencher] quando usar.',
       },
       foraPaleta: {

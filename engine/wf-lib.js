@@ -259,7 +259,8 @@
     /* estado de uma combinação: ajuste do modo edição (ok / no / off) ou automático (pelo contraste do arquivo) */
     apOv: (ov) => ov || (window.OVERRIDES || {}).ap || {},
     apTileImg(bg, ver, st, extra = '', fixed) {
-      return `<div class="ap-tile${st === 'no' ? ' no' : ''}" data-ap="${String(bg).toUpperCase()}|${ver}"${st ? ` data-ap-st="${st}"` : ''}${fixed ? ' data-ap-fixed' : ''} style="background-color:${bg}${extra}"><img class="ap-img" src="${T.apFile(ver)}" alt="${T.apVerLabel(ver)}" onload="T.__apLoad(this)" onerror="T.__apMiss(this)"></div>`;
+      const paper = (B().ui || {}).paper || '#FFFFFF';
+      return `<div class="ap-tile${st === 'no' ? ' no' : ''}${!extra && T.contrast(bg, paper) < 1.25 ? ' near-paper' : ''}" data-ap="${String(bg).toUpperCase()}|${ver}"${st ? ` data-ap-st="${st}"` : ''}${fixed ? ' data-ap-fixed' : ''} style="background-color:${bg}${extra}"><img class="ap-img" src="${T.apFile(ver)}" alt="${T.apVerLabel(ver)}" onload="T.__apLoad(this)" onerror="T.__apMiss(this)"></div>`;
     },
     apTiles(kind, ov) {
       /* positivo e negativo: sempre só sobre branco e preto */

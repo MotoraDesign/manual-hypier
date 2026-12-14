@@ -243,8 +243,7 @@
           ${T.lbl(t)}
           ${(A.textos || {})[k] ? T.body(A.textos[k]) : ''}
           ${T.apGroup(k)}
-        </div>`).join('')}
-        ${A.importante ? `<div class="box"><p class="ap-note"><b>IMPORTANTE!</b> ${A.importante}</p></div>` : ''}
+        </div>${k === 'pn' && A.importante ? `<div class="box"><p class="ap-note"><b>IMPORTANTE!</b> ${A.importante}</p></div>` : ''}`).join('')}
         <div class="box flow">
           ${T.lbl('Escala de cinza', INFO.monocromia)}
           ${T.body('Para aplicar a marca em monocromia (preto e branco) sobre um fundo em escala de cinza, deve-se observar onde os contrastes são mais visíveis. São os casos de etiquetas com código de barra, documentos que podem ser fotocopiados ou impressos em preto e branco, entre outros.')}
