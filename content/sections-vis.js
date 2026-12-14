@@ -232,7 +232,7 @@
         return `<div class="flow">
         <div class="box flow">
           ${T.lbl('Principais variações')}
-          ${T.body(`As assinaturas ${T.de()} possuem variações de cores, recomendadas para diferentes contextos e tipos de fundo. Sempre que possível, priorize a aplicação em [preencher: duas cores], por garantir melhor legibilidade e consistência visual.`)}
+          <p class="copytext" data-ap-hl-text data-noedit>${T.apHLText()}</p>
           <div class="grid cols-2" data-ap-hl data-noedit>${T.apHLHtml()}</div>
         </div>
         ${[
@@ -248,11 +248,7 @@
         <div class="box flow">
           ${T.lbl('Escala de cinza', INFO.monocromia)}
           ${T.body('Para aplicar a marca em monocromia (preto e branco) sobre um fundo em escala de cinza, deve-se observar onde os contrastes são mais visíveis. São os casos de etiquetas com código de barra, documentos que podem ser fotocopiados ou impressos em preto e branco, entre outros.')}
-          <div class="tone-strip">${[10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((p) => `<div style="background:rgba(0,0,0,${p / 100}); color:${p >= 60 ? '#fff' : '#000'}">${p}%</div>`).join('')}</div>
-          <div class="grid cols-2">
-            ${T.dd(true, '≤ 50% preto', `<div class="grid cols-2">${T.apTileImg('#FFFFFF', 'positivo', 'ok', '', true)}${T.apTileImg('#808080', 'positivo', 'ok', '', true)}</div>` + T.hint('Marca na versão positiva (preta).'))}
-            ${T.dd(true, '≥ 60% preto', `<div class="grid cols-2">${T.apTileImg('#666666', 'negativo', 'ok', '', true)}${T.apTileImg('#000000', 'negativo', 'ok', '', true)}</div>` + T.hint('Marca na versão negativa (branca).'))}
-          </div>
+          <div data-noedit>${T.grayScale()}</div>
         </div>
         ${FP.exemplos && FP.exemplos.length ? `<div class="box flow">
           ${T.lbl('Fundos fora da paleta')}

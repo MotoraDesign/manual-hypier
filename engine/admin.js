@@ -192,6 +192,7 @@
     });
     document.querySelectorAll('[data-ap-hl]').forEach((w) => {
       w.innerHTML = T.apHLHtml(D.aphl || null);
+      document.querySelectorAll('[data-ap-hl-text]').forEach((t) => { t.innerHTML = T.apHLText(D.aphl || null); });
       if (!isAdmin) return;
       [...w.children].forEach((f, i) => {
         const it = document.createElement('div'); it.className = 'adm-ffitem'; it.style.gridColumn = f.style.gridColumn;

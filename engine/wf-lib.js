@@ -262,7 +262,8 @@
       return `<div class="ap-tile${st === 'no' ? ' no' : ''}" data-ap="${String(bg).toUpperCase()}|${ver}"${st ? ` data-ap-st="${st}"` : ''}${fixed ? ' data-ap-fixed' : ''} style="background-color:${bg}${extra}"><img class="ap-img" src="${T.apFile(ver)}" alt="${T.apVerLabel(ver)}" onload="T.__apLoad(this)" onerror="T.__apMiss(this)"></div>`;
     },
     apTiles(kind, ov) {
-      const o = T.apOv(ov), bgs = [...new Set(T.ffPalette().map((c) => c.hex.toUpperCase()))];
+      /* positivo e negativo: sempre só sobre branco e preto */
+      const o = T.apOv(ov), bgs = kind === 'pn' ? ['#FFFFFF', '#000000'] : [...new Set(T.ffPalette().map((c) => c.hex.toUpperCase()))];
       const out = [];
       T.apVersions(kind).forEach((ver) => bgs.forEach((bg) => { const st = o[`${bg}|${ver}`] || ''; if (st !== 'off') out.push(T.apTileImg(bg, ver, st)); }));
       return out.join('');
@@ -276,10 +277,27 @@
       return l.map((d) => ({ bg: d.bg, vers: (d.vers || []).slice(), label: d.label || '' }));
     },
     apHLHtml(list) {
-      return T.apHL(list).map((d) => `<div class="ap-feature" data-ap-hl-item style="background:${d.bg}; color:${window.isDark && window.isDark(d.bg) ? '#fff' : '#1a1a1a'}${d.vers.length > 1 ? '; grid-column:1 / -1' : ''}">
+      const paper = (B().ui || {}).paper || '#FFFFFF';
+      return T.apHL(list).map((d) => `<div class="ap-feature${T.contrast(d.bg, paper) < 1.25 ? ' near-paper' : ''}" data-ap-hl-item style="background:${d.bg}; color:${window.isDark && window.isDark(d.bg) ? '#fff' : '#1a1a1a'}${d.vers.length > 1 ? '; grid-column:1 / -1' : ''}">
             <span class="ap-fl">${d.label || `Fundo ${String(T.colorName(d.bg, T.ffPalette())).toLowerCase()}`}</span>
             <div class="ap-flogos">${d.vers.map((v) => `<img class="ap-img" src="${T.apFile(v)}" alt="${T.apVerLabel(v)}" onerror="this.remove()">`).join('')}</div>
           </div>`).join('');
+    },
+    /* "priorize a aplicação em X e Y": cores de fundo das principais variações */
+    apHLText(list) {
+      const pal = T.ffPalette(), n = [...new Set(T.apHL(list).map((d) => String(T.colorName(d.bg, pal)).toLowerCase()))];
+      const cores = n.length > 1 ? `${n.slice(0, -1).join(', ')} e ${n[n.length - 1]}` : n[0] || '[preencher]';
+      return `As assinaturas ${T.de()} possuem variações de cores, recomendadas para diferentes contextos e tipos de fundo. Sempre que possível, priorize a aplicação em <b>${cores}</b>, por garantir melhor legibilidade e consistência visual.`;
+    },
+    /* escala de cinza: positivo até 50% de preto, negativo a partir de 60% */
+    grayScale() {
+      const g = (p) => { const v = Math.round(255 * (1 - p / 100)).toString(16).padStart(2, '0'); return `#${v}${v}${v}`; };
+      const side = (main, steps, ver, txt) => `<div class="gs-side">
+          <p class="gs-txt">${txt}</p>
+          <div class="gs-bar"><div class="gs-main" style="background:${g(main)}"><img class="gs-logo" src="${T.apFile(ver)}" alt="${T.apVerLabel(ver)}" onerror="this.remove()"></div>${steps.map((p) => `<div class="gs-step" style="background:${g(p)}"></div>`).join('')}</div>
+          <div class="gs-lbls"><span class="gs-main">${main}%</span>${steps.map((p) => `<span class="gs-step">${p}%</span>`).join('')}</div>
+        </div>`;
+      return `<div class="gs">${side(50, [40, 30, 20, 10], 'positivo', 'Em fundos com 50% de preto ou menos, a marca pode ser aplicada em sua versão positiva.')}${side(100, [90, 80, 70, 60], 'negativo', 'Em fundos com 60% de preto ou mais, a marca pode ser aplicada em sua versão negativa.')}</div>`;
     },
     /* cores usadas num SVG (para o contraste automático) */
     __apColors: {},
