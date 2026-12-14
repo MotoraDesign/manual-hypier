@@ -170,5 +170,29 @@ window.OVERRIDES = {
    "#DD3BF9",
    "#EF5329"
   ]
- }
+ },
+ "caps": {},
+ "ap": {
+  "#FFC9FF|principal": "no"
+ },
+ "aphl": [
+  {
+   "bg": "#FFFFFF",
+   "vers": [
+    "positivo",
+    "laranja",
+    "pink",
+    "rosa-claro",
+    "roxo"
+   ],
+   "label": ""
+  },
+  {
+   "bg": "#000000",
+   "vers": [
+    "negativo"
+   ],
+   "label": ""
+  }
+ ]
 };
