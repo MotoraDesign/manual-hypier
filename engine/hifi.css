@@ -267,6 +267,17 @@
 .ff-strip{ display:flex; height:96px; border-radius:12px; overflow:hidden; border:1px solid var(--line); }
 .ff-strip .swcopy{ font-size:12px; line-height:1.3; }
 .ff-strip .swcopy small{ font-weight:500; opacity:.85; }
+.ff-strip .swcopy{ min-width:0; overflow:hidden; padding:6px 4px; }
+.ff-strip .swcopy span{ display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+.ff-strip .ff-pct{ display:block; margin-top:6px; font-size:15px; font-weight:800; }
+.ff-rule .ff-num{ font-size:clamp(26px, 3.2vw, 40px); line-height:1.1; }
+.adm-ffrow{ display:grid; grid-template-columns:30px 1fr 1fr 64px 30px; gap:8px; align-items:center; margin:8px 0; }
+.adm-ffrow i{ width:30px; height:30px; border-radius:8px; border:1px solid var(--line); display:block; }
+.adm-ffrow select, .adm-ffrow input[type=number]{ font:inherit; font-size:13px; padding:6px 8px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink); min-width:0; }
+.adm-ffrow button{ padding:4px 8px !important; }
+.adm-ffadd{ margin-top:12px; }
+.adm-ffitem{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+.adm-ffitem .ff-strip{ align-self:stretch; }
 .ff-key{ display:inline-block; width:16px; height:16px; border-radius:50%; background:var(--paper-3); position:relative; overflow:hidden; }
 .ff-key.grafismo{ outline:2px dashed var(--ink-soft); outline-offset:2px; }
 .ff-key.evitar::after{ content:""; position:absolute; left:-10%; top:50%; width:120%; height:2px; background:#E5322D; transform:rotate(-45deg); }

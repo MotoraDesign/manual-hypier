@@ -134,9 +134,31 @@
         <figcaption class="hint" style="margin:0">Grafismo em <b>${nm(combo.figure)}</b> e texto em <b>${nm(combo.text)}</b> sobre fundo <b>${nm(combo.bg)}</b>.</figcaption>
       </figure>`;
     },
-    /* faixa de cores de um layout (até N cores) */
-    layoutStrip(hexes, all) {
-      return `<div class="ff-strip">${hexes.map((h, i) => `<button type="button" class="swcopy" data-copy="${h}" title="Copiar ${h}" style="flex:${i ? 1 : 2}; background:${h}; color:${fg(h)}"><span>${T.colorName(h, all)}<br><small>${h}</small></span></button>`).join('')}</div>`;
+    /* ---- cores por layout: [{ colors:['#hex',...], pct:[60,30,10] }] (aceita o formato antigo ['#hex',...]) ---- */
+    ffPalette: () => { const C = B().colors || {}; return [...(C.principais || []), ...(C.secundarias || []), ...(C.neutras || [])]; },
+    ffNorm(l) {
+      const colors = Array.isArray(l) ? l.slice() : ((l && l.colors) || []).slice();
+      let pct = !Array.isArray(l) && l && Array.isArray(l.pct) && l.pct.length === colors.length ? l.pct : colors.map((_, i) => (i ? 1 : 2));
+      const s = pct.reduce((a, b) => a + (+b || 0), 0) || 1;
+      pct = pct.map((p) => Math.round(((+p || 0) * 100) / s));
+      if (pct.length) pct[0] += 100 - pct.reduce((a, b) => a + b, 0);
+      return { colors, pct };
+    },
+    /* lista final: ajuste publicado no modo edição (overrides.fflayouts) ou brand.js */
+    ffLayouts(ov) {
+      const o = ov !== undefined ? ov : (window.OVERRIDES || {}).fflayouts;
+      return (Array.isArray(o) ? o : ((B().colors || {}).figuraFundo || {}).layouts || []).map(T.ffNorm);
+    },
+    /* faixa de cores de um layout: largura de cada cor = proporção */
+    layoutStrip(l, all) {
+      l = T.ffNorm(l); all = all || T.ffPalette();
+      return `<div class="ff-strip">${l.colors.map((h, i) => `<button type="button" class="swcopy" data-copy="${h}" title="${T.colorName(h, all)} · ${h} · ${l.pct[i]}% · copiar" style="flex:${l.pct[i] || 1} 1 0; background:${h}; color:${fg(h)}"><span>${T.colorName(h, all)}<br><small>${h}</small><b class="ff-pct">${l.pct[i]}%</b></span></button>`).join('')}</div>`;
+    },
+    /* regra (até X cores, X = maior combinação) + faixas. Tudo automático: não editável como texto */
+    ffBlock(list, all) {
+      const max = Math.max(0, ...list.map((l) => l.colors.length));
+      return `<div class="ff-rule"><span class="ff-num">até ${max || '[preencher]'} ${max === 1 ? 'cor' : 'cores'} da paleta num mesmo layout</span><p class="hint">Abaixo, as principais combinações e suas devidas proporções.</p></div>
+        <div class="grid cols-2" data-ff-list>${list.map((l) => T.layoutStrip(l, all)).join('')}</div>`;
     },
     /* matriz: uma faixa por fundo; figuras ordenadas do maior para o menor contraste; abaixo do mínimo não aparece */
     contrastMatrix(all, ff = {}) {

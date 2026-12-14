@@ -48,33 +48,33 @@ window.BRAND = {
        backgrounds: cores que podem ser fundo (vazio = todas)
        exemplos: legendas dos exemplos aplicados (imagens em assets/diagramas/figura-fundo/) */
     figuraFundo: {
-      maxCores: 3,      // PLACEHOLDER: varia por marca (definir com a agência)
-      /* combinações de cores por layout (até maxCores cores cada), em HEX da paleta */
+      /* combinações de cores por layout, só com HEX da paleta acima. pct = proporção de cada cor (soma 100).
+         "até X cores num mesmo layout" é automático (X = maior combinação). Ajustável no modo edição (balde na faixa). */
       layouts: [
-        ['#000000', '#DD3BF9', '#F4F1EC'],
-        ['#14202E', '#E2725B', '#FFFFFF'],
-        ['#F4F1EC', '#EF5329', '#000000'],
-        ['#E2725B', '#000000', '#14202E'],
+        { colors: ['#000000', '#DD3BF9', '#FFFFFF'], pct: [60, 30, 10] },
+        { colors: ['#470047', '#FFC9FF', '#FFFFFF'], pct: [60, 30, 10] },
+        { colors: ['#FFFFFF', '#EF5329', '#000000'], pct: [60, 30, 10] },
+        { colors: ['#FFC9FF', '#470047', '#DD3BF9'], pct: [60, 30, 10] },
       ],
       /* exemplos { bg, figure (grafismo), text } */
       impacto: {
         text: '[preencher] cores de fundo recomendadas e as cores de texto que funcionam sobre elas.',
         combos: [
-          { bg: '#000000', figure: '#DD3BF9', text: '#F4F1EC' },
-          { bg: '#14202E', figure: '#E2725B', text: '#FFFFFF' },
-          { bg: '#E2725B', figure: '#000000', text: '#14202E' },
+          { bg: '#000000', figure: '#DD3BF9', text: '#FFFFFF' },
+          { bg: '#470047', figure: '#EF5329', text: '#FFFFFF' },
+          { bg: '#EF5329', figure: '#000000', text: '#470047' },
         ],
       },
       denso: {
         text: '[preencher] fundo claro com texto em cor escura da paleta.',
         combos: [
-          { bg: '#F4F1EC', figure: '#EF5329', text: '#000000' },
-          { bg: '#FFFFFF', figure: '#DD3BF9', text: '#14202E' },
-          { bg: '#F4F1EC', figure: '#E2725B', text: '#14202E' },
+          { bg: '#FFFFFF', figure: '#EF5329', text: '#000000' },
+          { bg: '#FFFFFF', figure: '#DD3BF9', text: '#470047' },
+          { bg: '#FFFFFF', figure: '#EF5329', text: '#470047' },
         ],
       },
       minContrast: 3,   // combinações abaixo disso não aparecem em "Combinações possíveis"
-      backgrounds: ['#000000', '#E2725B', '#EF5329', '#DD3BF9', '#F4F1EC', '#14202E'],
+      backgrounds: [],  // vazio = todas as cores da paleta
       overrides: {},    // { 'BG|FG': 'evitar' } para esconder uma combinação manualmente
       exemplos: {
         ok: ['[preencher] Grafismo em X e texto em Y sobre fundo Z.', '[preencher] Grafismo em X e texto em Y sobre fundo Z.', '[preencher] Grafismo em X e texto em Y sobre fundo Z.'],

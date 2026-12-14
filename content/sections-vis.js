@@ -206,8 +206,7 @@
         return `<div class="flow">
         <div class="box flow">
           ${T.lbl('Cores por layout')}
-          <div class="ff-rule"><span class="ff-num">até ${FF.maxCores || '[preencher]'}</span>${T.hint('cores da paleta num mesmo layout, além de preto e branco. Principais combinações:')}</div>
-          <div class="grid cols-2">${(FF.layouts || []).map((l) => T.layoutStrip(l, all)).join('')}</div>
+          <div class="flow" data-ff-wrap data-noedit>${T.ffBlock(T.ffLayouts(), all)}</div>
         </div>
         ${group('Layouts de impacto', FF.impacto)}
         ${group('Manchas gráficas densas', FF.denso)}
