@@ -1,11 +1,27 @@
-Grid para layouts (Layouts → Grid para layouts): exemplos e proporções.
+Grid para layouts (Layouts → Grid para layouts).
 
-FORMATOS (SVG):
-  layout-correto-01.svg ...     exemplos corretos de layouts no grid · 4:5, 800 × 1000 (um por legenda de brand.js → grid.corretos.itens)
+O GRID NÃO É IMAGEM: o manual desenha o grid de cada formato a partir de brand.js → grid.estrutura
+(colunas, margem, calha...). Dá para ajustar no modo edição → "Editar grid" ou no painel → Dados da marca.
+
+EXEMPLOS POR FORMATO (só o layout, SEM o grid; o manual aplica o grid por cima com o botão "Mostrar grid"):
+  layout-quadrado-01 ...     1:1 · 1080 × 1080   (mín. 3)
+  layout-retrato-01 ...      4:5 · 1080 × 1350   (mín. 2)
+  layout-vertical-01 ...     9:16 · 1080 × 1920  (mín. 3)
+  layout-horizontal-01 ...   16:9 · 1920 × 1080  (mín. 3)
+  layout-banner-01 ...       4:1 · 1584 × 396    (mín. 2)
+  Formato do arquivo: .webp (recomendado), na resolução acima. O manual também aceita .svg, .jpg ou .png com o mesmo nome.
+  - WebP grava o texto como imagem (a fonte aparece certa no site) e fica leve mesmo com foto.
+  - Se usar SVG: textos em contorno (Texto > Criar contornos) e sem foto embutida.
+  - Sem transparência: o layout precisa ter fundo (um fundo transparente aparece na cor da página do manual).
+  - Nome exato do arquivo, sem prefixo (ex.: layout-quadrado-01.webp, não _layout-quadrado-01.webp).
+  - Quantidade por formato: brand.js → grid.formatos[].exemplos.
+
+OUTROS (SVG):
   layout-indevido-01.svg ...    exemplos a evitar · 4:5, 800 × 1000 (um por legenda de brand.js → grid.indevidos.itens)
   proporcao-01.svg ...          proporção da marca com outros elementos (marca + texto, símbolo no fim da frase...)
                                 · 16:9, 1600 × 900, com as cotas (1x, 1,25x, x/2...) desenhadas (um por regra de brand.js → grid.proporcao.itens)
-O manual mostra as imagens inteiras, sem cortar. Legenda '' = sem legenda (dá para adicionar no modo edição).
+O manual mostra as imagens inteiras, sem cortar. Legendas são opcionais (dá para adicionar no modo edição).
 Todos os blocos da página são opcionais: lista vazia oculta, e dá para ocultar em Módulos do projeto.
-No arquivo de placeholders (Figma/Illustrator): pranchetas com o nome exato do arquivo.
+Para montar os exemplos: rode modelos/grid-layouts.jsx no Illustrator (Arquivo > Scripts > Outro script), com os números
+de grid.estrutura no topo do script. Ele cria as pranchetas com o nome exato de cada arquivo e uma camada "grid" (oculte antes de exportar).
 Textos: doc de Expressão visual → 13. Grid para layouts.

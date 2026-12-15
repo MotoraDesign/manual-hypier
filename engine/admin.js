@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   const B = window.BRAND || {}, CFG = B.admin || {};
-  const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [], frames: {}, sort: {}, sigbg: {}, boxbg: {}, dd: {}, alignoff: {}, reduce: {}, fflayouts: null, ffcombos: null, ffmatrix: null, caps: {}, ap: {}, aphl: null, filtros: {} }, window.OVERRIDES || {});
+  const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [], frames: {}, sort: {}, sigbg: {}, boxbg: {}, dd: {}, alignoff: {}, reduce: {}, fflayouts: null, ffcombos: null, ffmatrix: null, caps: {}, ap: {}, aphl: null, filtros: {}, gridcfg: null }, window.OVERRIDES || {});
   const KEY = 'manual-admin:' + (B.name || 'marca');
   const TEXT_SEL = '.copytext, .lbl, .dd-t, .hint, .quote, .sb-txt, li, .lvl-title, .lvl-eyebrow, figcaption, .hc-tt, .hc-sb, .hero-line, .hero-intro, .dt-q, h2, h3, .chip, .part-tag, .sb-lbl, .am-lbl, .nt-row > span, .nt-group, .nt-head > span, .ap-fl, .ap-note, .lvl-name, .ff-num';
   const BLOCK_SEL = '.box, figure, .slogan-banner';
@@ -205,6 +205,34 @@
       w.insertAdjacentHTML('beforeend', '<div><button type="button" class="btn adm-ffadd" data-aphl-edit="-1">+ Amostra</button></div>');
     });
   }
+  /* Grid para layouts: estrutura (D.gridcfg por cima de brand.js → grid.estrutura) */
+  function grPaint(tmp) {
+    window.__GRD = tmp !== undefined ? tmp : (D.gridcfg || null);
+    T.grid.paint(document);
+    if (isAdmin) document.querySelectorAll('[data-gr-diag]').forEach((g) => { if (!(g.nextElementSibling && g.nextElementSibling.matches('[data-gr-edit]'))) g.insertAdjacentHTML('afterend', '<button type="button" class="btn adm-capbtn" data-gr-edit>Editar grid</button>'); });
+  }
+  function grEditor() {
+    const cur = Object.assign({}, T.grid.cfg(D.gridcfg || null));
+    const opt = (k, list) => `<select data-k="${k}">${list.map(([v, l]) => `<option value="${v}"${String(cur[k]) === String(v) ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+    const FR = [[0, 'sem'], [0.25, '¼'], [0.5, '½'], [1, '1'], [1.5, '1½'], [2, '2']];
+    const m = modal(`<h3>Editar grid</h3>
+      <p class="hint">O manual desenha o grid de cada formato com estes números e aplica a mesma camada sobre os exemplos. Margem e calha são medidas na coluna (ou módulo) do formato quadrado e ficam iguais em todos os formatos.</p>
+      <div class="adm-fx">
+        <label class="adm-fxrow"><span>Tipo</span>${opt('tipo', [['colunas', 'Colunas'], ['modular', 'Modular (colunas e linhas)']])}</label>
+        <label class="adm-fxrow"><span>Colunas</span><input type="number" min="1" max="24" step="1" data-k="colunas" value="${cur.colunas}"></label>
+        <label class="adm-fxrow" data-mod><span>Proporção do módulo</span>${opt('modulo', [[1, 'Quadrado'], [0.75, 'Mais largo (4:3)'], [1.25, 'Mais alto (4:5)']])}</label>
+        <label class="adm-fxrow"><span>Margem (em colunas)</span>${opt('margem', FR.filter(([v]) => v))}</label>
+        <label class="adm-fxrow"><span>Posição da margem</span>${opt('margemDentro', [['false', 'Fora das colunas (colunas dentro da margem)'], ['true', 'Dentro das colunas (colunas de ponta a ponta)']])}</label>
+        <label class="adm-fxrow"><span>Calha entre colunas</span>${opt('calha', FR)}</label>
+      </div>
+      <div class="adm-row"><button type="button" data-reset style="margin-right:auto">Voltar ao brand.js</button><button type="button" data-close>Cancelar</button><button type="button" class="pri" data-save>Salvar</button></div>`);
+    const sync = () => { m.querySelector('[data-mod]').hidden = cur.tipo !== 'modular'; grPaint(cur); };
+    m.addEventListener('input', (e) => { const k = e.target.dataset.k; if (!k) return; const v = e.target.value; cur[k] = k === 'tipo' ? v : k === 'margemDentro' ? v === 'true' : +v; sync(); });
+    m.querySelector('[data-save]').addEventListener('click', () => { commit((d) => { d.gridcfg = Object.assign({}, cur); }); grPaint(); m.remove(); });
+    m.querySelector('[data-reset]').addEventListener('click', () => { commit((d) => { d.gridcfg = null; }); grPaint(); m.remove(); });
+    m.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => grPaint()));
+    sync();
+  }
   function apply() {
     index();
     document.querySelectorAll('[data-kt]').forEach((el) => { const v = D.texts[el.dataset.kt]; if (v != null) el.innerHTML = v; });
@@ -234,6 +262,7 @@
     document.querySelectorAll('[data-reduce-page]').forEach((pg) => T.__redPaint(pg, T.reduceState(D.reduce)));
     ffPaint();
     apPaint();
+    grPaint();
     /* tratamento de fotos: botão de editar o filtro em cada exemplo (modo edição) */
     window.__FXD = D;
     if (isAdmin) document.querySelectorAll('#panels [data-fxkey]').forEach((fig) => {
@@ -487,6 +516,7 @@
       positions: Object.keys(Object.assign({}, d.positions, p.positions || {})).filter((k) => JSON.stringify(d.positions[k]) !== JSON.stringify((p.positions || {})[k])).length,
       sort: JSON.stringify(d.sort || {}) === JSON.stringify(p.sort || {}) ? 0 : Object.keys(Object.assign({}, d.sort, p.sort || {})).filter((k) => JSON.stringify(d.sort[k]) !== JSON.stringify((p.sort || {})[k])).length,
       reduce: JSON.stringify(d.reduce || {}) === JSON.stringify(p.reduce || {}) ? 0 : 1,
+      grid: JSON.stringify(d.gridcfg || null) === JSON.stringify(p.gridcfg || null) ? 0 : 1,
       caps: JSON.stringify(d.caps || {}) === JSON.stringify(p.caps || {}) && JSON.stringify(d.filtros || {}) === JSON.stringify(p.filtros || {}) ? 0 : 1,
       ap: JSON.stringify(d.ap || {}) === JSON.stringify(p.ap || {}) && JSON.stringify(d.aphl || null) === JSON.stringify(p.aphl || null) ? 0 : 1,
       fflayouts: JSON.stringify(d.fflayouts || null) === JSON.stringify(p.fflayouts || null) && JSON.stringify(d.ffcombos || null) === JSON.stringify(p.ffcombos || null) && JSON.stringify(d.ffmatrix || null) === JSON.stringify(p.ffmatrix || null) ? 0 : 1,
@@ -504,7 +534,7 @@
   B_.className = 'adm-bar';
   document.body.appendChild(B_);
   function bar() {
-    const c = changes(), total = c.texts + c.images + c.removed + c.added + c.trees + c.positions + c.colors + c.modules + c.frames + c.sort + c.sigbg + c.boxbg + c.dd + c.alignoff + c.reduce + c.fflayouts + c.caps + c.ap;
+    const c = changes(), total = c.texts + c.images + c.removed + c.added + c.trees + c.positions + c.colors + c.modules + c.frames + c.sort + c.sigbg + c.boxbg + c.dd + c.alignoff + c.reduce + c.fflayouts + c.caps + c.ap + c.grid;
     B_.innerHTML = `
       <span class="adm-st"><b>Modo edição</b> · ${total ? `rascunho com ${total} alteração(ões) não publicada(s)` : 'sem alterações pendentes'}</span>
       <span class="adm-actions">
@@ -855,6 +885,7 @@
     const ape = e.target.closest('[data-ap-edit]'); if (ape) apGroupEditor(ape.dataset.apEdit);
     const aph = e.target.closest('[data-aphl-edit]'); if (aph) apHLEditor(+aph.dataset.aphlEdit);
     const fxe = e.target.closest('[data-fx-edit]'); if (fxe) fxEditor(fxe.closest('[data-fxkey]'));
+    if (e.target.closest('[data-gr-edit]')) grEditor();
     const cb = e.target.closest('[data-cap-edit]');
     if (cb) {
       const k = cb.dataset.capEdit, c = cb.previousElementSibling, cur = (D.caps && D.caps[k] !== undefined ? D.caps[k] : (c && c.dataset.capDef) || '');
@@ -1177,7 +1208,7 @@
     if (a === 'review') {
       const c = changes();
       const m = modal(`<h3>Revisar alterações</h3>
-        <ul class="adm-sum"><li>Textos alterados: <b>${c.texts}</b></li><li>Imagens trocadas: <b>${c.images}</b></li><li>Imagens reenquadradas: <b>${c.frames}</b></li><li>Imagens reordenadas: <b>${c.sort}</b></li><li>Fundos de assinatura alterados: <b>${c.sigbg}</b></li><li>Fundos de quadro alterados: <b>${c.boxbg}</b></li><li>Certo/errado alternados: <b>${c.dd}</b></li><li>Logos ajustados no alinhamento: <b>${c.alignoff}</b></li><li>Redução alterada: <b>${c.reduce ? 'sim' : 'não'}</b></li><li>Aplicação da marca alterada: <b>${c.ap ? 'sim' : 'não'}</b></li><li>Legendas ou tratamentos de foto alterados: <b>${c.caps ? 'sim' : 'não'}</b></li><li>Amostras de figura e fundo alteradas: <b>${c.fflayouts ? 'sim' : 'não'}</b></li><li>Itens removidos ou restaurados: <b>${c.removed}</b></li><li>Blocos adicionados: <b>${c.added}</b></li><li>Árvores de decisão alteradas: <b>${c.trees}</b></li><li>Pontos da matriz movidos: <b>${c.positions}</b></li><li>Cores alteradas: <b>${c.colors}</b></li><li>Módulos do projeto alterados: <b>${c.modules ? 'sim' : 'não'}</b></li></ul>
+        <ul class="adm-sum"><li>Textos alterados: <b>${c.texts}</b></li><li>Imagens trocadas: <b>${c.images}</b></li><li>Imagens reenquadradas: <b>${c.frames}</b></li><li>Imagens reordenadas: <b>${c.sort}</b></li><li>Fundos de assinatura alterados: <b>${c.sigbg}</b></li><li>Fundos de quadro alterados: <b>${c.boxbg}</b></li><li>Certo/errado alternados: <b>${c.dd}</b></li><li>Logos ajustados no alinhamento: <b>${c.alignoff}</b></li><li>Redução alterada: <b>${c.reduce ? 'sim' : 'não'}</b></li><li>Grid para layouts alterado: <b>${c.grid ? 'sim' : 'não'}</b></li><li>Aplicação da marca alterada: <b>${c.ap ? 'sim' : 'não'}</b></li><li>Legendas ou tratamentos de foto alterados: <b>${c.caps ? 'sim' : 'não'}</b></li><li>Amostras de figura e fundo alteradas: <b>${c.fflayouts ? 'sim' : 'não'}</b></li><li>Itens removidos ou restaurados: <b>${c.removed}</b></li><li>Blocos adicionados: <b>${c.added}</b></li><li>Árvores de decisão alteradas: <b>${c.trees}</b></li><li>Pontos da matriz movidos: <b>${c.positions}</b></li><li>Cores alteradas: <b>${c.colors}</b></li><li>Módulos do projeto alterados: <b>${c.modules ? 'sim' : 'não'}</b></li></ul>
         <p class="hint">Publicar grava as alterações no repositório${store.gh.repo ? ` <b>${esc(store.gh.repo)}</b>` : ''} e elas ficam visíveis para todos.</p>
         <div class="adm-row"><button type="button" data-close>Continuar editando</button><button type="button" class="pri" data-pub>Publicar</button></div>`);
       m.querySelector('[data-pub]').addEventListener('click', (ev) => publish(ev.target));

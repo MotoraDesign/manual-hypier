@@ -68,6 +68,14 @@ Cada versão da assinatura tem **3 arquivos**: principal (a versão oficial da m
 | Vertical com tagline | `vertical-tagline-principal.svg` · `vertical-tagline-positivo.svg` · `vertical-tagline-negativo.svg` |
 | Símbolo | `simbolo-principal.svg` · `simbolo-positivo.svg` · `simbolo-negativo.svg` |
 
+**Cores extras (opcional).** Se a marca tiver outras versões de cor, use o nome da cor no lugar de `principal`:
+
+```
+horizontal-roxo.svg   horizontal-laranja.svg   horizontal-rosa-claro.svg
+```
+
+O manual publicado encontra essas cores sozinho e cria um botão para cada uma (Roxo, Laranja, Rosa claro), ao lado de Colorida, Positivo e Negativo. Use o mesmo nome de cor em todas as assinaturas. Se uma assinatura não tiver aquela cor, aparece um placeholder.
+
 ### Pacotes de download · `assets/logos/assinaturas/pacotes/`
 
 Um `.zip` por versão e formato, com todas as cores dentro. Esses arquivos alimentam os botões de download.
@@ -94,7 +102,7 @@ O botão "Baixar todas as versões" monta o pacote completo sozinho, então não
 | `fonte-texto-licenca.txt` | licença ou link |
 | `fonte-sub-marca.zip` + `fonte-sub-marca-licenca.txt` | só se a marca tiver sub-marcas |
 
-Para o manual **exibir** os textos na fonte da marca, inclua também os arquivos web de cada peso, em `.woff2` (preferível) ou `.otf`. Siga este padrão de nome:
+Para o manual **exibir** os textos na fonte da marca, inclua também os arquivos **soltos** de cada peso (o navegador não lê fonte dentro de ZIP), em `.woff2` (preferível), `.ttf` ou `.otf`. Use o mesmo formato para todos os pesos de uma família e siga este padrão de nome:
 
 ```
 display-800.woff2      texto-400.woff2      texto-700.woff2
@@ -113,7 +121,7 @@ Atenção à licença: só publique o `.zip` da fonte se a licença permitir dis
 | `conceito-destaque.jpg` | Expressão visual → Conceito (logo aplicado, imagem grande) |
 | `persona.jpg` | Personalidade → Brand persona |
 | `foto-01.jpg` a `foto-06.jpg` | galerias de imagem do Posicionamento |
-| `tratamento-01.jpg`, `tratamento-02.jpg` | Expressão visual → Imagens (tratamento fotográfico) |
+| `tratamento/tratamento-01.jpg` ... | Layouts → Uso de imagens (4:5, 1200 × 1500), um por item de `brand.js → imagens` |
 | `slogan-fundo.jpg` | opcional: fundo do quadro do slogan |
 | `aplicacao/aplicacao-foto-01.jpg`, `-02.jpg` | Aplicação da marca → Sobre fotos (foto clara e foto escura) |
 | `arquitetura/arquitetura-01.jpg` a `-03.jpg` | Experiência → Arquitetura e ambientes |
@@ -162,23 +170,37 @@ Para ter mais erros, continue a numeração (`04a`, `04b`…) e avise quem edita
 `correto-01.svg` a `correto-03.svg` e `indevido-01.svg` a `indevido-03.svg`.
 
 ### Elementos gráficos · `diagramas/grafismos/`
-| Arquivo | O que é |
-|---|---|
-| `grafismo-01.svg` a `-03.svg` | cada família de grafismo isolada |
-| `composicao-01.svg` a `-03.svg` | exemplos de uso em composição |
-| `correto-01.svg` a `-03.svg` | usos corretos |
-| `indevido-01.svg` a `-06.svg` | usos indevidos |
+A ordem dos elementos em `content/brand.js → elementos.itens` define o número (01, 02...). Detalhes no LEIA-ME da pasta.
+| Arquivo | O que é | Formato |
+|---|---|---|
+| `elemento-01.svg` | visão geral do elemento 01 (só com o nome) | 800 × 800, com fundo |
+| `elemento-01-correto-01.svg` ... | exemplos corretos do elemento 01, um por legenda | 800 × 1000 (4:5) |
+| `elemento-01-indevido-01.svg` ... | exemplos a evitar do elemento 01, um por legenda | 800 × 1000 (4:5) |
+| `composicao-01.svg` ... | (opcional) composição geral | 800 × 1000 (4:5) |
+| `correto-01.svg` / `indevido-01.svg` ... | (opcional) exemplos gerais, sem separar por elemento | 800 × 1000 (4:5) |
 
-### Grid de layout
-| Arquivo | Onde aparece |
-|---|---|
+### Grid para layouts
+O grid **não é imagem**: o manual desenha os diagramas a partir de `brand.js → grid.estrutura`. Os exemplos vão só com o layout, sem o grid (o manual aplica o grid por cima), em `.webp` na resolução indicada (também aceita `.svg` com textos em contorno, `.jpg` ou `.png`).
+
+| Arquivo | Onde aparece | Formato |
+|---|---|---|
+| `diagramas/layouts/layout-quadrado-01` ... (mín. 3) | Grid para layouts → Exemplos por formato | 1080 × 1080 (1:1) |
+| `diagramas/layouts/layout-retrato-01` ... (mín. 2) | idem | 1080 × 1350 (4:5) |
+| `diagramas/layouts/layout-vertical-01` ... (mín. 3) | idem | 1080 × 1920 (9:16) |
+| `diagramas/layouts/layout-horizontal-01` ... (mín. 3) | idem | 1920 × 1080 (16:9) |
+| `diagramas/layouts/layout-banner-01` ... (mín. 2) | idem | 1584 × 396 (4:1) |
+| `diagramas/layouts/layout-indevido-01.svg` ... | Grid para layouts → Aplicações a evitar | 800 × 1000 (4:5) |
+| `diagramas/layouts/proporcao-01.svg` ... | Grid para layouts → Proporção da marca | 1600 × 900 (16:9), com as cotas |
+
+---|---|
 | `diagramas/grid-modular.svg` | Layouts → Grid (estrutura base) |
 | `diagramas/grid/formatos/grid-quadrado.svg` | adaptação para formato quadrado |
 | `diagramas/grid/formatos/grid-vertical.svg` | formato vertical (post 4:5) |
 | `diagramas/grid/formatos/grid-stories.svg` | formato stories (9:16) |
 | `diagramas/grid/formatos/grid-horizontal.svg` | formato horizontal (16:9) |
 | `diagramas/grid/formatos/grid-a4.svg` | impresso A4 |
-| `diagramas/layout-01.svg` a `-04.svg` | Layouts → Composição (proporção da marca com outros elementos) |
+| `diagramas/layouts/layout-correto-01.svg` ... / `layout-indevido-01.svg` ... | Layouts → Grid para layouts: exemplos (4:5, 800 × 1000), um por legenda de `brand.js → grid` |
+| `diagramas/layouts/proporcao-01.svg` ... | Layouts → Grid para layouts: proporção da marca com outros elementos (16:9, 1600 × 900) |
 
 ---
 

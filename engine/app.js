@@ -434,6 +434,9 @@
       const dd = img.closest('.dd'), kind = dd ? (dd.classList.contains('no') ? 'no' : dd.classList.contains('ok') ? 'ok' : '') : '';
       const tag = box.querySelector('.zm-tag'); tag.hidden = !kind; tag.className = 'zm-tag ' + kind; tag.textContent = kind === 'no' ? '✕ Evite' : '✓ Correto';
       box.querySelector('.zm-img').className = 'zm-img ' + kind;
+      /* grid para layouts: com o grid ligado, a camada também aparece ampliada */
+      const gov = img.closest('.gr-on') && img.parentElement.querySelector('.gr-ov');
+      box.querySelector('.zm-ov').innerHTML = gov ? gov.outerHTML : '';
       box.querySelector('.zm-n').textContent = list.length > 1 ? `${idx + 1} / ${list.length}` : '';
       box.querySelectorAll('.zm-prev, .zm-next').forEach((b) => { b.hidden = list.length < 2; });
     };
@@ -452,7 +455,7 @@
       list = [...grp.querySelectorAll('[data-zoom] img')].filter((x) => !x.closest('.imgph') && x.naturalWidth);
       idx = Math.max(0, list.indexOf(img));
       box = document.createElement('div'); box.className = 'zm';
-      box.innerHTML = '<button type="button" class="zm-close" aria-label="Fechar">✕</button><button type="button" class="zm-prev" aria-label="Anterior">‹</button><figure><div class="zm-ttl"></div><span class="zm-tag" hidden></span><img class="zm-img" alt=""><figcaption class="zm-cap"></figcaption><div class="zm-n"></div></figure><button type="button" class="zm-next" aria-label="Próxima">›</button>';
+      box.innerHTML = '<button type="button" class="zm-close" aria-label="Fechar">✕</button><button type="button" class="zm-prev" aria-label="Anterior">‹</button><figure><div class="zm-ttl"></div><span class="zm-tag" hidden></span><div class="zm-wrap"><img class="zm-img" alt=""><span class="zm-ov"></span></div><figcaption class="zm-cap"></figcaption><div class="zm-n"></div></figure><button type="button" class="zm-next" aria-label="Próxima">›</button>';
       document.body.appendChild(box); document.body.style.overflow = 'hidden'; show();
     });
     document.addEventListener('keydown', (e) => {
@@ -469,6 +472,9 @@
   });
   /* ---------- interações (delegadas, montadas uma vez) ---------- */
   document.addEventListener('click', (e) => {
+    const grt = e.target.closest('[data-gr-toggle]');
+    if (grt) { const on = grt.getAttribute('aria-pressed') !== 'true', bx = grt.closest('.gr-exbox'); grt.setAttribute('aria-pressed', on); grt.textContent = on ? 'Ocultar grid' : 'Mostrar grid'; if (bx) bx.classList.toggle('gr-on', on); return; }
+
     const goto = e.target.closest('[data-goto]');
     if (goto) { if (goto.classList.contains('off') && !document.body.classList.contains('adm')) return; go(goto.dataset.goto); return; }
 

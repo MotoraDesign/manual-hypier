@@ -244,10 +244,18 @@ window.BRAND = {
     itens: [1, 2].flatMap((n) => [1, 2, 3].map((k) => ({ titulo: '', desc: '', src: `assets/fotos/direcao/${n}-exemplo-0${k}.jpg` }))),
   },
 
-  /* ---- Grid para layouts: exemplos em assets/diagramas/layouts/ (ver LEIA-ME). Sem formatos e sem proporção (não há no manual original) ---- */
+  /* ---- Grid para layouts: grid de 10 colunas de ponta a ponta, margem de meia coluna (54 px) dentro delas.
+     Exemplos em assets/diagramas/layouts/layout-<formato>-NN (ver LEIA-ME). Sem proporção (não há no manual original) ---- */
   grid: {
-    formatos: { itens: [] },
-    corretos: { texto: '', itens: Array(9).fill('') },
+    estrutura: { tipo: 'colunas', colunas: 10, margem: 0.5, margemDentro: true, calha: 0 },
+    destaque: '',
+    formatos: [
+      { id: 'quadrado', nome: 'Quadrado', w: 1080, h: 1080, uso: 'post de feed', exemplos: 3 },
+      { id: 'retrato', nome: 'Retrato', w: 1080, h: 1350, uso: 'post vertical do feed', exemplos: 2 },
+      { id: 'vertical', nome: 'Vertical', w: 1080, h: 1920, uso: 'stories e reels', exemplos: 3 },
+      { id: 'horizontal', nome: 'Horizontal', w: 1920, h: 1080, uso: 'slides, vídeos e capas', exemplos: 3 },
+      { id: 'banner', nome: 'Banner', w: 1584, h: 396, uso: 'capa de LinkedIn e banners de site', exemplos: 2 },
+    ],
     indevidos: { texto: '', itens: Array(3).fill('') },
     proporcao: { itens: [] },
   },

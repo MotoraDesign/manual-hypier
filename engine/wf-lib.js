@@ -414,6 +414,95 @@
         <div class="car-thumbs">${items.map((it, i) => `<button type="button" class="car-thumb${i ? '' : ' on'}" data-car-go="${i}" data-cap="${(it.cap || '').replace(/"/g, '&quot;').replace(/\[/g, '&#91;')}">${ph(String(i + 1).padStart(2, '0'))}${im(it, i)}</button>`).join('')}</div>
       </div>`;
     },
+    /* ---- Grid para layouts: estrutura (colunas ou modular) desenhada a partir dos números do brand.js ----
+       brand.js → grid.estrutura = { tipo:'colunas'|'modular', colunas, margem (fração da coluna/módulo), margemDentro, calha (fração), modulo (altura/largura) }
+       A margem e a calha são medidas no quadrado de 1080 px e ficam com o mesmo tamanho em todos os formatos. */
+    grid: {
+      FORMATOS: [
+        { id: 'quadrado', nome: 'Quadrado', w: 1080, h: 1080, uso: 'post de feed', exemplos: 3 },
+        { id: 'retrato', nome: 'Retrato', w: 1080, h: 1350, uso: 'post vertical do feed', exemplos: 2 },
+        { id: 'vertical', nome: 'Vertical', w: 1080, h: 1920, uso: 'stories e reels', exemplos: 3 },
+        { id: 'horizontal', nome: 'Horizontal', w: 1920, h: 1080, uso: 'slides, vídeos e capas', exemplos: 3 },
+        { id: 'banner', nome: 'Banner', w: 1584, h: 396, uso: 'capa de LinkedIn e banners de site', exemplos: 2 },
+      ],
+      DEF: { tipo: 'colunas', colunas: 12, margem: 1, margemDentro: false, calha: 0, modulo: 1 },
+      /* config em uso: brand.js, por cima o ajuste do modo edição (overrides.gridcfg) */
+      cfg(ov) {
+        const G = (B().grid || {}), o = ov !== undefined ? ov : (window.__GRD !== undefined ? window.__GRD : (window.OVERRIDES || {}).gridcfg);
+        const c = Object.assign({}, T.grid.DEF, G.estrutura || {}, o || {});
+        c.colunas = Math.max(1, Math.round(+c.colunas || 1)); c.margem = Math.max(0, +c.margem || 0); c.calha = Math.max(0, +c.calha || 0); c.modulo = +c.modulo > 0 ? +c.modulo : 1;
+        return c;
+      },
+      formatos() { const G = B().grid || {}; return Array.isArray(G.formatos) ? G.formatos : T.grid.FORMATOS; },
+      ratio: (f) => { const g = (a, b) => (b ? g(b, a % b) : a), d = g(f.w, f.h); return `${f.w / d}:${f.h / d}`; },
+      /* medidas: coluna de referência no quadrado de 1080; margem e calha fixas em px; colunas/linhas esticam em cada formato */
+      geo(w, h, c) {
+        const S = 1080, N = c.colunas, k = c.calha, dentro = c.margemDentro;
+        const cb = dentro ? S / (N + (N - 1) * k) : S / (N + (N - 1) * k + 2 * c.margem);
+        const m = c.margem * cb, gut = k * cb;
+        const x0 = dentro ? 0 : m, x1 = dentro ? w : w - m, col = (x1 - x0 - (N - 1) * gut) / N;
+        const xs = []; for (let i = 0; i < N; i++) { const a = x0 + i * (col + gut); xs.push([a, a + col]); }
+        let ys = [];
+        if (c.tipo === 'modular') {
+          const y0 = dentro ? 0 : m, y1 = dentro ? h : h - m, H = y1 - y0, R = Math.max(1, Math.round((H + gut) / (col * c.modulo + gut))), row = (H - (R - 1) * gut) / R;
+          for (let i = 0; i < R; i++) { const a = y0 + i * (row + gut); ys.push([a, a + row]); }
+        }
+        return { m, gut, col, cb, xs, ys };
+      },
+      /* desenho em SVG: diagrama (mode 'diag') ou camada sobre o layout (mode 'ov') */
+      svg(f, c, mode) {
+        const { w, h } = f, g = T.grid.geo(w, h, c), m = g.m, ov = mode === 'ov';
+        const ln = (x1, y1, x2, y2, extra) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" vector-effect="non-scaling-stroke"${extra || ''}/>`;
+        let s = '';
+        /* calhas e linhas das colunas/linhas */
+        if (g.gut > 0) { g.xs.slice(0, -1).forEach(([, b]) => { s += `<rect x="${b}" y="0" width="${g.gut}" height="${h}" class="gr-gut"/>`; }); g.ys.slice(0, -1).forEach(([, b]) => { s += `<rect x="0" y="${b}" width="${w}" height="${g.gut}" class="gr-gut"/>`; }); }
+        const vx = new Set(), hy = new Set();
+        g.xs.forEach(([a, b], i) => { if (i) vx.add(a); if (i < g.xs.length - 1 && g.gut > 0) vx.add(b); });
+        g.ys.forEach(([a, b], i) => { if (i) hy.add(a); if (i < g.ys.length - 1 && g.gut > 0) hy.add(b); });
+        vx.forEach((x) => { s += ln(x, 0, x, h, ' class="gr-col"'); });
+        hy.forEach((y) => { s += ln(0, y, w, y, ' class="gr-col"'); });
+        /* margens tracejadas e módulos de margem nos cantos */
+        if (m > 0) {
+          s += ln(m, 0, m, h, ' class="gr-mg"') + ln(w - m, 0, w - m, h, ' class="gr-mg"') + ln(0, m, w, m, ' class="gr-mg"') + ln(0, h - m, w, h - m, ' class="gr-mg"');
+          [[0, 0], [w - m, 0], [0, h - m], [w - m, h - m]].forEach(([x, y]) => { s += `<rect x="${x}" y="${y}" width="${m}" height="${m}" class="gr-corner"/>`; });
+        }
+        s += `<rect x="0" y="0" width="${w}" height="${h}" class="gr-frame" vector-effect="non-scaling-stroke"/>`;
+        return `<svg class="gr-svg${ov ? ' gr-ov' : ''}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`;
+      },
+      /* texto automático a partir da estrutura */
+      text(c) {
+        const mod = c.tipo === 'modular', u = mod ? 'módulo' : 'coluna', N = c.colunas, g = T.grid.geo(1080, 1080, c), px = (v) => Math.round(v);
+        const fr = (x, un) => ({ 0.25: `um quarto de ${un}`, 0.5: `${un === 'módulo' ? 'meio' : 'meia'} ${un}`, 1: `1 ${un}`, 1.5: `1,5 ${un}`, 2: `2 ${un}s`, 3: `3 ${un}s` })[x] || `${String(x).replace('.', ',')} ${un}`;
+        const mg = c.margem > 0 ? `${fr(c.margem, u)} (${px(g.m)} px num quadrado de 1080 px)` : '';
+        let t = mod
+          ? `O grid é modular: ${N} colunas cruzadas por linhas formam módulos ${c.modulo === 1 ? 'quadrados' : 'retangulares'}. A quantidade de linhas muda em cada formato para manter a proporção dos módulos.`
+          : (c.margemDentro ? `O grid divide o layout em ${N} colunas iguais, de ponta a ponta.` : `A área interna do layout se divide em ${N} colunas de conteúdo.`);
+        if (mg) t += c.margemDentro ? ` A margem equivale a ${mg} e fica dentro das ${mod ? 'colunas e linhas' : 'colunas'} das bordas, nos quatro lados.` : ` Em volta, uma margem de ${mg} contorna os quatro lados.`;
+        if (mg) t += ' Ela tem o mesmo tamanho em todos os formatos.';
+        if (c.calha > 0) t += ` Entre as ${mod ? 'colunas e as linhas' : 'colunas'} há uma calha de ${fr(c.calha, u)} (${px(g.gut)} px).`;
+        return [t, `Textos, imagens e elementos se alinham ${mod ? 'aos módulos' : 'às colunas'} e não ultrapassam a margem.`];
+      },
+      diagCard(f, c) {
+        return `<figure class="box flow gr-card" style="margin:0; padding:16px">
+          ${T.lbl(`${f.nome} · ${T.grid.ratio(f)}`)}
+          <div class="gr-stage"><div class="gr-dg" style="aspect-ratio:${f.w} / ${f.h}; ${f.w / f.h > 200 / 180 ? 'width:100%' : 'height:100%'}">${T.grid.svg(f, c, 'diag')}</div></div>
+          <figcaption class="hint" style="margin:0">${f.w} × ${f.h} px${f.uso ? ` · ${f.uso}` : ''}${c.tipo === 'modular' ? ` · ${c.colunas} × ${T.grid.geo(f.w, f.h, c).ys.length} módulos` : ''}</figcaption>
+        </figure>`;
+      },
+      /* imagem do exemplo: .webp (recomendado), .svg, .jpg ou .png com o mesmo nome */
+      ext(img) {
+        const exts = ['webp', 'svg', 'jpg', 'png'], i = exts.indexOf(img.dataset.ext || 'webp') + 1;
+        if (i < exts.length) { img.dataset.ext = exts[i]; img.src = `${img.dataset.gbase}.${exts[i]}`; return; }
+        img.dataset.orig = `${img.dataset.gbase}.webp`; T.__missing(img, 260);
+      },
+      /* repinta texto, diagramas e camadas com a config dada (modo edição) */
+      paint(root, ov) {
+        const c = T.grid.cfg(ov), F = T.grid.formatos();
+        (root || document).querySelectorAll('[data-gr-text]').forEach((el) => { el.innerHTML = T.grid.text(c).map(T.body).join(''); });
+        (root || document).querySelectorAll('[data-gr-diag]').forEach((el) => { el.innerHTML = F.map((f) => T.grid.diagCard(f, c)).join(''); });
+        (root || document).querySelectorAll('.gr-pic[data-gf]').forEach((p) => { const f = F.find((x) => x.id === p.dataset.gf); const o = p.querySelector('.gr-ov'); if (f && o) o.outerHTML = T.grid.svg(f, c, 'ov'); });
+      },
+    },
     /* arquivo ainda não enviado → mostra o placeholder com o caminho esperado */
     /* assinatura sem arquivo nesta versão de cor: avisa no quadro e desativa o download (sem destruir o quadro) */
     __sigMissing(img) {
