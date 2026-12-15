@@ -480,7 +480,8 @@ body.adm .ap-tile[data-ap]:not([data-ap-fixed]){ cursor:pointer; }
 .has-tcopy:hover .tcopy, .tcopy:focus-visible, .tcopy.copied{ opacity:1; }
 .tcopy:hover{ border-color:var(--ink); color:var(--ink); }
 .tcopy.copied{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
-@media (hover:none){ .tcopy{ opacity:1; } }
+/* celular e telas estreitas: o botão vai para o fim do bloco, sem cobrir o texto */
+@media (hover:none), (max-width:720px){ .tcopy{ position:static; opacity:1; display:inline-block; margin-top:14px; } .has-tcopy > .tcopy{ align-self:flex-start; } }
 
 /* ---------- modo edição (admin) ---------- */
 .adm-link{ display:block; margin-top:12px; padding:0; border:0; background:none; font:inherit; font-size:11px; color:var(--ink-soft); opacity:.55; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
@@ -732,3 +733,9 @@ body.side-collapsed .nav-open{ display:flex; }
   .sidebar.open .nav-toggle span:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
   body.nav-lock{ overflow:hidden; }
 }
+/* parte de uma página só: botão ao lado do título */
+.part-header.solo{ padding-right:4px; }
+.nav .nav-cta{ margin-left:auto; flex:0 0 auto; padding:5px 12px; font-size:12px; font-weight:600; border:1px solid var(--line-2); border-radius:99px; color:var(--ink-soft); }
+.nav .nav-cta:hover{ border-color:var(--primary); color:var(--primary); background:transparent; }
+.nav .nav-cta.active{ background:var(--primary); border-color:var(--primary); color:var(--on-primary); }
+.part-header.solo .psub{ display:none; }

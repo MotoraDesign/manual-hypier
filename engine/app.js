@@ -216,8 +216,24 @@
     ph.className = 'part-header'; ph.dataset.part = part.id;
     ph.innerHTML = `<span class="pdot">◆</span><span><span class="plabel">${part.label}</span><span class="psub">${part.sub || ''}</span></span>`;
     nav.appendChild(ph);
+    /* parte com uma só página (Recursos, Créditos): sem subtítulo nem item repetido; um botão ao lado do título leva à página */
+    const solo = items.length === 1 && items[0].id !== 'capa';
     let lastGroup = null;
     items.forEach((s) => {
+      if (solo) {
+        const cta = document.createElement('button');
+        cta.type = 'button'; cta.className = 'nav-cta'; cta.dataset.id = s.id; cta.textContent = s.navCta || (s.label === part.label ? 'Ver +' : s.label);
+        cta.addEventListener('click', () => { if (isOff(s.id)) return; go(s.id); });
+        ph.classList.add('solo'); ph.appendChild(cta);
+        const p = document.createElement('section');
+        p.className = 'panel'; p.dataset.id = s.id; p.dataset.screenLabel = s.label;
+        T.__sec = s;
+        try { p.innerHTML = highlightTodo(s.render()); }
+        catch (e) { p.innerHTML = `<div class="box"><p class="copytext">Erro ao montar esta seção: ${e.message}</p></div>`; console.error(s.id, e); }
+        if (s.copyText) addTextCopy(p);
+        panels.appendChild(p);
+        return;
+      }
       if (s.group !== lastGroup) {
         const g = document.createElement('div');
         g.className = 'nav-label'; g.dataset.group = s.group; g.textContent = s.group.replace(/^\s*\d+\s*·\s*/, '');
