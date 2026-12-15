@@ -504,6 +504,126 @@
   T.adminHash = (s) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16); };
   window.T = T;
 
+  /* ================= TRATAMENTO DE FOTOS (Uso de imagens) =================
+     Filtro { pb, saturacao, contraste, brilho, temperatura (−100..100; pb 0..100), gradiente: ['#hex', '#hex'(, '#hex')], intensidade (0..100) }
+     Tudo no navegador (canvas): a foto do visitante não sai do computador dele. */
+  const FX = {
+    keys: [['brilho', 'Brilho', -100, 100], ['contraste', 'Contraste', -100, 100], ['saturacao', 'Saturação', -100, 100], ['temperatura', 'Temperatura', -100, 100], ['pb', 'Preto e branco', 0, 100]],
+    has: (f) => !!f && (['brilho', 'contraste', 'saturacao', 'temperatura', 'pb'].some((k) => +f[k]) || (Array.isArray(f.gradiente) && f.gradiente.length >= 2 && (f.intensidade === undefined || +f.intensidade > 0))),
+    rgb: (h) => { h = String(h).replace('#', ''); if (h.length === 3) h = h.split('').map((c) => c + c).join(''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; },
+    /* aplica o filtro num ImageData (in place) */
+    apply(img, f) {
+      const d = img.data, n = d.length;
+      const br = (+f.brilho || 0) * 1.28, c = (+f.contraste || 0) * 2.55, cf = (259 * (c + 255)) / (255 * (259 - c));
+      const sat = 1 + (+f.saturacao || 0) / 100, temp = (+f.temperatura || 0) * 0.5, pb = Math.max(0, Math.min(1, (+f.pb || 0) / 100));
+      const stops = Array.isArray(f.gradiente) && f.gradiente.length >= 2 ? f.gradiente.map(FX.rgb) : null;
+      const gi = stops ? Math.max(0, Math.min(1, (f.intensidade === undefined ? 100 : +f.intensidade) / 100)) : 0;
+      const cl = (x) => (x < 0 ? 0 : x > 255 ? 255 : x);
+      for (let i = 0; i < n; i += 4) {
+        let r = d[i] + br, g = d[i + 1] + br, b = d[i + 2] + br;
+        if (c) { r = (r - 128) * cf + 128; g = (g - 128) * cf + 128; b = (b - 128) * cf + 128; }
+        let l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        if (sat !== 1) { r = l + (r - l) * sat; g = l + (g - l) * sat; b = l + (b - l) * sat; }
+        if (temp) { r += temp; b -= temp; }
+        if (pb) { l = 0.2126 * r + 0.7152 * g + 0.0722 * b; r += (l - r) * pb; g += (l - g) * pb; b += (l - b) * pb; }
+        if (gi) {
+          l = cl(0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+          const seg = l * (stops.length - 1), k = Math.min(stops.length - 2, Math.floor(seg)), t = seg - k, A = stops[k], Bc = stops[k + 1];
+          r += (A[0] + (Bc[0] - A[0]) * t - r) * gi; g += (A[1] + (Bc[1] - A[1]) * t - g) * gi; b += (A[2] + (Bc[2] - A[2]) * t - b) * gi;
+        }
+        d[i] = cl(r); d[i + 1] = cl(g); d[i + 2] = cl(b);
+      }
+      return img;
+    },
+    /* desenha a imagem num canvas (lado maior até max) e aplica o filtro */
+    render(src, f, max) {
+      const w0 = src.naturalWidth || src.width, h0 = src.naturalHeight || src.height, k = Math.min(1, (max || 1600) / Math.max(w0, h0));
+      const cv = document.createElement('canvas'); cv.width = Math.round(w0 * k); cv.height = Math.round(h0 * k);
+      const ctx = cv.getContext('2d'); ctx.drawImage(src, 0, 0, cv.width, cv.height);
+      if (FX.has(f)) ctx.putImageData(FX.apply(ctx.getImageData(0, 0, cv.width, cv.height), f), 0, 0);
+      return cv;
+    },
+    /* filtro de um exemplo: ajuste do modo edição (overrides.filtros[key]) ou brand.js */
+    of(fig) { const k = fig.dataset.fxkey, o = ((window.__FXD || window.OVERRIDES || {}).filtros || {})[k]; if (o) return o; try { return JSON.parse(fig.dataset.fx || 'null'); } catch (e) { return null; } },
+    /* prévia do exemplo: guarda a original e mostra a tratada */
+    init(img) {
+      const fig = img.closest('[data-fxkey]'); if (!fig || img.dataset.fxBusy) return;
+      if (!img.dataset.fxOrig) img.dataset.fxOrig = img.getAttribute('src');
+      const f = FX.of(fig), seg = fig.querySelector('.im-fxbar');
+      if (seg) seg.hidden = !FX.has(f);
+      if (!FX.has(f)) { if (img.getAttribute('src') !== img.dataset.fxOrig) { img.dataset.fxBusy = 1; img.src = img.dataset.fxOrig; } return; }
+      const o = new Image(); o.onload = () => {
+        try { const url = FX.render(o, f, 1600).toDataURL('image/jpeg', 0.9); img.dataset.fxBusy = 1; img.dataset.fxOut = url; if (!fig.classList.contains('fx-off')) img.src = url; } catch (e) { /* imagem de outro domínio: sem prévia */ }
+      };
+      o.src = img.dataset.fxOrig;
+    },
+    loaded(img) { if (img.dataset.fxBusy) { delete img.dataset.fxBusy; return; } FX.init(img); },
+    refresh(fig) { const img = fig.querySelector('.im-pic img'); if (img) { delete img.dataset.fxBusy; FX.init(img); } },
+    /* ferramenta: o visitante sobe uma foto, vê com/sem tratamento e baixa */
+    tool(fig) {
+      const f = FX.of(fig), name = (fig.querySelector('.lbl') || {}).textContent || 'tratamento';
+      const box = document.createElement('div'); box.className = 'fx-tool';
+      box.innerHTML = `<div class="fx-card">
+        <button type="button" class="fx-x" aria-label="Fechar">✕</button>
+        <div class="lbl">Aplicar tratamento · ${name}</div>
+        <p class="hint" style="margin:6px 0 14px">Escolha uma foto (JPG, PNG ou WebP). O tratamento é aplicado no seu navegador: a foto não é enviada para nenhum servidor.</p>
+        <label class="fx-drop"><input type="file" accept="image/*" hidden><span>Clique para escolher ou arraste uma foto aqui</span></label>
+        <div class="fx-out" hidden>
+          <div class="seg fx-seg"><button type="button" class="on" data-v="on">Com tratamento</button><button type="button" data-v="off">Sem tratamento</button></div>
+          <img alt="prévia">
+          <div class="fx-btns"><button type="button" class="btn" data-dl="jpg">↓ Baixar JPG</button><button type="button" class="btn" data-dl="png">↓ Baixar PNG</button><button type="button" class="btn ghost" data-new>Outra foto</button></div>
+          <p class="hint fx-note">O resultado é muito próximo ao do Photoshop, mas não idêntico. Para arte final de impressão, aplique o tratamento no Photoshop.</p>
+        </div>
+        <p class="fx-err" hidden></p>
+      </div>`;
+      document.body.appendChild(box); document.body.style.overflow = 'hidden';
+      let src = null, file = null, prevOn = '', prevOff = '';
+      const out = box.querySelector('.fx-out'), pv = out.querySelector('img'), err = box.querySelector('.fx-err'), drop = box.querySelector('.fx-drop'), inp = drop.querySelector('input');
+      const close = () => { box.remove(); document.body.style.overflow = ''; };
+      const load = (fl) => {
+        if (!fl) return; file = fl; err.hidden = true;
+        const url = URL.createObjectURL(fl), im = new Image();
+        im.onload = () => { src = im; prevOff = FX.render(im, null, 1600).toDataURL('image/jpeg', 0.9); prevOn = FX.render(im, f, 1600).toDataURL('image/jpeg', 0.9); pv.src = prevOn; out.hidden = false; drop.hidden = true; box.querySelectorAll('.fx-seg button').forEach((b) => b.classList.toggle('on', b.dataset.v === 'on')); };
+        im.onerror = () => { err.textContent = 'Não consegui abrir essa imagem. Use JPG, PNG ou WebP (fotos HEIC do iPhone só abrem no Safari).'; err.hidden = false; };
+        im.src = url;
+      };
+      inp.addEventListener('change', () => load(inp.files[0]));
+      drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+      drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+      drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); load(e.dataTransfer.files[0]); });
+      box.addEventListener('click', (e) => {
+        if (e.target === box || e.target.closest('.fx-x')) return close();
+        const s = e.target.closest('.fx-seg button'); if (s) { box.querySelectorAll('.fx-seg button').forEach((b) => b.classList.toggle('on', b === s)); pv.src = s.dataset.v === 'on' ? prevOn : prevOff; }
+        if (e.target.closest('[data-new]')) { out.hidden = true; drop.hidden = false; inp.value = ''; }
+        const dl = e.target.closest('[data-dl]');
+        if (dl && src) {
+          dl.disabled = true; const t = dl.textContent; dl.textContent = 'Processando…';
+          setTimeout(() => {
+            const cv = FX.render(src, f, 6000), png = dl.dataset.dl === 'png';
+            cv.toBlob((bl) => {
+              const a = document.createElement('a'); a.href = URL.createObjectURL(bl);
+              a.download = String(file.name || 'foto').replace(/\.[^.]+$/, '') + '-tratada.' + (png ? 'png' : 'jpg');
+              document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+              dl.disabled = false; dl.textContent = t;
+            }, png ? 'image/png' : 'image/jpeg', 0.92);
+          }, 30);
+        }
+      });
+      document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); } });
+    },
+  };
+  T.fx = FX;
+  document.addEventListener('click', (e) => {
+    const sw = e.target.closest('.im-fxbar [data-fxv]');
+    if (sw) {
+      const fig = sw.closest('[data-fxkey]'), img = fig.querySelector('.im-pic img'), off = sw.dataset.fxv === 'off';
+      fig.classList.toggle('fx-off', off); sw.parentElement.querySelectorAll('[data-fxv]').forEach((b) => b.classList.toggle('on', b === sw));
+      if (img) { img.dataset.fxBusy = 1; img.src = off ? img.dataset.fxOrig : (img.dataset.fxOut || img.dataset.fxOrig); }
+    }
+    const tl = e.target.closest('[data-fx-tool]'); if (tl) FX.tool(tl.closest('[data-fxkey]'));
+  });
+
+
   /* ============================================================
      SUB-MARCAS · renderizador por nível do portfólio
      level: { n, eyebrow, title, desc, kind: 'mae' | 'endossada', rules: [{ title, text }], grid, items: [] }

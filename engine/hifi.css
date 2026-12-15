@@ -356,6 +356,20 @@ body.adm [data-zoom] img{ cursor:default; }
 .im-pic{ aspect-ratio:4 / 5; overflow:hidden; }
 .im-pic img{ width:100%; height:100%; object-fit:cover; display:block; border-radius:0 !important; }
 .im-cfg img{ display:block; max-width:100%; height:auto; border:1px solid var(--line); border-radius:8px; }
+.im-fxbar{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+.adm-fx{ display:flex; flex-direction:column; gap:6px; }
+.adm-fxrow{ display:grid !important; grid-template-columns:120px 1fr 44px; gap:10px; align-items:center; font-size:13px; }
+.adm-fxrow output{ text-align:right; font-variant-numeric:tabular-nums; }
+.fx-tool{ position:fixed; inset:0; z-index:9998; background:rgba(0,0,0,.75); display:flex; align-items:center; justify-content:center; padding:24px; }
+.fx-card{ position:relative; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:var(--radius); padding:24px; width:min(720px, 100%); max-height:calc(100vh - 48px); overflow:auto; }
+.fx-x{ position:absolute; top:12px; right:12px; background:none; border:0; color:var(--ink); font-size:18px; cursor:pointer; }
+.fx-drop{ display:flex; align-items:center; justify-content:center; min-height:180px; border:2px dashed var(--line-2, var(--line)); border-radius:12px; cursor:pointer; text-align:center; padding:20px; color:var(--ink-faint); }
+.fx-drop.over{ border-color:var(--accent); color:var(--ink); }
+.fx-out{ display:flex; flex-direction:column; gap:12px; }
+.fx-out img{ max-width:100%; max-height:55vh; object-fit:contain; align-self:center; border-radius:8px; }
+.fx-btns{ display:flex; flex-wrap:wrap; gap:8px; }
+.fx-note{ margin:0; font-size:12px; }
+.fx-err{ color:#D7372F; margin:10px 0 0; }
 .el-exs + .el-exs{ margin-top:36px; }
 .el-pic.sq{ aspect-ratio:1 / 1; }
 .el-pic img{ width:100%; height:100%; object-fit:contain; display:block; }

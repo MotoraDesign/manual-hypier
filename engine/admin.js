@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   const B = window.BRAND || {}, CFG = B.admin || {};
-  const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [], frames: {}, sort: {}, sigbg: {}, boxbg: {}, dd: {}, alignoff: {}, reduce: {}, fflayouts: null, ffcombos: null, ffmatrix: null, caps: {}, ap: {}, aphl: null }, window.OVERRIDES || {});
+  const PUB = Object.assign({ texts: {}, titles: {}, subs: {}, images: {}, removed: [], added: {}, dtrees: {}, positions: {}, colors: {}, modulesOff: [], frames: {}, sort: {}, sigbg: {}, boxbg: {}, dd: {}, alignoff: {}, reduce: {}, fflayouts: null, ffcombos: null, ffmatrix: null, caps: {}, ap: {}, aphl: null, filtros: {} }, window.OVERRIDES || {});
   const KEY = 'manual-admin:' + (B.name || 'marca');
   const TEXT_SEL = '.copytext, .lbl, .dd-t, .hint, .quote, .sb-txt, li, .lvl-title, .lvl-eyebrow, figcaption, .hc-tt, .hc-sb, .hero-line, .hero-intro, .dt-q, h2, h3, .chip, .part-tag, .sb-lbl, .am-lbl, .nt-row > span, .nt-group, .nt-head > span, .ap-fl, .ap-note, .lvl-name, .ff-num';
   const BLOCK_SEL = '.box, figure, .slogan-banner';
@@ -231,6 +231,12 @@
     document.querySelectorAll('[data-reduce-page]').forEach((pg) => T.__redPaint(pg, T.reduceState(D.reduce)));
     ffPaint();
     apPaint();
+    /* tratamento de fotos: botão de editar o filtro em cada exemplo (modo edição) */
+    window.__FXD = D;
+    if (isAdmin) document.querySelectorAll('#panels [data-fxkey]').forEach((fig) => {
+      if (!fig.querySelector('[data-fx-edit]')) fig.insertAdjacentHTML('beforeend', '<button type="button" class="btn adm-capbtn" data-fx-edit>Editar tratamento</button>');
+      T.fx.refresh(fig);
+    });
     /* legendas opcionais */
     document.querySelectorAll('#panels [data-cap]').forEach((c) => {
       const k = c.dataset.cap, t = D.caps && D.caps[k] !== undefined ? D.caps[k] : c.dataset.capDef || '';
@@ -478,7 +484,7 @@
       positions: Object.keys(Object.assign({}, d.positions, p.positions || {})).filter((k) => JSON.stringify(d.positions[k]) !== JSON.stringify((p.positions || {})[k])).length,
       sort: JSON.stringify(d.sort || {}) === JSON.stringify(p.sort || {}) ? 0 : Object.keys(Object.assign({}, d.sort, p.sort || {})).filter((k) => JSON.stringify(d.sort[k]) !== JSON.stringify((p.sort || {})[k])).length,
       reduce: JSON.stringify(d.reduce || {}) === JSON.stringify(p.reduce || {}) ? 0 : 1,
-      caps: JSON.stringify(d.caps || {}) === JSON.stringify(p.caps || {}) ? 0 : 1,
+      caps: JSON.stringify(d.caps || {}) === JSON.stringify(p.caps || {}) && JSON.stringify(d.filtros || {}) === JSON.stringify(p.filtros || {}) ? 0 : 1,
       ap: JSON.stringify(d.ap || {}) === JSON.stringify(p.ap || {}) && JSON.stringify(d.aphl || null) === JSON.stringify(p.aphl || null) ? 0 : 1,
       fflayouts: JSON.stringify(d.fflayouts || null) === JSON.stringify(p.fflayouts || null) && JSON.stringify(d.ffcombos || null) === JSON.stringify(p.ffcombos || null) && JSON.stringify(d.ffmatrix || null) === JSON.stringify(p.ffmatrix || null) ? 0 : 1,
       dd: Object.keys(Object.assign({}, d.dd, p.dd || {})).filter((k) => d.dd[k] !== (p.dd || {})[k]).length,
@@ -845,6 +851,7 @@
     }
     const ape = e.target.closest('[data-ap-edit]'); if (ape) apGroupEditor(ape.dataset.apEdit);
     const aph = e.target.closest('[data-aphl-edit]'); if (aph) apHLEditor(+aph.dataset.aphlEdit);
+    const fxe = e.target.closest('[data-fx-edit]'); if (fxe) fxEditor(fxe.closest('[data-fxkey]'));
     const cb = e.target.closest('[data-cap-edit]');
     if (cb) {
       const k = cb.dataset.capEdit, c = cb.previousElementSibling, cur = (D.caps && D.caps[k] !== undefined ? D.caps[k] : (c && c.dataset.capDef) || '');
@@ -856,6 +863,39 @@
     const mx = e.target.closest('[data-ffm-edit]'); if (mx) ffMatrixEditor(mx.dataset.ffmEdit);
     const r = e.target.closest('[data-ff-del]'); if (r) { const [k, i] = r.dataset.ffDel.split('|'); uiConfirm('Remover esta amostra?').then((ok) => { if (ok) ffSet(k, (l) => { l.splice(+i, 1); return l; }); }); }
   });
+  /* Uso de imagens: filtro do tratamento (D.filtros[chave]) com prévia ao vivo na foto do exemplo */
+  function fxEditor(fig) {
+    const key = fig.dataset.fxkey, img = fig.querySelector('.im-pic img'), FX = T.fx, pal = T.ffPalette();
+    const cur = Object.assign({ brilho: 0, contraste: 0, saturacao: 0, temperatura: 0, pb: 0, gradiente: null, intensidade: 100 }, JSON.parse(JSON.stringify(FX.of(fig) || {})));
+    const csel = (i, h) => `<select data-g="${i}">${pal.map((c) => `<option value="${c.hex}"${String(h).toUpperCase() === c.hex.toUpperCase() ? ' selected' : ''}>${esc(c.name)} · ${c.hex}</option>`).join('')}</select>`;
+    const m = modal(`<h3>Editar tratamento</h3>
+      <p class="hint">A foto do exemplo deve ser a original, sem tratamento. Os ajustes aparecem na hora na foto da página.</p>
+      <div class="adm-fx">${FX.keys.map(([k, lb, mn, mx]) => `<label class="adm-fxrow"><span>${lb}</span><input type="range" min="${mn}" max="${mx}" value="${cur[k] || 0}" data-k="${k}"><output>${cur[k] || 0}</output></label>`).join('')}</div>
+      <label class="adm-fxrow" style="margin-top:12px"><span>Gradient map</span><input type="checkbox" data-gon${cur.gradiente ? ' checked' : ''}><output></output></label>
+      <div data-gbox${cur.gradiente ? '' : ' hidden'}>
+        <div class="adm-fxg" data-gsel></div>
+        <div class="adm-row" style="justify-content:flex-start"><button type="button" data-g3>+ 3ª cor</button></div>
+        <label class="adm-fxrow"><span>Intensidade</span><input type="range" min="0" max="100" value="${cur.intensidade}" data-k="intensidade"><output>${cur.intensidade}</output></label>
+      </div>
+      <div class="adm-row"><button type="button" data-reset style="margin-right:auto">Sem tratamento</button><button type="button" data-close>Cancelar</button><button type="button" class="pri" data-save>Salvar</button></div>`);
+    const gbox = m.querySelector('[data-gbox]'), gsel = m.querySelector('[data-gsel]');
+    const drawG = () => { const g = cur.gradiente || []; gsel.innerHTML = g.map((h, i) => `<div class="adm-ffrow adm-ffrow2"><i style="background:${h}"></i><span>${i === 0 ? 'Sombras' : i === g.length - 1 ? 'Luzes' : 'Meios-tons'}</span>${csel(i, h)}</div>`).join(''); m.querySelector('[data-g3]').hidden = g.length >= 3; };
+    let t = 0; const preview = () => { clearTimeout(t); t = setTimeout(() => {
+      if (!img || !img.dataset.fxOrig) return; const o = new Image();
+      o.onload = () => { try { img.dataset.fxBusy = 1; img.src = FX.render(o, cur, 1000).toDataURL('image/jpeg', 0.85); } catch (e) {} };
+      o.src = img.dataset.fxOrig; }, 120); };
+    m.addEventListener('input', (e) => { const k = e.target.dataset.k; if (k) { cur[k] = +e.target.value; e.target.nextElementSibling.value = e.target.value; preview(); } });
+    m.addEventListener('change', (e) => {
+      if (e.target.matches('[data-gon]')) { cur.gradiente = e.target.checked ? [pal[0] ? pal[0].hex : '#000000', (pal[pal.length - 1] || {}).hex || '#FFFFFF'] : null; gbox.hidden = !e.target.checked; drawG(); preview(); }
+      if (e.target.dataset.g !== undefined) { cur.gradiente[+e.target.dataset.g] = e.target.value; drawG(); preview(); }
+    });
+    m.querySelector('[data-g3]').addEventListener('click', () => { const g = cur.gradiente; g.splice(1, 0, (pal[1] || pal[0] || { hex: '#888888' }).hex); drawG(); preview(); });
+    const done = (val) => { commit((d) => { d.filtros = Object.assign({}, d.filtros, { [key]: val }); }); window.__FXD = D; T.fx.refresh(fig); m.remove(); };
+    m.querySelector('[data-save]').addEventListener('click', () => done(cur));
+    m.querySelector('[data-reset]').addEventListener('click', () => done({ brilho: 0, contraste: 0, saturacao: 0, temperatura: 0, pb: 0, gradiente: null, intensidade: 100 }));
+    m.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => T.fx.refresh(fig)));
+    drawG();
+  }
   /* Aplicação da marca: estado de cada combinação de um grupo */
   function apGroupEditor(kind) {
     const g = document.querySelector(`[data-ap-group="${kind}"]`), pal = T.ffPalette();
@@ -1125,7 +1165,7 @@
     if (a === 'review') {
       const c = changes();
       const m = modal(`<h3>Revisar alterações</h3>
-        <ul class="adm-sum"><li>Textos alterados: <b>${c.texts}</b></li><li>Imagens trocadas: <b>${c.images}</b></li><li>Imagens reenquadradas: <b>${c.frames}</b></li><li>Imagens reordenadas: <b>${c.sort}</b></li><li>Fundos de assinatura alterados: <b>${c.sigbg}</b></li><li>Fundos de quadro alterados: <b>${c.boxbg}</b></li><li>Certo/errado alternados: <b>${c.dd}</b></li><li>Logos ajustados no alinhamento: <b>${c.alignoff}</b></li><li>Redução alterada: <b>${c.reduce ? 'sim' : 'não'}</b></li><li>Aplicação da marca alterada: <b>${c.ap ? 'sim' : 'não'}</b></li><li>Legendas alteradas: <b>${c.caps ? 'sim' : 'não'}</b></li><li>Amostras de figura e fundo alteradas: <b>${c.fflayouts ? 'sim' : 'não'}</b></li><li>Itens removidos ou restaurados: <b>${c.removed}</b></li><li>Blocos adicionados: <b>${c.added}</b></li><li>Árvores de decisão alteradas: <b>${c.trees}</b></li><li>Pontos da matriz movidos: <b>${c.positions}</b></li><li>Cores alteradas: <b>${c.colors}</b></li><li>Módulos do projeto alterados: <b>${c.modules ? 'sim' : 'não'}</b></li></ul>
+        <ul class="adm-sum"><li>Textos alterados: <b>${c.texts}</b></li><li>Imagens trocadas: <b>${c.images}</b></li><li>Imagens reenquadradas: <b>${c.frames}</b></li><li>Imagens reordenadas: <b>${c.sort}</b></li><li>Fundos de assinatura alterados: <b>${c.sigbg}</b></li><li>Fundos de quadro alterados: <b>${c.boxbg}</b></li><li>Certo/errado alternados: <b>${c.dd}</b></li><li>Logos ajustados no alinhamento: <b>${c.alignoff}</b></li><li>Redução alterada: <b>${c.reduce ? 'sim' : 'não'}</b></li><li>Aplicação da marca alterada: <b>${c.ap ? 'sim' : 'não'}</b></li><li>Legendas ou tratamentos de foto alterados: <b>${c.caps ? 'sim' : 'não'}</b></li><li>Amostras de figura e fundo alteradas: <b>${c.fflayouts ? 'sim' : 'não'}</b></li><li>Itens removidos ou restaurados: <b>${c.removed}</b></li><li>Blocos adicionados: <b>${c.added}</b></li><li>Árvores de decisão alteradas: <b>${c.trees}</b></li><li>Pontos da matriz movidos: <b>${c.positions}</b></li><li>Cores alteradas: <b>${c.colors}</b></li><li>Módulos do projeto alterados: <b>${c.modules ? 'sim' : 'não'}</b></li></ul>
         <p class="hint">Publicar grava as alterações no repositório${store.gh.repo ? ` <b>${esc(store.gh.repo)}</b>` : ''} e elas ficam visíveis para todos.</p>
         <div class="adm-row"><button type="button" data-close>Continuar editando</button><button type="button" class="pri" data-pub>Publicar</button></div>`);
       m.querySelector('[data-pub]').addEventListener('click', (ev) => publish(ev.target));

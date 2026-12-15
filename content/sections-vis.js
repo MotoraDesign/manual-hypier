@@ -344,14 +344,16 @@
       crumb: 'Layouts', title: 'Uso de imagens',
       sub: 'Tratamento das fotos nas peças: filtros, cores e como configurá-los.',
       render: () => {
-        /* brand.js → imagens: { texto, itens: [{ titulo, desc, src?, config? }] }. config: print da tela de configuração (Photoshop: saturação, gradient map...);
+        /* brand.js → imagens: { texto, itens: [{ titulo, desc, src?, config?, filtro? }] }. filtro: tratamento aplicado pelo site (ver T.fx em wf-lib.js);
+           o visitante vê com/sem e aplica numa foto dele. A foto do exemplo deve ser a ORIGINAL, sem tratamento. config: print da tela de configuração (Photoshop: saturação, gradient map...);
            true = assets/fotos/tratamento/tratamento-NN-config.png, ou o caminho do arquivo. Sem config, não aparece. Fotos 4:5 (1200 × 1500) em assets/fotos/tratamento/tratamento-01.jpg...
            src opcional aponta para outra foto do manual (ex.: as de Direção de imagem). Lista vazia oculta os exemplos. */
         const I = B.imagens || {}, list = I.itens || [];
         const n2 = (i) => String(i + 1).padStart(2, '0');
-        const card = (it, i) => { const src = it.src || `assets/fotos/tratamento/tratamento-${n2(i)}.jpg`; return `<figure class="flow el-card" style="margin:0">
+        const card = (it, i) => { const src = it.src || `assets/fotos/tratamento/tratamento-${n2(i)}.jpg`; return `<figure class="flow el-card" style="margin:0" data-fxkey="tratamento-${n2(i)}" data-fx='${JSON.stringify(it.filtro || null).replace(/'/g, '&#39;')}'>
           ${it.titulo ? `<div class="lbl" style="margin:0">${it.titulo}</div>` : ''}
-          <div class="im-pic"><img src="${src}" alt="${it.titulo || 'foto de exemplo'}" data-ph="foto de exemplo · tratamento-${n2(i)}.jpg · 1200 × 1500 (4:5)" onerror="T.__missing(this, 320)"></div>
+          <div class="im-pic"><img src="${src}" alt="${it.titulo || 'foto de exemplo'}" data-ph="foto de exemplo · tratamento-${n2(i)}.jpg · 1200 × 1500 (4:5)" onload="T.fx.loaded(this)" onerror="T.__missing(this, 320)"></div>
+          <div class="im-fxbar"${T.fx && T.fx.has(it.filtro) ? '' : ' hidden'} data-noedit><div class="seg"><button type="button" class="on" data-fxv="on">Com tratamento</button><button type="button" data-fxv="off">Sem</button></div><button type="button" class="btn" data-fx-tool>Aplicar em uma foto</button></div>
           ${T.cap(`imagens|tratamento-${n2(i)}`, it.desc || '')}
           ${it.config ? `<div class="im-cfg"><div class="lbl" style="margin:0 0 8px">Configuração</div><img src="${it.config === true ? `assets/fotos/tratamento/tratamento-${n2(i)}-config.png` : it.config}" alt="configuração do tratamento" data-ph="print da configuração · tratamento-${n2(i)}-config.png" onerror="T.__missing(this, 200)"></div>` : ''}
         </figure>`; };

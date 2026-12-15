@@ -7,3 +7,7 @@ PRINT DA CONFIGURAÇÃO (opcional): tratamento-01-config.png, print da tela do P
 curvas...). Ative no item com config: true. Qualquer tamanho; o manual mostra inteiro, abaixo da foto.
 Se a marca não tem tratamento específico, os itens podem apontar para outras fotos do manual (campo src).
 No arquivo de placeholders (Figma/Illustrator): pranchetas "tratamento-01", "tratamento-02"...
+
+FILTRO NO SITE (opcional): no modo edição → Editar tratamento, a diretora ajusta brilho, contraste, saturação,
+temperatura, preto e branco e gradient map. O visitante vê a foto com/sem tratamento e pode aplicar numa foto dele
+e baixar (tudo no navegador). Nesse caso, a foto tratamento-NN.jpg deve ser a ORIGINAL, sem o tratamento.
