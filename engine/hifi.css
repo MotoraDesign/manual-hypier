@@ -700,3 +700,7 @@ body.adm .dd .hd .badge{ cursor:pointer; }
 .dl-fspec{ width:100%; height:64px; -webkit-mask-position:center; mask-position:center; }
 .dl-ttl{ font-family:var(--font-display); font-weight:800; font-size:18px; color:var(--primary); }
 .dl-btns{ display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; }
+.dl-prev.dl-el{ padding:12px; }
+.dl-prev.dl-el img{ width:100%; height:100%; object-fit:contain; border-radius:0; display:block; }
+.dl-prev.dl-logo img{ max-width:86%; max-height:72%; object-fit:contain; display:block; border-radius:0; }
+.dl-prev.dl-el{ height:180px; padding:0; background:#000; }

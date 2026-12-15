@@ -216,6 +216,8 @@ A página Exemplos se monta sozinha: reúne, por formato e com botão de baixar,
 
 `templates-svg.zip`: um único arquivo com todos os templates editáveis em SVG, baixado em Recursos → Downloads. Caminho em `brand.js → downloads.templates`. Sem essa linha, o bloco some.
 
+**Elementos gráficos em Downloads** · `assets/elementos/`: um .zip por elemento e formato (`<id>-svg.zip`, `<id>-png.zip`, `<id>-eps.zip`), com todas as peças e cores, sem fundo. O id vem de `brand.js → elementos.itens[].pacote`. Elemento sem pacote baixa só o SVG da página Elementos.
+
 ---
 
 ## 6. Sub-marcas · `assets/submarcas/` (só se existirem)

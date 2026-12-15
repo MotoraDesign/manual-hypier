@@ -169,6 +169,7 @@ window.BRAND = {
     itens: [
       {
         nome: 'Formas',
+        pacote: 'formas',
         corretos: { texto: 'As formas podem ser aplicadas das seguintes maneiras:', itens: [
           'Sangradas em relação ao fundo e em escala bem maior que o mascote, caso apareçam simultaneamente.',
           'Inteiras na composição, como fundo para textos, observando sempre o contraste entre os elementos.',
@@ -182,6 +183,7 @@ window.BRAND = {
       },
       {
         nome: 'Selo',
+        pacote: 'selo',
         corretos: { texto: 'Os selos podem ser aplicados das seguintes maneiras:', itens: [
           'Em layouts com poucos elementos, agregado à composição dos títulos.',
           'Em layouts com o mascote, sem outros títulos.',
@@ -195,6 +197,7 @@ window.BRAND = {
       },
       {
         nome: 'Mascote com pernas',
+        pacote: 'mascote-pernas',
         uso: 'Os mascotes apresentam duas variações: com pernas e sem pernas.',
         corretos: { texto: 'Os mascotes com pernas devem ser aplicados seguindo os exemplos abaixo:', itens: [
           'Eles devem sempre estar com os pés em algum plano (recurso gráfico ou borda do layout).',
@@ -209,6 +212,7 @@ window.BRAND = {
       },
       {
         nome: 'Mascote sem pernas',
+        pacote: 'mascote',
         uso: 'Os mascotes apresentam duas variações: com pernas e sem pernas.',
         corretos: { texto: 'Os mascotes sem pernas devem ser aplicados seguindo os exemplos abaixo:', itens: [
           'Acompanhando o título.',

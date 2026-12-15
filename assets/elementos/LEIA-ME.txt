@@ -1,0 +1,7 @@
+Elementos gráficos para download (Recursos → Downloads → Elementos gráficos).
+
+Um .zip por elemento e formato, com todas as peças e cores:
+  <id>-svg.zip   <id>-png.zip   <id>-eps.zip
+O id vem de brand.js → elementos.itens[].pacote (ex.: pacote: 'formas' → formas-svg.zip).
+Dentro do zip: <id>-01-positivo.svg, <id>-01-negativo.svg, <id>-01-<cor>.svg ... (SVG e PNG sem fundo).
+Formatos dos botões: brand.js → downloads.elementoFormatos (padrão svg, png, eps). A prévia é o elemento-NN.svg da página Elementos.

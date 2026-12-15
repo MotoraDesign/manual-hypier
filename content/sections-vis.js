@@ -465,11 +465,11 @@
             ${T.lbl('Assinaturas')}
             <button class="btn accent" type="button" data-sig-zip>↓ Baixar tudo · ZIP</button>
           </div>
-          ${T.hint('Cada pacote reúne todas as versões de cor da assinatura (principal, positiva, negativa e demais cores) no formato escolhido. Em “Baixar tudo”, todas as assinaturas e cores em um único arquivo.')}
-          <div class="grid cols-2">${(B.signatures || []).map((sg) => `<div class="box flow" style="padding:16px; display:flex; flex-direction:column; gap:12px">
-            <div style="height:140px; border-radius:12px; background:#fff; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; padding:20px"><img src="${B.signaturesDir}/${sg.id}-principal.svg" alt="${sg.label}" style="max-width:100%; max-height:100%; object-fit:contain; display:block" onload="T.__dlBg(this)" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'hint',textContent:this.getAttribute('src')}))"></div>
-            <div style="font-family:var(--font-display); font-weight:800; font-size:18px; color:var(--primary)">${sg.label}</div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto">${FMT.map((f) => `<a class="btn accent" href="${pk}/${sg.id}-${f}.zip" download>↓ ${f.toUpperCase()}</a>`).join('')}</div>
+          ${T.hint('Cada botão baixa um .zip com todas as cores da assinatura no formato escolhido. Em “Baixar tudo”, todas as assinaturas e cores num único arquivo.')}
+          <div class="grid cols-2">${(B.signatures || []).map((sg) => `<div class="box flow dl-card">
+            <div class="dl-prev dl-logo"><img src="${B.signaturesDir}/${sg.id}-principal.svg" alt="${sg.label}" onload="T.__dlBg(this)" onerror="this.remove()"></div>
+            <div class="dl-ttl">${sg.label}</div>
+            <div class="dl-btns">${FMT.map((f) => `<a class="btn accent" href="${pk}/${sg.id}-${f}.zip" download>↓ ${f.toUpperCase()}</a>`).join('')}</div>
           </div>`).join('')}</div>
         </div>`;
         /* tipografia: uma prévia por fonte (espécime em imagem quando a licença não permite web) + baixar ou link da plataforma */
@@ -488,7 +488,23 @@
             <div>${T.lbl('Templates')}${T.hint(TP.desc || 'Peças-modelo editáveis em SVG, num único arquivo .zip.')}</div>
             ${TP.arquivo ? `<a class="btn accent" href="${TP.arquivo}"${/^https?:/.test(TP.arquivo) ? ' target="_blank" rel="noopener"' : ' download'}>↓ Baixar templates · ZIP</a>` : '<a class="btn accent" aria-disabled="true" title="Falta o arquivo .zip em brand.js">↓ Baixar templates · ZIP</a>'}
           </div>`) : '';
-        return `<div class="flow">${sigs}${blkFonts}${blkTpl}</div>`;
+        /* elementos gráficos: prévia (elemento-NN.svg da página Elementos) + um .zip por formato com todas as peças e cores.
+           brand.js → elementos.itens[].pacote = 'id' → assets/elementos/<id>-svg.zip, <id>-png.zip, <id>-eps.zip. Sem pacote: o SVG da página Elementos */
+        const EL = (B.elementos || {}).itens || [], gd = 'assets/diagramas/grafismos', ed = 'assets/elementos', EF = (B.downloads || {}).elementoFormatos || ['svg', 'png', 'eps'];
+        const elCard = (g, i) => {
+          const f = `${gd}/elemento-${String(i + 1).padStart(2, '0')}.svg`, P = typeof g.pacote === 'object' && g.pacote ? g.pacote.id : g.pacote;
+          return `<div class="box flow dl-card">
+              <div class="dl-prev dl-el"><img src="${f}" alt="${g.nome || ''}" onerror="this.remove()"></div>
+              <div class="dl-ttl">${g.nome || `Elemento ${i + 1}`}</div>
+              <div class="dl-btns">${P ? EF.map((x) => `<a class="btn accent" href="${ed}/${P}-${x}.zip" download>↓ ${x.toUpperCase()}</a>`).join('') : `<a class="btn accent" href="${f}" download>↓ SVG</a>`}</div>
+            </div>`;
+        };
+        const blkEl = EL.length ? T.opt('dl-elementos', 'Downloads · Elementos gráficos', `<div class="box flow">
+            ${T.lbl('Elementos gráficos')}
+            ${T.hint('Cada botão baixa um .zip com todas as peças e cores do elemento no formato escolhido.')}
+            <div class="grid cols-3">${EL.map(elCard).join('')}</div>
+          </div>`) : '';
+        return `<div class="flow">${sigs}${blkFonts}${blkEl}${blkTpl}</div>`;
       },
     },
   ];

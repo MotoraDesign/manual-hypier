@@ -303,7 +303,7 @@
       return `<div class="gs">${side(50, [40, 30, 20, 10], 'positivo', 'Em fundos com 50% de preto ou menos, a marca pode ser aplicada em sua versão positiva.')}${side(100, [90, 80, 70, 60], 'negativo', 'Em fundos com 60% de preto ou mais, a marca pode ser aplicada em sua versão negativa.')}</div>`;
     },
     /* Downloads: prévia da assinatura num fundo que contraste com ela (logo claro → fundo escuro) */
-    __dlBg(img) { T.__apFileColors(img.getAttribute('src')).then((cols) => { if (!cols) return; const max = Math.max(...cols.map((c) => T.contrast('#FFFFFF', c))); if (max < 1.5) img.parentElement.style.background = '#111111'; }); },
+    __dlBg(img) { T.__apFileColors(img.getAttribute('src')).then((cols) => { if (!cols) return; const max = Math.max(...cols.map((c) => T.contrast('#FFFFFF', c))); img.parentElement.style.background = max < 1.5 ? '#111111' : '#FFFFFF'; }); },
     /* cores usadas num SVG (para o contraste automático) */
     __apColors: {},
     __apFileColors(src) {
