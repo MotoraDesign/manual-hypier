@@ -110,10 +110,35 @@
   if (L.favicon) { const fi = document.createElement('link'); fi.rel = 'icon'; fi.href = L.favicon; document.head.appendChild(fi); }
   const sideLogo = $('sideLogo'), sideName = $('sideName');
   if (L.sidebar) { sideLogo.src = L.sidebar; sideLogo.alt = `${B.name} — início`; sideName.remove(); }
+  /* logo do menu sem contraste com o fundo (ex.: preto em manual escuro) → troca pela versão negativa/positiva, se houver */
+  if (L.sidebar && window.T.__apFileColors) window.T.__apFileColors(L.sidebar).then((cols) => {
+    const pap = (B.ui || {}).paper || '#FFFFFF'; if (!cols || Math.max(...cols.map((c) => window.T.contrast(pap, c))) >= 1.5) return;
+    const alt = window.T.contrast(pap, '#FFFFFF') > window.T.contrast(pap, '#000000') ? L.negativo : (L.positivo || L.principal);
+    if (alt && alt !== L.sidebar) sideLogo.src = alt;
+  });
   else { sideLogo.remove(); sideName.textContent = B.name || ''; }
   const crumbSym = $('crumbSymbol');
   if (L.simbolo) crumbSym.src = L.simbolo; else crumbSym.remove();
-  $('sideFoot').innerHTML = (B.sidebarFoot || []).join('<br>');
+  /* rodapé do menu: linhas de brand.sidebarFoot + logo da agência (agency.logo; branco em fundo escuro, preto em fundo claro) */
+  {
+    const AG = B.agency || {}, LG = AG.logo || {}, pap = (B.ui || {}).paper || '#FFFFFF';
+    const dk = window.T.contrast(pap, '#FFFFFF') > window.T.contrast(pap, '#000000'), lsrc = dk ? (LG.branco || LG.preto) : (LG.preto || LG.branco);
+    const lines = (B.sidebarFoot || []).filter((l) => !/\[preencher\][^<]*ag[eê]ncia/i.test(l));
+    $('sideFoot').innerHTML = lines.join('<br>') + (lsrc ? `<img class="side-ag" src="${lsrc}" alt="${AG.name || ''}" onerror="this.remove()">` : (AG.name ? `${lines.length ? '<br>' : ''}${AG.name}` : ''));
+  }
+  /* menu: recolhível no desktop (lembra a escolha) e hambúrguer no celular */
+  {
+    const side = document.querySelector('.sidebar'), mob = () => window.matchMedia('(max-width:860px)').matches;
+    try { if (localStorage.getItem('manual:side') === 'off') document.body.classList.add('side-collapsed'); } catch (e) {}
+    const setMob = (on) => { side.classList.toggle('open', on); document.body.classList.toggle('nav-lock', on); $('navToggle').setAttribute('aria-expanded', on); };
+    $('navToggle').addEventListener('click', () => {
+      if (mob()) return setMob(!side.classList.contains('open'));
+      document.body.classList.add('side-collapsed'); try { localStorage.setItem('manual:side', 'off'); } catch (e) {}
+    });
+    $('navOpen').addEventListener('click', () => { document.body.classList.remove('side-collapsed'); try { localStorage.setItem('manual:side', 'on'); } catch (e) {} });
+    document.addEventListener('manual:page', () => { if (mob()) setMob(false); });
+    window.addEventListener('resize', () => { if (!mob()) setMob(false); });
+  }
 
   /* ---------- 2. seções ---------- */
   const SECTIONS = [
@@ -159,8 +184,10 @@
       b.classList.toggle('off', off);
       if (off) { b.dataset.tip = OFF_TIP; b.setAttribute('aria-disabled', 'true'); } else { delete b.dataset.tip; b.removeAttribute('aria-disabled'); }
     });
+    /* numeração do menu: na visão pública conta só as seções ativas (as desligadas somem do menu) */
+    { let k = 0; const adm = document.body.classList.contains('adm'); document.querySelectorAll('.nav button[data-id]').forEach((b) => { const ix = b.querySelector('.idx'); if (!ix || b.dataset.id === 'capa' || b.dataset.fixidx) return; if (!ix.dataset.orig) ix.dataset.orig = ix.textContent; if (adm) { ix.textContent = ix.dataset.orig; return; } if (!OFF.has(b.dataset.id)) ix.textContent = String(++k).padStart(2, '0'); }); }
     const allOff = (list) => list.length && list.every((s) => OFF.has(s.id));
-    document.querySelectorAll('.nav-label[data-group]').forEach((g) => g.classList.toggle('off', allOff(SECTIONS.filter((s) => s.group === g.dataset.group))));
+    document.querySelectorAll('.nav-label[data-group]').forEach((g) => { const o = allOff(SECTIONS.filter((s) => s.group === g.dataset.group)); g.classList.toggle('off', o); if (o) g.dataset.tip = OFF_TIP; else delete g.dataset.tip; });
     document.querySelectorAll('.part-header[data-part]').forEach((h) => h.classList.toggle('off', allOff(SECTIONS.filter((s) => s.part === h.dataset.part))));
     document.querySelectorAll('.hero-card[data-home]').forEach((c) => {
       const base = SECTIONS.find((s) => s.id === c.dataset.home);
@@ -198,7 +225,7 @@
       }
       const idx = s.idx || (s.id === 'capa' ? '—' : String(++n).padStart(2, '0'));
       const b = document.createElement('button');
-      b.type = 'button'; b.dataset.id = s.id;
+      b.type = 'button'; b.dataset.id = s.id; if (s.idx) b.dataset.fixidx = 1;
       b.innerHTML = `<span class="idx">${idx}</span><span class="txt">${s.label}</span>`;
       b.addEventListener('click', () => { if (isOff(s.id)) return; go(s.id); });
       nav.appendChild(b);

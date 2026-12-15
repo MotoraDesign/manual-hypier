@@ -16,7 +16,7 @@ window.BRAND = {
   updatedAt: '',                        // opcional 'AAAA-MM-DD': fixa a data de "Última atualização". Vazio = automática.
   boldNameInText: true,                 // nome da marca em negrito no texto corrido
   meta: ['[preencher] Agência', 'Brandbook · mês/ano', 'Expressão visual · mês/ano'],
-  sidebarFoot: ['Brandbook + Expressão visual', '[preencher] Agência'],
+  sidebarFoot: ['Brandbook + Expressão visual'],   // linhas do rodapé do menu; o logo da agência (agency.logo) entra embaixo
 
   /* ---- cores da interface do manual ---- */
   ui: {

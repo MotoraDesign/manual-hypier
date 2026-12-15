@@ -708,3 +708,27 @@ body.adm .dd .hd .badge{ cursor:pointer; }
 .cr-box .cr-logo{ display:block; height:44px; width:auto; max-width:240px; border-radius:0; margin-bottom:8px; }
 .cr-logo-link{ display:inline-block; align-self:flex-start; }
 .cr-box .cr-upd{ margin:16px 0 0; }
+/* menu: módulos fora do projeto mostram só o título do grupo (itens somem); no modo edição tudo aparece */
+body:not(.adm) .nav button.off{ display:none; }
+.side-ag{ display:block; height:18px; width:auto; margin-top:10px; border-radius:0; }
+/* menu recolhível (desktop) e hambúrguer (celular) */
+.brand{ position:relative; padding-right:40px; }
+.nav-toggle, .nav-open{ width:34px; height:34px; border:1px solid var(--line); border-radius:9px; background:var(--paper); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:0; }
+.nav-toggle span, .nav-open span{ display:block; width:16px; height:2px; border-radius:2px; background:var(--ink-soft); transition:transform .2s, opacity .2s; }
+.nav-toggle{ position:absolute; top:0; right:0; }
+.nav-toggle:hover, .nav-open:hover{ border-color:var(--ink-soft); }
+.nav-open{ display:none; position:fixed; top:18px; left:18px; z-index:50; }
+body.side-collapsed .sidebar{ display:none; }
+body.side-collapsed .nav-open{ display:flex; }
+@media (max-width:860px){
+  body.side-collapsed .sidebar{ display:flex; }
+  body.side-collapsed .nav-open, .nav-open{ display:none !important; }
+  .sidebar{ position:sticky; top:0; z-index:60; padding:14px 18px; gap:14px; }
+  .sidebar:not(.open) .search, .sidebar:not(.open) .nav, .sidebar:not(.open) .side-foot{ display:none; }
+  .sidebar.open{ position:fixed; inset:0; height:100vh; height:100dvh; overflow:auto; }
+  .sidebar.open .nav{ max-height:none; overflow:visible; }
+  .sidebar.open .nav-toggle span:nth-child(1){ transform:translateY(6px) rotate(45deg); }
+  .sidebar.open .nav-toggle span:nth-child(2){ opacity:0; }
+  .sidebar.open .nav-toggle span:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
+  body.nav-lock{ overflow:hidden; }
+}

@@ -401,6 +401,7 @@
      A PARTIR DAQUI: só no modo edição
      ============================================================ */
   document.body.classList.add('adm');
+  if (window.MODULES) window.MODULES.set(D.modulesOff); /* refaz o menu com a visão completa (numeração original) */
   /* fundo do quadro de cada versão de cor das assinaturas (só a prévia; o download continua sendo o SVG transparente) */
   (function sigBg() {
     const hex6 = (c) => { const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c || ''); return m ? '#' + [m[1], m[2], m[3]].map((x) => (+x).toString(16).padStart(2, '0')).join('') : (/^#[0-9a-f]{6}$/i.test(c) ? c : '#ffffff'); };
