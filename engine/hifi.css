@@ -704,3 +704,7 @@ body.adm .dd .hd .badge{ cursor:pointer; }
 .dl-prev.dl-el img{ width:100%; height:100%; object-fit:contain; border-radius:0; display:block; }
 .dl-prev.dl-logo img{ max-width:86%; max-height:72%; object-fit:contain; display:block; border-radius:0; }
 .dl-prev.dl-el{ height:180px; padding:0; background:#000; }
+/* Créditos: logo da agência e respiro antes da data */
+.cr-box .cr-logo{ display:block; height:44px; width:auto; max-width:240px; border-radius:0; margin-bottom:8px; }
+.cr-logo-link{ display:inline-block; align-self:flex-start; }
+.cr-box .cr-upd{ margin:16px 0 0; }

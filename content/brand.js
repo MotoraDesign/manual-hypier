@@ -352,6 +352,8 @@ window.BRAND = {
   /* ---- créditos ---- */
   agency: {
     name: 'Motora',
+    /* logo da agência nos Créditos: branco para manual de fundo escuro, preto para fundo claro. White label: troque os arquivos ou apague a linha */
+    logo: { branco: 'assets/agencia/logo-branco.svg', preto: 'assets/agencia/logo-preto.svg' },
     email: 'contato@motoradesign.com',
     date: 'Novembro/2026',
     contacts: ['contato@motoradesign.com', 'www.motoradesign.com', 'São Paulo - SP'],
