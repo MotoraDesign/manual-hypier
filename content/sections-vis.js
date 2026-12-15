@@ -31,8 +31,7 @@
     'elementos-editoriais': { what: 'Os grafismos e elementos de apoio do sistema visual.', why: 'Enriquecer as peças com elementos próprios da identidade, de forma consistente.' },
     tipografia: { what: 'As famílias tipográficas oficiais e o papel de cada uma.', why: 'Manter a hierarquia e a voz visual da marca em todos os textos.' },
     imagens: { what: 'O tratamento gráfico aplicado às fotografias.', why: 'Garantir que as imagens tenham uma linguagem visual única e reconhecível.' },
-    'aplicacao-layout': { what: 'As proporções entre marca, símbolo e texto nas composições.', why: 'Orientar a montagem de peças mantendo o equilíbrio visual.' },
-    'grid-layout': { what: 'Como organizar as guias e margens na construção dos layouts.', why: 'Manter a consistência e a organização entre os layouts da marca.' },
+    'grid-layout': { what: 'Como organizar as guias e margens na construção dos layouts, com exemplos de aplicação e as proporções entre marca, símbolo e texto.', why: 'Manter a consistência, a organização e o equilíbrio visual entre os layouts da marca.' },
     exemplos: { what: 'Peças reais que aplicam o sistema visual.', why: 'Servir de referência prática para novas criações.' },
     downloads: { what: 'A central de arquivos originais da marca.', why: 'Garantir que todos usem sempre os arquivos oficiais e atualizados.' },
   };
@@ -366,30 +365,21 @@
       },
     },
     {
-      id: 'aplicacao-layout', label: 'Aplicação em layouts', group: '04 · Layouts',
-      crumb: 'Layouts', title: 'Aplicação da marca em layouts',
-      sub: (B.layouts || {}).sub || 'Nas composições, a marca é alinhada e posicionada de forma proporcional aos outros elementos como textos, ícones e outros símbolos. Abaixo, confira algumas regras que delimitam essa relação.',
+      id: 'grid-layout', label: 'Grid para layouts', group: '04 · Layouts',
+      crumb: 'Layouts', title: 'Grid para layouts',
+      sub: (B.grid || {}).sub || 'Para auxiliar a construção de layouts, crie um grid [preencher: modular 5x5 (5 colunas e 5 linhas) ou de 12 colunas]. Utilize a referência [preencher: dos módulos / das colunas] para criar retângulos e para posicionar caixas de texto. Respeite sempre a área de respiro do layout.',
       render: () => {
-        /* brand.js → layouts: { sub, corretos: { texto, itens: ['legenda', ...] }, indevidos: { texto, itens } }.
-           Imagens 4:5 (800 × 1000) em assets/diagramas/layouts/: layout-correto-01.svg, layout-indevido-01.svg... Lista vazia oculta o grupo. */
-        const L = B.layouts || {}, dir = 'assets/diagramas/layouts';
-        const n2 = (i) => String(i + 1).padStart(2, '0');
-        const card = (kind, i, cap) => { const file = `layout-${kind === 'ok' ? 'correto' : 'indevido'}-${n2(i)}.svg`; return `<figure class="dd ${kind} flow el-card" style="margin:0">
-          <div class="hd" style="margin:0; font-size:15px"><span class="badge" style="width:20px; height:20px; font-size:11px">${kind === 'ok' ? '✓' : '✕'}</span> <span class="dd-t">${kind === 'ok' ? 'Correto' : 'Evite'}</span></div>
-          <div class="el-pic"><img src="${dir}/${file}" alt="exemplo de layout" data-ph="layout · ${file} · 800 × 1000 (4:5)" onerror="T.__missing(this, 320)"></div>
-          ${T.cap(`layouts|${file.replace(/\.svg$/, '')}`, cap || '')}
-        </figure>`; };
-        const grp = (label, G, kind) => (G && G.itens && G.itens.length ? `<div class="box flow">${T.lbl(label)}${G.texto ? T.body(G.texto) : ''}<div class="grid cols-2" data-zoom>${G.itens.map((c, i) => card(kind, i, c)).join('')}</div></div>` : '');
-        return `<div class="flow">${grp('Aplicações corretas', L.corretos, 'ok')}${grp('Aplicações a evitar', L.indevidos, 'no')}</div>`;
-      },
-    },
-    {
-      id: 'grid-layout', label: 'Grid modular', group: '04 · Layouts',
-      crumb: 'Layouts', title: 'Grid modular',
-      sub: 'Para auxiliar a construção de layouts, crie um grid [preencher: modular 5x5 (5 colunas e 5 linhas) ou de 12 colunas]. Utilize a referência [preencher: dos módulos / das colunas] para criar retângulos e para posicionar caixas de texto. Respeite sempre a área de respiro do layout.',
-      render: () => {
-        /* formatos de exemplo: ajuste a lista por marca (id = nome do arquivo em assets/diagramas/grid/formatos/) */
-        const FORMATOS = [
+        /* brand.js → grid: { sub, base, formatos, corretos, indevidos, proporcao }. Cada bloco é opcional:
+           lista vazia oculta e todos podem ser ocultados em Módulos do projeto. Imagens: ver LEIA-ME de assets/diagramas/grid e /layouts */
+        const G = B.grid || {}, L = B.layouts || {}, n2 = (i) => String(i + 1).padStart(2, '0'), ld = 'assets/diagramas/layouts';
+        /* 1. grid base */
+        const base = G.base || {};
+        const blkBase = T.opt('grid-base', 'Grid · Grid base', `<div class="grid cols-2">
+            ${T.pic(base.imagem || 'assets/diagramas/grid-modular.svg', 'grid base', '16/9')}
+            <div class="box flow">${T.lbl('Grid base')}${(base.textos || ['[preencher: estrutura do grid: módulos ou colunas, quantidade e quando usar subgrid.]', '[preencher: margens e área de respiro mínima.]']).map(T.body).join('')}</div>
+          </div>`);
+        /* 2. formatos */
+        const FO = G.formatos || {}, FORMATOS = FO.itens !== undefined ? FO.itens : [
           { id: 'quadrado', nome: 'Quadrado', ratio: '1 / 1', uso: 'post de feed' },
           { id: 'vertical', nome: 'Vertical', ratio: '4 / 5', uso: 'post vertical, cartaz' },
           { id: 'stories', nome: 'Stories', ratio: '9 / 16', uso: 'stories, reels' },
@@ -397,24 +387,36 @@
           { id: 'a4', nome: 'A4', ratio: '210 / 297', uso: 'documentos, impressos' },
         ];
         const dir = 'assets/diagramas/grid/formatos';
-        const card = (f) => `<figure class="box flow" style="margin:0; padding:16px">
+        const fcard = (f) => `<figure class="box flow" style="margin:0; padding:16px">
           ${T.lbl(`${f.nome} · ${f.ratio.replace(/ \/ /, ':')}`)}
           <div style="height:240px; display:flex; align-items:center; justify-content:center; background:var(--paper-2, transparent); border-radius:12px">
-            <div style="aspect-ratio:${f.ratio}; width:min(100%, calc(240px * ${f.ratio}));"><img src="${dir}/grid-${f.id}.svg" alt="grid ${f.nome}" data-ph="grid · ${f.nome} · ${dir}/grid-${f.id}.svg" style="width:100%; height:100%; object-fit:cover; display:block; border-radius:12px" onerror="T.__missing(this, 240)"></div>
+            <div style="aspect-ratio:${f.ratio}; width:min(100%, calc(240px * ${f.ratio}));"><img src="${dir}/grid-${f.id}.svg" alt="grid ${f.nome}" data-ph="grid · ${f.nome} · ${dir}/grid-${f.id}.svg" style="width:100%; height:100%; object-fit:contain; display:block" onerror="T.__missing(this, 240)"></div>
           </div>
-          <figcaption class="hint" style="margin:0">${f.uso}. [preencher: colunas, linhas e margens deste formato]</figcaption>
+          <figcaption class="hint" style="margin:0">${f.uso}${f.desc ? `. ${f.desc}` : '. [preencher: colunas, linhas e margens deste formato]'}</figcaption>
         </figure>`;
-        return `<div class="flow">
-          <div class="grid cols-2">
-            ${T.pic('assets/diagramas/grid-modular.svg', 'grid base', 240)}
-            <div class="box flow">${T.lbl('Grid base')}${T.body('[preencher: estrutura do grid — módulos ou colunas, quantidade e quando usar subgrid.]')}${T.body('[preencher: margens e área de respiro mínima.]')}</div>
-          </div>
-          <div class="box flow">
+        const blkFormatos = FORMATOS.length ? T.opt('grid-formatos', 'Grid · Adaptação a formatos', `<div class="box flow">
             ${T.lbl('Adaptação a diferentes formatos')}
-            ${T.hint('[preencher: como o grid se ajusta em cada proporção. O que se mantém (margens, módulo) e o que muda (número de colunas/linhas).]')}
-            <div class="grid cols-3">${FORMATOS.map(card).join('')}</div>
-          </div>
-        </div>`;
+            ${T.hint(FO.texto || '[preencher: como o grid se ajusta em cada proporção. O que se mantém (margens, módulo) e o que muda (número de colunas/linhas).]')}
+            <div class="grid cols-3">${FORMATOS.map(fcard).join('')}</div>
+          </div>`) : '';
+        /* 3. exemplos de layouts no grid (corretos / evite), 4:5 inteiros */
+        const card = (kind, i, cap) => { const file = `layout-${kind === 'ok' ? 'correto' : 'indevido'}-${n2(i)}.svg`; return `<figure class="dd ${kind} flow el-card" style="margin:0">
+          <div class="hd" style="margin:0; font-size:15px"><span class="badge" style="width:20px; height:20px; font-size:11px">${kind === 'ok' ? '✓' : '✕'}</span> <span class="dd-t">${kind === 'ok' ? 'Correto' : 'Evite'}</span></div>
+          <div class="el-pic"><img src="${ld}/${file}" alt="exemplo de layout" data-ph="layout · ${file} · 800 × 1000 (4:5)" onerror="T.__missing(this, 320)"></div>
+          ${T.cap(`layouts|${file.replace(/\.svg$/, '')}`, cap || '')}
+        </figure>`; };
+        const grp = (id, label, X, kind) => (X && X.itens && X.itens.length ? T.opt(id, `Grid · ${label}`, `<div class="box flow">${T.lbl(label)}${X.texto ? T.body(X.texto) : ''}<div class="grid cols-2" data-zoom>${X.itens.map((c, i) => card(kind, i, c)).join('')}</div></div>`) : '');
+        /* 4. proporção da marca com outros elementos (marca + texto, marca + símbolo...) */
+        const PR = G.proporcao || L.proporcao || {};
+        const blkProp = PR.itens && PR.itens.length ? T.opt('grid-proporcao', 'Grid · Proporção da marca', `<div class="box flow">
+            ${T.lbl(PR.titulo || 'Proporção da marca nos layouts')}
+            ${PR.texto ? T.body(PR.texto) : ''}
+            <div class="flow" data-zoom>${PR.itens.map((t, i) => `<figure class="flow pr-item" style="margin:0">
+              <div class="el-pic pr-pic"><img src="${ld}/proporcao-${n2(i)}.svg" alt="regra de proporção" data-ph="proporção · proporcao-${n2(i)}.svg · 1600 × 900 (16:9)" onerror="T.__missing(this, 260)"></div>
+              ${T.cap(`layouts|proporcao-${n2(i)}`, t || '')}
+            </figure>`).join('')}</div>
+          </div>`) : '';
+        return `<div class="flow">${blkBase}${blkFormatos}${grp('grid-corretos', 'Aplicações corretas', G.corretos || L.corretos, 'ok')}${grp('grid-indevidos', 'Aplicações a evitar', G.indevidos || L.indevidos, 'no')}${blkProp}</div>`;
       },
     },
     {

@@ -244,10 +244,12 @@ window.BRAND = {
     itens: [1, 2].flatMap((n) => [1, 2, 3].map((k) => ({ titulo: '', desc: '', src: `assets/fotos/direcao/${n}-exemplo-0${k}.jpg` }))),
   },
 
-  /* ---- Aplicação da marca em layouts: imagens em assets/diagramas/layouts/ (ver LEIA-ME) ---- */
-  layouts: {
+  /* ---- Grid para layouts: exemplos em assets/diagramas/layouts/ (ver LEIA-ME). Sem formatos e sem proporção (não há no manual original) ---- */
+  grid: {
+    formatos: { itens: [] },
     corretos: { texto: '', itens: Array(9).fill('') },
     indevidos: { texto: '', itens: Array(3).fill('') },
+    proporcao: { itens: [] },
   },
 
   fonts: {

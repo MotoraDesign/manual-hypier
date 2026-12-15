@@ -373,6 +373,7 @@ body.adm [data-zoom] img{ cursor:default; }
 .fx-note{ margin:0; font-size:12px; }
 .fx-err{ color:#D7372F; margin:10px 0 0; }
 .el-exs + .el-exs{ margin-top:36px; }
+.pr-pic{ aspect-ratio:16 / 9; }
 .el-pic.sq{ aspect-ratio:1 / 1; }
 .el-pic img{ width:100%; height:100%; object-fit:contain; display:block; }
 .ap-photo{ position:relative; aspect-ratio:16 / 9; border-radius:var(--radius); overflow:hidden; background:#777; }

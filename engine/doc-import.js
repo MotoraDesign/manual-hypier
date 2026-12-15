@@ -51,8 +51,7 @@
       ['tipografia', ['tipografia']],
       ['elementos-editoriais', ['elementos graficos', 'grafismos']],
       ['imagens', ['uso de imagens', 'imagens', 'tratamento']],
-      ['aplicacao-layout', ['aplicacao em layouts', 'composicao']],
-      ['grid-layout', ['grid modular', 'grid de layout', 'grid']],
+      ['grid-layout', ['grid para layouts', 'grid modular', 'grid de layout', 'grid', 'aplicacao em layouts']],
       ['exemplos', ['exemplos']],
     ],
   };

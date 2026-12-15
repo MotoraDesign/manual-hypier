@@ -1,9 +1,11 @@
-Aplicação da marca em layouts (Layouts → Aplicação em layouts)
+Grid para layouts (Layouts → Grid para layouts): exemplos e proporções.
 
-FORMATO: SVG 4:5 vertical, 800 × 1000 px (o manual mostra a imagem inteira, sem cortar).
-NOMES:
-  layout-correto-01.svg, layout-correto-02.svg ...    exemplos corretos (um por legenda de brand.js → layouts.corretos.itens)
-  layout-indevido-01.svg ...                          exemplos a evitar (um por legenda de brand.js → layouts.indevidos.itens)
-Legenda '' = sem legenda (dá para adicionar no modo edição). Lista vazia oculta o grupo.
+FORMATOS (SVG):
+  layout-correto-01.svg ...     exemplos corretos de layouts no grid · 4:5, 800 × 1000 (um por legenda de brand.js → grid.corretos.itens)
+  layout-indevido-01.svg ...    exemplos a evitar · 4:5, 800 × 1000 (um por legenda de brand.js → grid.indevidos.itens)
+  proporcao-01.svg ...          proporção da marca com outros elementos (marca + texto, símbolo no fim da frase...)
+                                · 16:9, 1600 × 900, com as cotas (1x, 1,25x, x/2...) desenhadas (um por regra de brand.js → grid.proporcao.itens)
+O manual mostra as imagens inteiras, sem cortar. Legenda '' = sem legenda (dá para adicionar no modo edição).
+Todos os blocos da página são opcionais: lista vazia oculta, e dá para ocultar em Módulos do projeto.
 No arquivo de placeholders (Figma/Illustrator): pranchetas com o nome exato do arquivo.
-Textos: doc de Expressão visual → 13. Aplicação em layouts.
+Textos: doc de Expressão visual → 13. Grid para layouts.
