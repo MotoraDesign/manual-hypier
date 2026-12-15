@@ -44,12 +44,12 @@
       sub: 'O que o logotipo representa e o que a identidade comunica.',
       render: () => `<div class="flow">
         ${T.pic('assets/fotos/conceito-destaque.jpg', 'logo aplicado · imagem de destaque', '16/9')}
-        <div class="box flow">
+        <div class="box ed flow">
           ${T.lbl('O que o logotipo representa')}
           ${T.lead(`${P} O que o logotipo ${T.de()} representa e de onde vem a ideia.`)}
           ${T.body(`${P} Suas características mais marcantes: forma, símbolo, tipografia, cor.`)}
         </div>
-        <div class="box flow">
+        <div class="box ed flow">
           ${T.lbl('O sistema visual')}
           ${T.body(`${P} O conceito do sistema visual como um todo e o que queremos comunicar com a identidade.`)}
         </div>
@@ -357,10 +357,10 @@
           ${it.config ? `<div class="im-cfg"><div class="lbl" style="margin:0 0 8px">Configuração</div><img src="${it.config === true ? `assets/fotos/tratamento/tratamento-${n2(i)}-config.png` : it.config}" alt="configuração do tratamento" data-ph="print da configuração · tratamento-${n2(i)}-config.png" onerror="T.__missing(this, 200)"></div>` : ''}
         </figure>`; };
         return `<div class="flow">
-        <div class="box flow">
+        <div class="box ed flow">
           ${T.body(I.texto || '[preencher] Regras de tratamento das fotos: cores, filtros, contraste, P&B, opacidade.')}
-          ${list.length ? `<div class="grid cols-2" data-zoom>${list.map(card).join('')}</div>` : ''}
         </div>
+        ${list.length ? `<div class="grid cols-2" data-zoom>${list.map(card).join('')}</div>` : ''}
       </div>`;
       },
     },

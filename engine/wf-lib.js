@@ -572,16 +572,27 @@
         ${b.meta && b.meta.length ? `<div class="hero-meta">${b.meta.map((m) => `<span class="chip">${m}</span>`).join('')}</div>` : ''}
       </div>`;
     },
-    sloganBanner() {
+    sloganBanner(opts = {}) {
       const b = B();
-      return T.banner(b.slogan, { bg: b.images && b.images.sloganBg });
+      return T.banner(b.slogan, Object.assign({ bg: b.images && b.images.sloganBg }, opts));
     },
     /* quadro de destaque: text com *palavra* em destaque · opts = { label, info, bg (imagem) } */
     banner(text, opts = {}) {
       const bg = opts.bg ? ` style="background-image:linear-gradient(rgba(10,10,12,.72),rgba(10,10,12,.72)),url('${opts.bg}')"` : '';
       const lbl = opts.label ? `<div class="sb-lbl">${opts.label}${opts.info ? T.info(opts.info) : ''}</div>` : '';
+      if (opts.ed) return `<div class="slogan-banner ed"><div class="sb-inner">${lbl}<div class="sb-txt">${emph(text, 'b')}</div></div></div>`;
       return `<div class="slogan-banner"${bg}><div class="sb-inner">${lbl}<div class="sb-txt">${emph(text, 'b')}</div></div></div>`;
     },
+    /* ---- layout editorial: texto corrido fora de box (boxes ficam para exemplos, dados e destaques) ---- */
+    ed: (html) => `<div class="box ed flow">${html}</div>`,
+    display: (t) => `<p class="copytext ed-display">${t}</p>`,
+    /* título de item editorial com ✓ (é) ou ✕ (não é) */
+    edH: (ok, t) => `<div class="ed-h ${ok ? 'ok' : 'no'}"><span class="badge">${ok ? '✓' : '✕'}</span><span>${t}</span></div>`,
+    /* lista em sanfona (um aberto por vez): items = [[título, html], ...] */
+    acc: (name, items, open = 0) => `<div class="acc-list">${items.map(([t, html], i) => `<details class="acc" name="${name}"${i === open ? ' open' : ''}>
+        <summary><span class="acc-n">${String(i + 1).padStart(2, '0')}</span><span class="acc-t">${t}</span><span class="acc-ic" aria-hidden="true">+</span></summary>
+        <div class="acc-body flow">${html}</div>
+      </details>`).join('')}</div>`,
 
     /* ---- símbolo recolorível (usado na assinatura padrão) ---- */
     symbol(color) {

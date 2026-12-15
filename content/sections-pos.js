@@ -86,7 +86,7 @@
       id: 'pos-posicionamento', label: 'Posicionamento', group: '01 · Estratégia',
       crumb: 'Estratégia', title: 'Posicionamento',
       sub: 'Propósito, proposta de valor e Big Idea.',
-      render: () => T.sloganBanner() + T.cards([
+      render: () => T.sloganBanner({ ed: true }) + T.cards([
         ['Nosso propósito', "Revolucionar a presença digital das marcas, fazendo o seu conteúdo ecoar."],
         ['Nossa proposta de valor', "Conduzir marcas que não dominam a linguagem digital a navegarem esse ambiente como verdadeiras nativas."],
         ['Big Idea', "Dominamos a linguagem digital e isso nos torna capazes de conduzir marcas dos mais variados segmentos a participar de conversas que vão além da superfície das trends."],
@@ -97,7 +97,7 @@
       crumb: 'Estratégia', title: 'Cliente ideal',
       sub: "Quem é o nosso cliente ideal.",
       render: () => `<div class="flow">
-        <div class="box flow">
+        <div class="box ed flow">
           ${T.tag('CEO ou gerente de marketing · 35 anos')}
           ${["CEO ou gerente de marketing de uma empresa B2B, com 35 anos, onde atua há bastante tempo e iniciou sua trajetória ainda como estagiário, enquanto cursava Marketing Estratégico no Insper. Cresceu junto com o negócio e hoje ocupa uma posição de liderança. É uma pessoa profundamente inserida no universo corporativo e bastante racional, que valoriza decisões estratégicas. Para ele, o trabalho vem sempre em primeiro lugar.","Durante a semana, divide seus dias entre o trabalho na Faria Lima e a vida na Vila Olímpia, onde mora e valoriza a praticidade de ter tudo por perto. Nos fins de semana, corre no Parque Ibirapuera para encontrar equilíbrio, organizar os pensamentos e aliviar a pressão da rotina. Consome conteúdos sobre tecnologia, inovação e negócios. Não é uma pessoa nada criativa e, por isso, sabe o quanto precisa de ajuda para evoluir a presença digital da empresa em que trabalha.","É uma pessoa admirada por colegas, equipe, amigos e família. Reconhecido pela dedicação, disciplina e visão de futuro. Tem seus esforços totalmente direcionados a se tornar uma referência como empresário."].map(T.body).join('')}
         </div>
@@ -120,9 +120,9 @@
           <div class="box" style="display:flex; flex-direction:column; justify-content:center">${T.lbl('Slogan', INFO.slogan)}<p class="slogan">${B.slogan.replace(/\*/g, '')}</p>${T.hint('Em inglês: Step past the obvious.')}</div>
           <div class="box flow">${T.lbl('Tagline')}${T.lead('A Connect2B Company')}${T.hint('Em textos: “O braço digital da Connect2B” ou “A digital spin-off from Connect2B”.')}</div>
         </div>
-        <div class="box flow">
+        <div class="box ed flow">
           ${T.lbl('Quem somos')}
-          ${T.lead('Especialistas nada convencionais')}
+          ${T.display('Especialistas nada convencionais')}
           ${["Somos a Hypier, o braço digital da Connect2B que vai mudar o ritmo da sua comunicação.","A gente acredita que marca parada não aparece e, por isso, assumimos a missão de te colocar em movimento, marcando sua presença no digital.","Não importa o seu segmento, assunto ou tamanho: nossa vibe é fazer conteúdo virar conversa e marca virar assunto. Se o papo tá enrolado, a gente destrava e faz fluir. Se a ideia não tem forma, a gente repensa e transforma. Atuamos onde tudo verdadeiramente acontece, como parceiros de palco e também de bastidor.","Aqui, criar é movimento. A gente sente o compasso de cada cliente, entende o tempo da comunicação e joga junto.","A gente vive de olho no feed, mas com os pés sempre no mundo real. Afinal, sabemos que toda boa ideia nasce de troca, escuta e de uma leitura afiada de contexto. Pensamos fora da caixa, sim, mas sempre com filtro: se é só barulho, a gente corta. Se é melodia, a gente aposta!","No fim, é simples: a gente não entra pra fazer mais do mesmo. Entra pra atravessar o óbvio."].map(T.body).join('')}
         </div>
       </div>`,
@@ -131,11 +131,7 @@
       id: 'pos-pilares', label: 'Pilares', group: '02 · Identidade da marca',
       crumb: 'Identidade da marca', title: 'Pilares',
       sub: 'As ideias-chave que sustentam a marca.',
-      render: () => `<div class="grid cols-2">${[["Autêntico é quem enxerga diferente","Nossa autenticidade está na habilidade de interpretar contextos com profundidade e combinar referências inusitadas para criar propostas que fogem do comum. A gente não só acompanha tendências, mas entende o ritmo do mundo e constrói conversas por meio de vídeos e comunicação digital.","Isso significa que criamos ideias próprias, exploramos novos pontos de vista e construímos conteúdos que se destacam pela originalidade e pela conexão real com as pessoas."],["Criar é atravessar o óbvio","Nossa criatividade nasce da curiosidade, da escuta e da ousadia para propor caminhos que vão além do esperado. Acreditamos que criar é atravessar o óbvio com atitude, explorando novas possibilidades sem perder o alinhamento com os objetivos do cliente.","Isso significa que fugimos de fórmulas prontas e formatos genéricos. Ousamos em propor soluções criativas, testar e descobrir o que realmente funciona. Valorizamos ideias que se diferenciam pela coragem de experimentar, mas sempre com critério, estratégia e propósito."],["Cada projeto dança no seu tempo","Acreditamos que cada projeto tem seu próprio ritmo, e nosso papel é escutá-lo. Agilidade, para nós, não é pressa, mas saber o momento certo de acelerar, aprofundar ou ajustar o passo. Trabalhamos de forma dinâmica e sensível, adaptando processos e entregas à realidade de cada cliente e, assim, preparamos suas marcas para acompanhar o pace acelerado das redes sociais sem perder a coerência.","Isso significa que cada solução é oferecida sob medida, ajustando abordagem, processo e entrega para atender de forma precisa às demandas de cada cliente. Atuamos com prontidão para conectar marcas ao timing das conversas digitais, mesmo que o cliente ainda não esteja familiarizado com esse universo."],["Estar junto muda tudo","Estar presente, para nós, é construir relações baseadas em diálogo, escuta e envolvimento real ao longo de todo o processo. Porque só quando todo mundo dança junto é que os melhores resultados acontecem.","Isso significa que atuamos lado a lado com nossos clientes, fortalecendo vínculos de confiança. Mantemos uma comunicação aberta, transparente e frequente para garantir que todos tenham clareza sobre cada etapa do processo e também sobre o objetivo final de cada ação. Criamos um ambiente seguro para troca de ideias, afinal, a presença constante evita surpresas e impulsiona os melhores resultados."],["Onde a ideia toca, ela permanece","Usamos a sensibilidade humana como base do nosso trabalho. Acreditamos que a emoção importa e que perceber sentimentos, contextos e nuances é essencial para criar soluções mais profundas e conectadas às pessoas.","Isso significa que observamos além do briefing: captamos o que é dito, o que é sentido e o que está nas entrelinhas. Nossas criações nascem da empatia e da atenção às pessoas, resultando em propostas que despertam conexão emocional. Tudo que fazemos deve despertar emoção, inspirar e despertar boas conversas."]].map(([t, a, b], i) => `<div class="box flow">
-          ${T.lbl(`0${i + 1}. ${t}`)}
-          ${T.body(a)}
-          ${T.body(b)}
-        </div>`).join('')}</div>`,
+      render: () => T.acc('pilares', [["Autêntico é quem enxerga diferente","Nossa autenticidade está na habilidade de interpretar contextos com profundidade e combinar referências inusitadas para criar propostas que fogem do comum. A gente não só acompanha tendências, mas entende o ritmo do mundo e constrói conversas por meio de vídeos e comunicação digital.","Isso significa que criamos ideias próprias, exploramos novos pontos de vista e construímos conteúdos que se destacam pela originalidade e pela conexão real com as pessoas."],["Criar é atravessar o óbvio","Nossa criatividade nasce da curiosidade, da escuta e da ousadia para propor caminhos que vão além do esperado. Acreditamos que criar é atravessar o óbvio com atitude, explorando novas possibilidades sem perder o alinhamento com os objetivos do cliente.","Isso significa que fugimos de fórmulas prontas e formatos genéricos. Ousamos em propor soluções criativas, testar e descobrir o que realmente funciona. Valorizamos ideias que se diferenciam pela coragem de experimentar, mas sempre com critério, estratégia e propósito."],["Cada projeto dança no seu tempo","Acreditamos que cada projeto tem seu próprio ritmo, e nosso papel é escutá-lo. Agilidade, para nós, não é pressa, mas saber o momento certo de acelerar, aprofundar ou ajustar o passo. Trabalhamos de forma dinâmica e sensível, adaptando processos e entregas à realidade de cada cliente e, assim, preparamos suas marcas para acompanhar o pace acelerado das redes sociais sem perder a coerência.","Isso significa que cada solução é oferecida sob medida, ajustando abordagem, processo e entrega para atender de forma precisa às demandas de cada cliente. Atuamos com prontidão para conectar marcas ao timing das conversas digitais, mesmo que o cliente ainda não esteja familiarizado com esse universo."],["Estar junto muda tudo","Estar presente, para nós, é construir relações baseadas em diálogo, escuta e envolvimento real ao longo de todo o processo. Porque só quando todo mundo dança junto é que os melhores resultados acontecem.","Isso significa que atuamos lado a lado com nossos clientes, fortalecendo vínculos de confiança. Mantemos uma comunicação aberta, transparente e frequente para garantir que todos tenham clareza sobre cada etapa do processo e também sobre o objetivo final de cada ação. Criamos um ambiente seguro para troca de ideias, afinal, a presença constante evita surpresas e impulsiona os melhores resultados."],["Onde a ideia toca, ela permanece","Usamos a sensibilidade humana como base do nosso trabalho. Acreditamos que a emoção importa e que perceber sentimentos, contextos e nuances é essencial para criar soluções mais profundas e conectadas às pessoas.","Isso significa que observamos além do briefing: captamos o que é dito, o que é sentido e o que está nas entrelinhas. Nossas criações nascem da empatia e da atenção às pessoas, resultando em propostas que despertam conexão emocional. Tudo que fazemos deve despertar emoção, inspirar e despertar boas conversas."]].map(([t, a, b]) => [t, T.body(a) + T.body(b)])),
     },
 
     /* ---------- 03 · Estrutura ---------- */
@@ -245,13 +241,13 @@
       id: 'pos-cultura', label: 'Nossa cultura', group: '04 · Cultura',
       crumb: 'Cultura', title: 'Nossa cultura',
       sub: 'Como a equipe trabalha no dia a dia.',
-      render: () => T.banner('Nossa missão é *[preencher]*', { label: 'Missão', info: INFO.missao }) + T.cards([1, 2, 3, 4].map((i) => [`Traço ${i}`, `${P} Descrição e exemplo concreto.`])),
+      render: () => T.banner('Nossa missão é *[preencher]*', { label: 'Missão', info: INFO.missao, ed: true }) + T.cards([1, 2, 3, 4].map((i) => [`Traço ${i}`, `${P} Descrição e exemplo concreto.`])),
     },
     {
       id: 'pos-historia', label: 'História', group: '04 · Cultura',
       crumb: 'Cultura', title: `História ${T.de()}`,
       sub: 'Origem e marcos da marca.',
-      render: () => `<div class="box flow">
+      render: () => `<div class="box ed flow">
         ${T.body(`${P} Como tudo começou.`)}
         ${T.body(`${P} A virada / os marcos principais.`)}
         ${T.body(`${P} O momento atual.`)}
@@ -261,22 +257,19 @@
       id: 'pos-valores', label: 'Valores', group: '04 · Cultura',
       crumb: 'Cultura', title: 'Valores',
       sub: 'Os compromissos que orientam a marca.',
-      render: () => `<div class="grid cols-2">${[1, 2, 3, 4].map((i) => `
-        <div class="box flow">
-          ${T.lbl(`0${i}. Valor ${i}`)}
+      render: () => T.acc('valores', [1, 2, 3, 4].map((i) => [`Valor ${i}`, `
           ${T.lead(`${P} Breve descritivo do valor.`)}
           <div>
             <div class="hint" style="margin:0 0 4px; font-weight:700; color:var(--ink-soft)">Dentro ${T.de()}:</div>
             ${T.body(`${P} Ações, práticas, condutas, como o time interage, como lida com situações…`)}
-          </div>
-        </div>`).join('')}</div>`,
+          </div>`])),
     },
     {
       id: 'pos-dresscode', label: 'Dress code', group: '04 · Cultura',
       crumb: 'Cultura', title: 'Dress code',
       sub: 'Como nos apresentamos no contato com clientes.',
       render: () => `<div class="flow">
-        <div class="box flow">${T.body(`${P} Diretriz geral: o que a forma de se vestir deve transmitir sobre ${B.name}.`)}</div>
+        <div class="box ed flow">${T.body(`${P} Diretriz geral: o que a forma de se vestir deve transmitir sobre ${B.name}.`)}</div>
         <div class="grid cols-2">
           ${T.dd(true, 'Prefira', T.body(`${P} peças, cores e estilos recomendados.`))}
           ${T.dd(false, 'Evite', T.body(`${P} o que não combina com a marca.`))}
@@ -305,7 +298,7 @@
               ${arq.map(([n, x, y]) => `<span class="am-dot" style="left:${x}%; top:${y}%"><i></i>${n}</span>`).join('')}
             </div>
           </div>
-          <div class="grid cols-2">${arq.map(([n, , , a, b]) => `<div class="box flow">${T.lbl(n)}${T.body(a)}${T.lead(b)}</div>`).join('')}</div>
+          ${arq.map(([n, , , a, b]) => T.ed(`${T.lbl(n)}${T.body(a)}${T.lead(b)}`)).join('')}
         </div>`;
       },
     },
@@ -316,8 +309,8 @@
       /* trio de imagens (retrato + 2 do universo da persona) e o texto embaixo */
       render: () => `<div class="flow">
         ${T.trio([{ src: 'assets/fotos/persona.jpg', alt: 'retrato da persona', pos: 'center 35%' }, { src: 'assets/fotos/persona-universo-01.jpg', alt: 'universo da persona' }, { src: 'assets/fotos/persona-universo-02.jpg', alt: 'universo da persona' }])}
-        <div class="box flow">
-          ${T.lead('E aí, gente! Pode me chamar de Luna.')}
+        <div class="box ed flow">
+          ${T.display('E aí, gente! Pode me chamar de Luna.')}
           ${["Tenho 28 anos, trabalho como publicitária e tenho uma relação muito próxima com o universo criativo, urbano e cultural.","Sou de Curitiba, mas me mudei para São Paulo já faz uns anos, e simplesmente amo morar aqui! Minha casa fica em Pinheiros, o que é perfeito pra mim, que estou sempre em busca de novos cafés, lojinhas, restaurantes e lugares legais para me inspirar. Sou uma pessoa muito curiosa e também carinhosa. Mãe de pet, estou sempre acompanhada seja pelo Milo ou pelo Otis, meu gato e meu cachorro, cada um com uma personalidade completamente oposta, mas que são igualmente maravilhosos.","Sou desenrolada, converso com todo mundo, amo trocar ideia, conhecer pessoas novas e criar vínculos. Ao mesmo tempo, dou valor a relações verdadeiras: tenho amizades de longa data e cuido com atenção do meu círculo mais próximo.","Sou agitada, inquieta e difícil de desligar. Estou sempre pesquisando, criando ou descobrindo algo novo. Acompanho tendências e piro pesquisando sobre comportamento, cultura e criatividade. Isso ajuda muito no meu trabalho!","Meu estilo reflete quem eu sou: streetwear casual, com um toque fashion. Curto me vestir bem sem parecer forçado e, para isso, crio moodboards dos meus looks no Pinterest e estou sempre misturando conforto com estilo e elegância.","No dia a dia, consumo o que acompanha meu ritmo: um Super Coffee antes de sair de casa ou entre uma reunião e outra, um café rápido no Starbucks quando preciso virar a chave, um McDonald’s sem culpa depois de um dia corrido…","No tempo livre, tento equilibrar corpo e mente do meu jeito. Faço pilates com a minha mãe, que acaba sendo mais do que exercício: é um momento de troca e presença. Gosto de hot yoga para desacelerar a cabeça e de corrida de rua para sentir a cidade em movimento. Amo colocar o fone de ouvido e deixar as ideias fluírem com uma música animada. Estou sempre com o radar ligado, observando comportamentos, conversas e movimentos culturais, porque é daí que surgem as melhores ideias."].map(T.body).join('')}
         </div>
       </div>`,
@@ -327,23 +320,25 @@
       crumb: 'Personalidade', title: 'Tom de voz',
       sub: 'A voz se adapta ao contexto, mas algumas qualidades estão sempre presentes.',
       render: () => `<div class="flow">
-        <div class="box flow">
+        <div class="box ed flow">
           ${T.body("A voz da nossa marca sempre leva em conta o contexto e o conteúdo da mensagem, podendo se alterar dentro das diferentes situações em que será utilizada. Apesar dessa flexibilidade, algumas qualidades principais de como nos comunicamos devem ser transmitidas em tudo que dizemos. É isso que dá personalidade e exclusividade ao conteúdo da nossa marca.")}
           ${T.body("Somos próximos, solícitos, amigáveis, ambiciosos, ousados e autênticos, e isso é mostrado em nosso tom de voz. Falamos assim entre nós e com nossos clientes. Procuramos ser claros e transparentes e manter uma conexão emocional com cada pessoa.")}
         </div>
-        <div class="box flow">
+        <div class="box ed flow">
           ${T.lbl('Como nos referimos a nós mesmos')}
           ${T.body(`Escrevemos <b>${B.name}</b> sempre com a grafia oficial: “a Hypier”. Em textos, nos referimos à marca como “O braço digital da Connect2B” ou “A digital spin-off from Connect2B”.`)}
         </div>
-        <div class="box flow">
+        <div class="box ed flow">
           ${T.tag(`A voz ${T.de()} É`)}
-          <div class="flow">${[["Ousada e provocativa, mas realista","Falamos de forma direta, sem rodeios e sem medo de propor ideias inusitadas. Questionamos o óbvio, puxamos a conversa pra frente e evitamos qualquer linguagem genérica. Nossa ousadia vem da segurança sobre o nosso bom trabalho, não do exagero."],["Segura, mas próxima e presente","Falamos como parceiros, não como consultores distantes. Usamos “a gente”, fazemos perguntas e mostramos que estamos acompanhando de perto. Explicamos ideias ousadas de forma didática, nunca técnicos ou distantes demais. Nos posicionamos como especialistas, não como autoridade. Nossa conversa é horizontal, de igual para igual."],["Viva e em movimento, mas objetiva","Nossa linguagem acompanha o fluxo do digital e se parece com uma conversa casual. Variamos o ritmo do texto, alternamos frases curtas e médias e usamos palavras que sugerem ação, tempo e movimento, como beat, buzz, batida, compasso e bastidor. A gente usa imagens e analogias para dar ritmo à conversa, mas evita excessos ou construções rebuscadas. Podemos viajar na linguagem, mas nunca para soar enigmáticos."]].map(([t, d]) => T.dd(true, t, T.body(d))).join('')}</div>
+          ${[["Ousada e provocativa, mas realista","Falamos de forma direta, sem rodeios e sem medo de propor ideias inusitadas. Questionamos o óbvio, puxamos a conversa pra frente e evitamos qualquer linguagem genérica. Nossa ousadia vem da segurança sobre o nosso bom trabalho, não do exagero."],["Segura, mas próxima e presente","Falamos como parceiros, não como consultores distantes. Usamos “a gente”, fazemos perguntas e mostramos que estamos acompanhando de perto. Explicamos ideias ousadas de forma didática, nunca técnicos ou distantes demais. Nos posicionamos como especialistas, não como autoridade. Nossa conversa é horizontal, de igual para igual."],["Viva e em movimento, mas objetiva","Nossa linguagem acompanha o fluxo do digital e se parece com uma conversa casual. Variamos o ritmo do texto, alternamos frases curtas e médias e usamos palavras que sugerem ação, tempo e movimento, como beat, buzz, batida, compasso e bastidor. A gente usa imagens e analogias para dar ritmo à conversa, mas evita excessos ou construções rebuscadas. Podemos viajar na linguagem, mas nunca para soar enigmáticos."]].map(([t, d]) => `<div class="flow">${T.edH(true, t)}${T.body(d)}</div>`).join('')}
+        </div>
+        <div class="box flow">
           ${T.lbl('Exemplos')}
           ${[["Nossa estratégia gera buzz e engajamento de forma inovadora.","Nossa estratégia gera buzz e engajamento com emoção!"],["Nosso diferencial é uma abordagem 360°.","A gente muda o caminho antes de qualquer assunto ficar batido."],["Criamos conteúdo disruptivo para as redes sociais.","Nada de criar no automático! A gente produz os conteúdos que gostaríamos de ver."],["Essa abordagem é mais criativa.","Essa ideia já vem com identidade própria."],["Trabalhamos de forma colaborativa.","Aqui ninguém tá sozinho."],["Oferecemos suporte ao longo do projeto.","Estamos o tempo todo do seu lado."],["Nos adaptamos a diferentes demandas.","A gente sente que cada projeto pede um ritmo."],["Esse conteúdo precisa ser aprimorado.","Esse conteúdo pede mais sincronia."],["Nosso principal canal de atuação são as redes sociais.","Nosso palco vai além do feed."],["Buscamos antecipar tendências antes que elas se consolidem.","A gente sente o hype antes de virar trend."],["Criamos engajamento de forma estratégica.","A gente puxa conversa, não força o buzz."]].map(([n, y]) => T.beforeAfter(n, y)).join('')}
         </div>
-        <div class="box flow">
+        <div class="box ed flow">
           <span class="part-tag" style="color:var(--no); border-color:var(--no); background:transparent">A voz NÃO é</span>
-          ${[["Corporativa","Evitamos o tom corporativo engessado. Não falamos em fonte Arial 12 nem usamos linguagem burocrática nas trocas do dia a dia. Nossa comunicação precisa soar viva, humana e natural, como numa conversa. Mesmo quando tratamos de estratégia e negócio, escolhemos palavras que circulam no digital e criam proximidade. A marca fala com clareza e atitude, não com formalidade ou frieza.",[["Alinhamos internamente e retornamos com os próximos passos.","A gente alinhou por aqui e já temos os próximos passos."],["O objetivo desta entrega é otimizar resultados de comunicação.","Essa entrega é pra gerar hype."]]],["Exagerada","Evitamos o exagero que confunde ou cansa. Nosso impacto não vem de gritar mais alto, mas de uma personalidade autêntica e consistente. Cada provocação, metáfora ou escolha de palavras é feita com intenção e leitura de contexto. A força da Hypier está no recorte inteligente, no timing certo e na clareza da ideia. A marca chama atenção pelo que faz pensar, não pelo excesso de estímulo.",[["Essa campanha vai explodir a internet com uma estratégia extremamente disruptiva e inovadora!!!","A ideia tem ritmo e é pensada pra gerar hype onde importa."],["Essa campanha vai transformar completamente a presença digital da marca!!!","A campanha entra em sintonia com o canal onde a conversa acontece."]]],["Explicativa demais","Evitamos explicações longas e monótonas. Não transformamos nossas mensagens em aulas, nem sobrecarregamos o texto com justificativas. Preferimos clareza, síntese e fluidez. Quando explicamos, é para destravar o entendimento, não para cansar. A marca fala de forma inteligente, direta e fácil de acompanhar.",[["Optamos por essa abordagem estratégica porque ela dialoga com diversos aspectos do comportamento digital contemporâneo…","Essa abordagem funciona porque conversa direto com o agora."],["A escolha do formato se dá a partir da análise de múltiplas variáveis…","O formato entra bem no mood do feed."]]]].map(([t, d, e]) => `<div class="flow">${T.dd(false, t, T.body(d))}${e.length ? T.lbl('Exemplos') : ''}${e.map(([n, y]) => T.beforeAfter(n, y)).join('')}</div>`).join('')}
+          ${[["Corporativa","Evitamos o tom corporativo engessado. Não falamos em fonte Arial 12 nem usamos linguagem burocrática nas trocas do dia a dia. Nossa comunicação precisa soar viva, humana e natural, como numa conversa. Mesmo quando tratamos de estratégia e negócio, escolhemos palavras que circulam no digital e criam proximidade. A marca fala com clareza e atitude, não com formalidade ou frieza.",[["Alinhamos internamente e retornamos com os próximos passos.","A gente alinhou por aqui e já temos os próximos passos."],["O objetivo desta entrega é otimizar resultados de comunicação.","Essa entrega é pra gerar hype."]]],["Exagerada","Evitamos o exagero que confunde ou cansa. Nosso impacto não vem de gritar mais alto, mas de uma personalidade autêntica e consistente. Cada provocação, metáfora ou escolha de palavras é feita com intenção e leitura de contexto. A força da Hypier está no recorte inteligente, no timing certo e na clareza da ideia. A marca chama atenção pelo que faz pensar, não pelo excesso de estímulo.",[["Essa campanha vai explodir a internet com uma estratégia extremamente disruptiva e inovadora!!!","A ideia tem ritmo e é pensada pra gerar hype onde importa."],["Essa campanha vai transformar completamente a presença digital da marca!!!","A campanha entra em sintonia com o canal onde a conversa acontece."]]],["Explicativa demais","Evitamos explicações longas e monótonas. Não transformamos nossas mensagens em aulas, nem sobrecarregamos o texto com justificativas. Preferimos clareza, síntese e fluidez. Quando explicamos, é para destravar o entendimento, não para cansar. A marca fala de forma inteligente, direta e fácil de acompanhar.",[["Optamos por essa abordagem estratégica porque ela dialoga com diversos aspectos do comportamento digital contemporâneo…","Essa abordagem funciona porque conversa direto com o agora."],["A escolha do formato se dá a partir da análise de múltiplas variáveis…","O formato entra bem no mood do feed."]]]].map(([t, d, e]) => `<div class="flow">${T.edH(false, t)}${T.body(d)}${e.length ? `<div class="box flow">${T.lbl('Exemplos')}${e.map(([n, y]) => T.beforeAfter(n, y)).join('')}</div>` : ''}</div>`).join('')}
         </div>
         ${T.opt('grafias', 'Grafias autorais', `
         <div class="box flow">
@@ -356,8 +351,8 @@
         </div>
         `)}
         <div class="grid cols-2">
-          <div class="box flow">${T.lbl('Palavras que combinam conosco')}${T.hint('Algumas palavras e grafias fazem parte do nosso vocabulário de marca e têm um significado especial para nós.')}${T.chips(["Dança","movimentar","sentir","criar","entrar junto","entrar no ar","inventar","ensaiar","parceria","timing","ideias","hype","ritmo","rolê","bastidor","flow","fluxo","passo","inspirar","emoção","despertar","arrepiar","pincelada","traço","mood","expressão"])}</div>
-          <div class="box flow">${T.lbl('Palavras que evitamos')}<div class="chips">${["Explodir","mensurar","otimizar","abordagem 360°","metodologicamente","eventualmente","prezado","inovadora"].map((t) => `<span class="chip" style="color:var(--no); border-color:color-mix(in oklch, var(--no) 35%, var(--line)); background:color-mix(in oklch, var(--no) 5%, transparent); text-decoration:line-through">${t}</span>`).join('')}</div></div>
+          <div class="box ed flow">${T.lbl('Palavras que combinam conosco')}${T.hint('Algumas palavras e grafias fazem parte do nosso vocabulário de marca e têm um significado especial para nós.')}${T.chips(["Dança","movimentar","sentir","criar","entrar junto","entrar no ar","inventar","ensaiar","parceria","timing","ideias","hype","ritmo","rolê","bastidor","flow","fluxo","passo","inspirar","emoção","despertar","arrepiar","pincelada","traço","mood","expressão"])}</div>
+          <div class="box ed flow">${T.lbl('Palavras que evitamos')}<div class="chips">${["Explodir","mensurar","otimizar","abordagem 360°","metodologicamente","eventualmente","prezado","inovadora"].map((t) => `<span class="chip" style="color:var(--no); border-color:color-mix(in oklch, var(--no) 35%, var(--line)); background:color-mix(in oklch, var(--no) 5%, transparent); text-decoration:line-through">${t}</span>`).join('')}</div></div>
         </div>
       </div>`,
     },
@@ -391,7 +386,7 @@
       render: () => {
         const li = (a) => `<ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px">${a.map((x) => `<li>${x}</li>`).join('')}</ul>`;
         return `<div class="flow">
-        <div class="box flow">${["A linguagem fotográfica da Hypier traduz o espírito criativo e ousado da marca por meio de imagens inesperadas, vibrantes e com um toque de estranhamento. As fotografias devem chamar atenção, despertar curiosidade e romper com o padrão visual comum da comunicação corporativa.","Para isso, o sistema fotográfico da marca se organiza em dois tipos principais de imagem: fotografias conceituais, baseadas em composições visuais inusitadas, e fotografias com pessoas em ângulos e enquadramentos pouco convencionais, que revelam o lado humano e próximo da marca."].map(T.body).join('')}</div>
+        <div class="box ed flow">${["A linguagem fotográfica da Hypier traduz o espírito criativo e ousado da marca por meio de imagens inesperadas, vibrantes e com um toque de estranhamento. As fotografias devem chamar atenção, despertar curiosidade e romper com o padrão visual comum da comunicação corporativa.","Para isso, o sistema fotográfico da marca se organiza em dois tipos principais de imagem: fotografias conceituais, baseadas em composições visuais inusitadas, e fotografias com pessoas em ângulos e enquadramentos pouco convencionais, que revelam o lado humano e próximo da marca."].map(T.body).join('')}</div>
         ${[["1 · Fotos conceituais",["As imagens conceituais exploram composições nonsense, utilizando objetos do cotidiano de maneira inesperada. Elementos comuns podem ganhar novas funções, combinações ou proporções, criando cenas curiosas e visualmente intrigantes.","Sempre que possível, inclua objetos ou superfícies que dialoguem com a paleta cromática da marca, seja em fundos, cenários ou pequenos elementos da composição. Nas fotografias nonsense, evite a presença de pessoas. No máximo, uma mão pode aparecer interagindo com o objeto ou composição.","Evite paisagens ou cenários complexos. A preferência é por fundos sólidos ou superfícies simples, que valorizem o objeto e a ideia central da imagem. Em vez de representar uma ideia de forma literal, busque criar metáforas visuais inesperadas."],["Objetos cotidianos combinados de forma inesperada","Objetos reposicionados ou reinterpretados para criar novas leituras","Composições minimalistas com apenas um ou dois elementos","Elementos com proporções estranhas ou deslocadas","Objetos que dialogam com temas de comunicação, criatividade, internet e cultura digital"],["Fundos sólidos ou superfícies simples","Cores alinhadas à paleta da marca e/ou contrastes vibrantes","Poucos elementos em cena","Composição direta e gráfica","Iluminação limpa, com sombras suaves ou bem definidas"],["Cenários complexos ou paisagens","Muitos elementos competindo na mesma imagem","Fotografias literais ou previsíveis","Composições muito poluídas"]],["2 · Fotos com pessoas",["Quando a fotografia envolver pessoas, como em conteúdos de time, bastidores ou cases, o foco deve ser revelar o lado humano e criativo da marca. Dar preferência a pessoas jovens, com estilo e personalidade marcantes, transmitindo autenticidade, espontaneidade e atitude.","As imagens devem parecer naturais e não encenadas, registrando momentos reais de interação, criação ou troca de ideias."],["Reuniões criativas ou brainstorms","Conversas espontâneas entre integrantes do time","Pessoas discutindo ideias ou referências","Bastidores de criação ou produção de conteúdo","Pessoas explorando materiais, sketches ou telas"],["Lentes mais abertas ou distorções sutis","Ângulos inesperados","Enquadramentos não convencionais","Movimento natural e pouca rigidez na pose","Luz natural ou iluminação leve e direta"],["Fotografias posadas","Ambientes corporativos genéricos","Cenários neutros ou sem personalidade","Expressões artificiais ou rígidas","Imagens muito formais ou institucionais"]]].map(([t, txt, ctx, est, ev], ci) => `<div class="box flow">
           ${T.lbl(t)}
           ${txt.map(T.body).join('')}
@@ -411,7 +406,7 @@
       id: 'pos-manifesto', label: 'Manifesto', group: '06 · Experiência',
       crumb: 'Experiência', title: 'Manifesto de marca',
       sub: 'O que inspira a todos. Colaboradores, parceiros e clientes.',
-      render: () => `<div class="box flow manifesto">
+      render: () => `<div class="box ed flow manifesto">
         ${T.body(`${P} Parágrafo de abertura: a origem da ideia por trás ${T.de()}.`)}
         ${T.body(`${P} Parágrafo de contexto: o mundo em que a marca atua e o que está em jogo.`)}
         ${T.body(`${P} Parágrafo de compromisso: o que ${B.name} faz a respeito.`)}
@@ -423,13 +418,13 @@
       crumb: 'Experiência', title: 'Características',
       sub: 'O que dá identidade aos nossos produtos e o que queremos que o cliente sinta.',
       render: () => `<div class="flow">
-        <div class="box flow">
+        <div class="box ed flow">
           ${T.lbl('O que queremos que o cliente sinta')}
           <p class="slogan">${P} uma frase que resume a sensação.</p>
           ${T.body(`${P} O que o cliente deve sentir ao entrar em contato com ${B.name}: ao abrir o produto, ao entrar na loja, ao receber uma entrega, ao usar o serviço.`)}
           ${T.chips(['Sensação 1', 'Sensação 2', 'Sensação 3'])}
         </div>
-        <div class="box flow">
+        <div class="box ed flow">
           ${T.lbl('O que dá identidade aos nossos produtos')}
           ${T.body(`${P} Os elementos físicos e sensoriais que tornam um produto reconhecível como ${B.name}, mesmo sem o logo.`)}
         </div>
@@ -456,7 +451,7 @@
       crumb: 'Experiência', title: 'Padrão de atendimento',
       sub: 'Os padrões que se repetem em todo atendimento.',
       render: () => `<div class="flow">
-        <div class="box flow">${T.body(`${P} O que o cliente deve sentir em qualquer contato com ${B.name}.`)}</div>
+        <div class="box ed flow">${T.body(`${P} O que o cliente deve sentir em qualquer contato com ${B.name}.`)}</div>
         <div class="grid cols-3">${[
           ['01. Recepção', 'Como recebemos o cliente.'],
           ['02. Durante o atendimento', 'Postura, linguagem e tempo de resposta.'],
@@ -473,7 +468,7 @@
       crumb: 'Experiência', title: 'Direcionamento arquitetônico',
       sub: 'Materiais, cores e acabamentos que fazem sentido no universo da marca.',
       render: () => `<div class="flow">
-        <div class="box flow">${T.body(`${P} A sensação que os espaços ${T.de()} devem transmitir.`)}</div>
+        <div class="box ed flow">${T.body(`${P} A sensação que os espaços ${T.de()} devem transmitir.`)}</div>
         ${T.cards([
           ['Materiais', `${P} materiais recomendados.`],
           ['Cores', `${P} como a paleta da marca se traduz no espaço.`],
@@ -488,9 +483,9 @@
       crumb: 'Experiência', title: 'Território de marca',
       sub: 'Sobre o que falamos.',
       render: () => `<div class="flow">
-        <div class="box flow">${T.lbl('Territórios')}${T.chips(['Território 1', 'Território 2', 'Território 3', 'Território 4'])}</div>
+        <div class="box ed flow">${T.lbl('Territórios')}${T.chips(['Território 1', 'Território 2', 'Território 3', 'Território 4'])}</div>
         ${T.cards([1, 2, 3, 4].map((n) => [`Território ${n}`, `${P} O que abordamos e exemplos de pautas/formatos.`]))}
-        <div class="box flow">${T.lbl('Fora do nosso território')}${T.body(`${P} Temas sobre os quais a marca não fala.`)}</div>
+        <div class="box ed flow">${T.lbl('Fora do nosso território')}${T.body(`${P} Temas sobre os quais a marca não fala.`)}</div>
         <div class="flow">
           <div>${T.lbl('Repositório de referências', INFO.repositorio)}${T.hint(B.agency && B.agency.refsEmail ? 'Cada link adicionado é enviado automaticamente para a agência e passa a aparecer para todos depois de aprovado.' : 'Links salvos neste navegador. Use “Exportar” para enviar à agência e tornar a lista permanente no manual.')}</div>
           ${T.linkRepo({
