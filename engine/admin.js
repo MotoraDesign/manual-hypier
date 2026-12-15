@@ -63,6 +63,9 @@
       p.querySelectorAll('img').forEach((img) => { if (!img.dataset.orig) img.dataset.orig = img.getAttribute('src') || ''; });
       let q = 0; p.querySelectorAll('.dd').forEach((el) => { if (!el.closest('.adm-added')) el.dataset.ddkey = `${sid}|${el.dataset.ddk || 'dd|' + q++}`; });
     });
+    /* grades reordenáveis identificadas com TODOS os itens originais, antes de remover blocos:
+       assim a ordem salva continua valendo depois que um item da grade é removido */
+    autoSortTag();
   }
 
   /* ---------- aplica overrides (todos os visitantes) ---------- */
