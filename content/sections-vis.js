@@ -194,7 +194,7 @@
         const C = B.colors, FF = C.figuraFundo || {};
         const all = [...(C.principais || []), ...(C.secundarias || []), ...(C.neutras || [])];
         const ex = FF.exemplos || { ok: [], no: [] };
-        const exPic = (ok, cap, i) => `<figure class="dd ${ok ? 'ok' : 'no'} flow" style="margin:0; padding:14px">
+        const exPic = (ok, cap, i) => `<figure class="dd ${ok ? 'ok' : 'no'} flow lay-ex" style="margin:0; padding:14px">
           <div class="hd" style="margin:0; font-size:15px"><span class="badge" style="width:20px; height:20px; font-size:11px">${ok ? '✓' : '✕'}</span> <span class="dd-t">${ok ? 'Correto' : 'Evite'}</span></div>
           ${T.pic(`assets/diagramas/figura-fundo/${ok ? 'correto' : 'indevido'}-0${i + 1}.svg`, ok ? 'exemplo correto' : 'exemplo indevido', '4/5')}
           ${T.cap(`figura-fundo|${ok ? 'ok' : 'no'}|${i}`, cap)}
@@ -437,16 +437,16 @@
         /* mockups e fotos de aplicação: só aparecem aqui. brand.js → exemplos.mockups = ['legenda', ...] · assets/mockups/mockup-NN.webp */
         const MK = (B.exemplos || {}).mockups || [];
         const blkMk = MK.length ? T.opt('ex-mockups', 'Exemplos · Mockups', `<div class="box flow">${T.lbl('Mockups')}${T.carousel(MK.map((c, i) => ({ src: `assets/mockups/mockup-${n2(i)}.webp`, cap: c || '' })))}</div>`) : '';
-        if (!groups.length) return `<div class="flow">${T.hint('Nenhum layout ainda: os exemplos de Grid para layouts, Figura e fundo e Elementos gráficos aparecem aqui sozinhos.')}${blkMk}</div>`;
+        if (!groups.length) return `<div class="flow">${blkMk}${T.hint('Nenhum layout ainda: os exemplos de Grid para layouts, Figura e fundo e Elementos gráficos aparecem aqui sozinhos.')}</div>`;
         const fig = (it, f) => { const src = it.src || `${it.base}.webp`, nm = src.split('/').pop(); return `<figure class="flow ex-it" style="margin:0">
             <div class="gr-pic" style="aspect-ratio:${it.w} / ${it.h}"><img src="${src}"${it.base ? ` data-gbase="${it.base}"` : ''} alt="exemplo ${f.nome.toLowerCase()}" data-ph="${nm}" onload="T.exDl(this)" onerror="${it.base ? 'T.grid.ext(this)' : 'T.__missing(this, 260)'}"></div>
             <div class="ex-row"><span class="hint">${f.nome} · ${T.grid.ratio(f)}</span><a class="btn ex-dl" href="${src}" download="${nm}">↓ Baixar</a></div>
           </figure>`; };
-        return `<div class="flow">${T.opt('ex-layouts', 'Exemplos · Layouts', `<div class="flow">
+        return `<div class="flow">${blkMk}${T.opt('ex-layouts', 'Exemplos · Layouts', `<div class="flow">
           ${T.lbl('Layouts')}
           <div class="ex-filter" role="group" aria-label="Filtrar por formato"><button type="button" class="btn on" data-ex-filter="">Todos</button>${groups.map((g) => `<button type="button" class="btn" data-ex-filter="${g.f.id}">${g.f.nome}</button>`).join('')}</div>
           ${groups.map((g) => `<div class="box flow" data-ex-group="${g.f.id}">${T.lbl(`${g.f.nome} · ${T.grid.ratio(g.f)}`)}<div class="grid cols-${g.f.w / g.f.h >= 3 ? 2 : g.f.w / g.f.h < 0.7 ? 4 : 3}" data-zoom>${g.list.map((it) => fig(it, g.f)).join('')}</div></div>`).join('')}
-        </div>`)}${blkMk}</div>`;
+        </div>`)}</div>`;
       },
     },
 

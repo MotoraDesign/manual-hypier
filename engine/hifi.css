@@ -688,3 +688,6 @@ body.adm .dd .hd .badge{ cursor:pointer; }
 .ex-row .hint{ margin:0; }
 .ex-dl{ padding:5px 12px; font-size:12px; }
 .gr-pic{ outline:1px solid var(--line, rgba(127,127,127,.25)); outline-offset:0; }
+/* exemplos de layout: sempre com cantos retos (o arredondado cortava a arte e desencontrava do contorno) */
+.gr-pic, .gr-pic img, .lay-ex .box, .lay-ex img{ border-radius:0 !important; }
+.zm-img{ border-radius:0; }
