@@ -561,18 +561,16 @@
     refresh(fig) { const img = fig.querySelector('.im-pic img'); if (img) { delete img.dataset.fxBusy; FX.init(img); } },
     /* ferramenta: o visitante sobe uma foto, vê com/sem tratamento e baixa */
     tool(fig) {
-      const f = FX.of(fig), name = (fig.querySelector('.lbl') || {}).textContent || 'tratamento';
+      const f = FX.of(fig), name = ((fig.querySelector('.lbl') || {}).textContent || '').trim();
       const box = document.createElement('div'); box.className = 'fx-tool';
       box.innerHTML = `<div class="fx-card">
         <button type="button" class="fx-x" aria-label="Fechar">✕</button>
-        <div class="lbl">Aplicar tratamento · ${name}</div>
-        <p class="hint" style="margin:6px 0 14px">Escolha uma foto (JPG, PNG ou WebP). O tratamento é aplicado no seu navegador: a foto não é enviada para nenhum servidor.</p>
+        <div class="lbl" style="margin-bottom:14px">Aplicar tratamento${name ? ` · ${name}` : ''}</div>
         <label class="fx-drop"><input type="file" accept="image/*" hidden><span>Clique para escolher ou arraste uma foto aqui</span></label>
         <div class="fx-out" hidden>
           <div class="seg fx-seg"><button type="button" class="on" data-v="on">Com tratamento</button><button type="button" data-v="off">Sem tratamento</button></div>
           <img alt="prévia">
-          <div class="fx-btns"><button type="button" class="btn" data-dl="jpg">↓ Baixar JPG</button><button type="button" class="btn" data-dl="png">↓ Baixar PNG</button><button type="button" class="btn ghost" data-new>Outra foto</button></div>
-          <p class="hint fx-note">O resultado é muito próximo ao do Photoshop, mas não idêntico. Para arte final de impressão, aplique o tratamento no Photoshop.</p>
+          <div class="fx-btns"><button type="button" class="btn" data-dl="jpg">↓ Baixar JPG</button><button type="button" class="btn" data-dl="png">↓ Baixar PNG</button><button type="button" class="btn" data-dl="webp">↓ Baixar WebP</button><button type="button" class="btn ghost" data-new>Outra foto</button></div>
         </div>
         <p class="fx-err" hidden></p>
       </div>`;
@@ -599,13 +597,14 @@
         if (dl && src) {
           dl.disabled = true; const t = dl.textContent; dl.textContent = 'Processando…';
           setTimeout(() => {
-            const cv = FX.render(src, f, 6000), png = dl.dataset.dl === 'png';
+            const cv = FX.render(src, f, 6000), fmt = dl.dataset.dl, png = fmt === 'png';
             cv.toBlob((bl) => {
               const a = document.createElement('a'); a.href = URL.createObjectURL(bl);
-              a.download = String(file.name || 'foto').replace(/\.[^.]+$/, '') + '-tratada.' + (png ? 'png' : 'jpg');
+              /* navegador sem WebP no canvas (ex.: Safari) devolve PNG: o nome segue o formato real */
+              a.download = String(file.name || 'foto').replace(/\.[^.]+$/, '') + '-tratada.' + ({ 'image/png': 'png', 'image/webp': 'webp', 'image/jpeg': 'jpg' }[bl.type] || fmt);
               document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
               dl.disabled = false; dl.textContent = t;
-            }, png ? 'image/png' : 'image/jpeg', 0.92);
+            }, png ? 'image/png' : fmt === 'webp' ? 'image/webp' : 'image/jpeg', 0.92);
           }, 30);
         }
       });
