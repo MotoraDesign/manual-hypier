@@ -353,6 +353,9 @@ body.adm [data-zoom] img{ cursor:default; }
 .zm-close{ position:absolute; top:18px; right:18px; font-size:20px !important; }
 .el-pic{ aspect-ratio:4 / 5; overflow:hidden; }
 .el-pic, .el-pic img{ border-radius:0 !important; } /* elementos sem cantos arredondados: não cortar nada da arte */
+.im-pic{ aspect-ratio:4 / 5; overflow:hidden; }
+.im-pic img{ width:100%; height:100%; object-fit:cover; display:block; border-radius:0 !important; }
+.im-cfg img{ display:block; max-width:100%; height:auto; border:1px solid var(--line); border-radius:8px; }
 .el-exs + .el-exs{ margin-top:36px; }
 .el-pic.sq{ aspect-ratio:1 / 1; }
 .el-pic img{ width:100%; height:100%; object-fit:contain; display:block; }

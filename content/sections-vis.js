@@ -342,11 +342,26 @@
     {
       id: 'imagens', label: 'Uso de imagens', group: '04 · Layouts',
       crumb: 'Layouts', title: 'Uso de imagens',
-      sub: 'Tratamento gráfico das fotos nas peças.',
-      render: () => `<div class="flow">
-        <div class="grid cols-2">${T.pic('assets/fotos/tratamento-01.jpg', 'foto tratada · filtro 1', 220)}${T.pic('assets/fotos/tratamento-02.jpg', 'foto tratada · filtro 2', 220)}</div>
-        <div class="box">${T.body(`${P} Regras de tratamento: P&B, filtros, opacidade, recortes.`)}</div>
-      </div>`,
+      sub: 'Tratamento das fotos nas peças: filtros, cores e como configurá-los.',
+      render: () => {
+        /* brand.js → imagens: { texto, itens: [{ titulo, desc, src?, config? }] }. config: print da tela de configuração (Photoshop: saturação, gradient map...);
+           true = assets/fotos/tratamento/tratamento-NN-config.png, ou o caminho do arquivo. Sem config, não aparece. Fotos 4:5 (1200 × 1500) em assets/fotos/tratamento/tratamento-01.jpg...
+           src opcional aponta para outra foto do manual (ex.: as de Direção de imagem). Lista vazia oculta os exemplos. */
+        const I = B.imagens || {}, list = I.itens || [];
+        const n2 = (i) => String(i + 1).padStart(2, '0');
+        const card = (it, i) => { const src = it.src || `assets/fotos/tratamento/tratamento-${n2(i)}.jpg`; return `<figure class="flow el-card" style="margin:0">
+          ${it.titulo ? `<div class="lbl" style="margin:0">${it.titulo}</div>` : ''}
+          <div class="im-pic"><img src="${src}" alt="${it.titulo || 'foto de exemplo'}" data-ph="foto de exemplo · tratamento-${n2(i)}.jpg · 1200 × 1500 (4:5)" onerror="T.__missing(this, 320)"></div>
+          ${T.cap(`imagens|tratamento-${n2(i)}`, it.desc || '')}
+          ${it.config ? `<div class="im-cfg"><div class="lbl" style="margin:0 0 8px">Configuração</div><img src="${it.config === true ? `assets/fotos/tratamento/tratamento-${n2(i)}-config.png` : it.config}" alt="configuração do tratamento" data-ph="print da configuração · tratamento-${n2(i)}-config.png" onerror="T.__missing(this, 200)"></div>` : ''}
+        </figure>`; };
+        return `<div class="flow">
+        <div class="box flow">
+          ${T.body(I.texto || '[preencher] Regras de tratamento das fotos: cores, filtros, contraste, P&B, opacidade.')}
+          ${list.length ? `<div class="grid cols-2" data-zoom>${list.map(card).join('')}</div>` : ''}
+        </div>
+      </div>`;
+      },
     },
     {
       id: 'aplicacao-layout', label: 'Aplicação em layouts', group: '04 · Layouts',

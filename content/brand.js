@@ -238,6 +238,12 @@ window.BRAND = {
     ],
   },
 
+  /* ---- Uso de imagens (Layouts → Uso de imagens): sem tratamento específico; usa as fotos de Direção de imagem ---- */
+  imagens: {
+    texto: 'As fotos devem ter as mesmas cores da paleta da marca, com cores vivas, bem iluminadas e saturadas.',
+    itens: [1, 2].flatMap((n) => [1, 2, 3].map((k) => ({ titulo: '', desc: '', src: `assets/fotos/direcao/${n}-exemplo-0${k}.jpg` }))),
+  },
+
   fonts: {
     /* download: arquivo ou .zip em assets/fonts/ · license: arquivo de licença ou URL do site da fundição. Vazio = botão desativado.
        importante: aviso em destaque (vazio oculta; também dá pra ocultar em Módulos do projeto) · weightNames: { 800: 'Black' } (padrão: Regular, Bold...)

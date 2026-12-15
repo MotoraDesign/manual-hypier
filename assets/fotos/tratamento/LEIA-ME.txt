@@ -1,0 +1,9 @@
+Uso de imagens (Layouts → Uso de imagens): exemplos de tratamento das fotos.
+
+FORMATO: JPG 4:5 vertical, 1200 × 1500 px. Nomes: tratamento-01.jpg, tratamento-02.jpg ...
+Um arquivo por item de content/brand.js → imagens.itens, na mesma ordem.
+Cada item: titulo (ex.: Filtro 1, Antes / Depois) e desc (como configurar o tratamento: P&B, contraste, saturação, grão, opacidade...).
+PRINT DA CONFIGURAÇÃO (opcional): tratamento-01-config.png, print da tela do Photoshop (saturação, gradient map,
+curvas...). Ative no item com config: true. Qualquer tamanho; o manual mostra inteiro, abaixo da foto.
+Se a marca não tem tratamento específico, os itens podem apontar para outras fotos do manual (campo src).
+No arquivo de placeholders (Figma/Illustrator): pranchetas "tratamento-01", "tratamento-02"...

@@ -5,7 +5,7 @@ cliente/ ............... Estratégia → Cliente ideal (persona + 2 do universo,
 persona.jpg ............ Personalidade → Brand persona (foto grande do trio)
 persona-universo-01..02.jpg  Personalidade → Brand persona (2 menores: universo da persona)
 direcao/ .............. Personalidade → Direção de imagens (exemplos e 'evite' por categoria; ver LEIA-ME da pasta)
-tratamento-01..02.jpg .. Layouts → Uso de imagens
+tratamento/ ............ Layouts → Uso de imagens (ver LEIA-ME da pasta)
 dress-code/ ............ Cultura → Dress code
 arquitetura/ ........... Experiência → Direcionamento arquitetônico
 produto/ ............... Experiência → Características
