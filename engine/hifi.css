@@ -691,3 +691,12 @@ body.adm .dd .hd .badge{ cursor:pointer; }
 /* exemplos de layout: sempre com cantos retos (o arredondado cortava a arte e desencontrava do contorno) */
 .gr-pic, .gr-pic img, .lay-ex .box, .lay-ex img{ border-radius:0 !important; }
 .zm-img{ border-radius:0; }
+/* Downloads: cards com prévia */
+.dl-card{ padding:16px; display:flex; flex-direction:column; gap:12px; }
+.dl-prev{ height:140px; border-radius:12px; border:1px solid var(--line); background:var(--paper); display:flex; align-items:center; justify-content:center; padding:20px; overflow:hidden; }
+.dl-prev.dl-img{ padding:0; }
+.dl-prev.dl-img img{ width:100%; height:100%; object-fit:cover; border-radius:0; display:block; }
+.dl-fprev{ font-size:44px; line-height:1; color:var(--primary); white-space:nowrap; }
+.dl-fspec{ width:100%; height:64px; -webkit-mask-position:center; mask-position:center; }
+.dl-ttl{ font-family:var(--font-display); font-weight:800; font-size:18px; color:var(--primary); }
+.dl-btns{ display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; }

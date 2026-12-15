@@ -1,0 +1,5 @@
+Templates editáveis (Recursos → Downloads → Templates).
+
+templates-svg.zip ..... um único .zip com todos os templates em SVG (o botão "Baixar templates · ZIP" baixa este arquivo)
+Caminho e texto em brand.js → downloads.templates = { arquivo, desc }. Sem a linha "templates", o bloco some;
+também dá para ocultar em Módulos do projeto → "Downloads · Templates".

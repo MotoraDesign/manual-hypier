@@ -270,6 +270,9 @@ window.BRAND = {
     extras: [],
   },
 
+  /* ---- Downloads: templates em SVG num .zip (assets/templates/templates-svg.zip). Sem a linha "templates", o bloco some ---- */
+  downloads: {},
+
   fonts: {
     /* download: arquivo ou .zip em assets/fonts/ · license: arquivo de licença ou URL do site da fundição. Vazio = botão desativado.
        importante: aviso em destaque (vazio oculta; também dá pra ocultar em Módulos do projeto) · weightNames: { 800: 'Black' } (padrão: Regular, Bold...)

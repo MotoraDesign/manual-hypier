@@ -467,19 +467,28 @@
           </div>
           ${T.hint('Cada pacote reúne todas as versões de cor da assinatura (principal, positiva, negativa e demais cores) no formato escolhido. Em “Baixar tudo”, todas as assinaturas e cores em um único arquivo.')}
           <div class="grid cols-2">${(B.signatures || []).map((sg) => `<div class="box flow" style="padding:16px; display:flex; flex-direction:column; gap:12px">
-            <div style="height:140px; border-radius:12px; background:#fff; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; padding:20px"><img src="${B.signaturesDir}/${sg.id}-principal.svg" alt="${sg.label}" style="max-width:100%; max-height:100%; object-fit:contain; display:block" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'hint',textContent:this.getAttribute('src')}))"></div>
+            <div style="height:140px; border-radius:12px; background:#fff; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; padding:20px"><img src="${B.signaturesDir}/${sg.id}-principal.svg" alt="${sg.label}" style="max-width:100%; max-height:100%; object-fit:contain; display:block" onload="T.__dlBg(this)" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'hint',textContent:this.getAttribute('src')}))"></div>
             <div style="font-family:var(--font-display); font-weight:800; font-size:18px; color:var(--primary)">${sg.label}</div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto">${FMT.map((f) => `<a class="btn accent" href="${pk}/${sg.id}-${f}.zip" download>↓ ${f.toUpperCase()}</a>`).join('')}</div>
           </div>`).join('')}</div>
         </div>`;
-        return sigs + `<div class="grid cols-2" style="margin-top:16px">${[
-        ['Tipografia', [F.display, F.text, F.sub].filter(Boolean).map((f) => f.family).join(' · '), ''],
-        ['Paleta', 'ASE · HEX · CSS', ''],
-        ['Templates', 'peças-modelo editáveis', ''],
-      ].map(([t, s, href]) => `<div class="box" style="display:flex; align-items:center; justify-content:space-between; gap:12px">
-          <div><div style="font-family:var(--font-display); font-weight:800; font-size:20px; color:var(--primary)">${t}</div>${T.hint(s)}</div>
-          <a class="btn accent" ${href ? `href="${href}" download` : 'aria-disabled="true"'}>↓ Baixar</a>
-        </div>`).join('')}</div>`;
+        /* tipografia: uma prévia por fonte (espécime em imagem quando a licença não permite web) + baixar ou link da plataforma */
+        const fprev = (k, f) => { const w = (f.weights || [400])[0], sp = (f.specimens || {})[w];
+          return sp ? `<div class="fp-spec dl-fspec" style="-webkit-mask-image:url('${sp}'); mask-image:url('${sp}')"></div>` : `<div class="dl-fprev" style="font-family:${fontFamily(k)}; font-weight:${w}">Aa Bb Cc 123</div>`; };
+        const fcard = (k, f) => `<div class="box flow dl-card">
+            <div class="dl-prev">${fprev(k, f)}</div>
+            <div><div class="dl-ttl">${f.family}</div>${T.hint(f.role || '')}</div>
+            <div class="dl-btns">${f.download ? `<a class="btn accent" href="${f.download}" download>↓ Baixar fonte</a>` : ''}${f.link ? `<a class="btn${f.download ? '' : ' accent'}" href="${f.link}" target="_blank" rel="noopener">${f.download ? (f.system || 'Página da fonte') : `Baixar no ${f.system || 'site da fonte'}`} ↗</a>` : ''}${f.license ? `<a class="btn" href="${f.license}"${/^https?:/.test(f.license) ? ' target="_blank" rel="noopener"' : ' download'}>Licença</a>` : ''}${!f.download && !f.link ? '<a class="btn accent" aria-disabled="true" title="Falta o download ou o link da fonte em brand.js">↓ Baixar fonte</a>' : ''}</div>
+          </div>`;
+        const FONTS = [['display', F.display], ['text', F.text], ...(F.apoio || []).map((f, i) => ['apoio-' + i, f]), ...(F.sub && F.sub.family ? [['sub', F.sub]] : [])].filter(([, f]) => f && f.family);
+        const blkFonts = FONTS.length ? T.opt('dl-fontes', 'Downloads · Tipografia', `<div class="box flow">${T.lbl('Tipografia')}<div class="grid cols-2">${FONTS.map(([k, f]) => fcard(k, f)).join('')}</div></div>`) : '';
+        /* templates: um .zip com todos os templates em SVG. brand.js → downloads.templates = { arquivo, desc } · sem arquivo oculta o bloco */
+        const TP = (B.downloads || {}).templates || {};
+        const blkTpl = TP.arquivo !== undefined ? T.opt('dl-templates', 'Downloads · Templates', `<div class="box" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+            <div>${T.lbl('Templates')}${T.hint(TP.desc || 'Peças-modelo editáveis em SVG, num único arquivo .zip.')}</div>
+            ${TP.arquivo ? `<a class="btn accent" href="${TP.arquivo}"${/^https?:/.test(TP.arquivo) ? ' target="_blank" rel="noopener"' : ' download'}>↓ Baixar templates · ZIP</a>` : '<a class="btn accent" aria-disabled="true" title="Falta o arquivo .zip em brand.js">↓ Baixar templates · ZIP</a>'}
+          </div>`) : '';
+        return `<div class="flow">${sigs}${blkFonts}${blkTpl}</div>`;
       },
     },
   ];

@@ -212,6 +212,12 @@ A página Exemplos se monta sozinha: reúne, por formato e com botão de baixar,
 
 ---
 
+## 5b. Templates · `assets/templates/` (opcional)
+
+`templates-svg.zip`: um único arquivo com todos os templates editáveis em SVG, baixado em Recursos → Downloads. Caminho em `brand.js → downloads.templates`. Sem essa linha, o bloco some.
+
+---
+
 ## 6. Sub-marcas · `assets/submarcas/` (só se existirem)
 
 Use o nome da sub-marca sem acento como prefixo (ex.: `produto-a`):
