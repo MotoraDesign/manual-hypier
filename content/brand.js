@@ -275,7 +275,7 @@ window.BRAND = {
   },
 
   /* ---- Downloads: templates em SVG num .zip (assets/templates/templates-svg.zip). Sem a linha "templates", o bloco some ---- */
-  downloads: {},
+  downloads: { templates: { arquivo: 'assets/templates/templates-svg.zip', desc: 'Os 13 layouts de Grid para layouts em SVG editável (quadrado, retrato, vertical, horizontal e banner), num único .zip.' } },
 
   fonts: {
     /* download: arquivo ou .zip em assets/fonts/ · license: arquivo de licença ou URL do site da fundição. Vazio = botão desativado.
