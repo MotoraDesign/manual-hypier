@@ -739,3 +739,6 @@ body.side-collapsed .nav-open{ display:flex; }
 .nav .nav-cta:hover{ border-color:var(--primary); color:var(--primary); background:transparent; }
 .nav .nav-cta.active{ background:var(--primary); border-color:var(--primary); color:var(--on-primary); }
 .part-header.solo .psub{ display:none; }
+/* título de grupo desligado: apagado pela cor (não pela opacidade) para o aviso do hover aparecer nítido */
+.nav .nav-label.off{ opacity:1; position:relative; cursor:not-allowed; color:color-mix(in srgb, var(--ink-faint) 45%, transparent); }
+.nav .nav-label.off[data-tip]:hover::after{ left:0; transform:none; text-transform:none; letter-spacing:0; }
