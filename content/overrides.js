@@ -82,6 +82,16 @@ window.OVERRIDES = {
     "assets/diagramas/uso-incorreto-03a.svg",
     "assets/diagramas/uso-incorreto-03b.svg"
    ]
+  ],
+  "imagens|g8fo0w4": [
+   [
+    "assets/fotos/direcao/2-exemplo-01.jpg",
+    "assets/fotos/direcao/2-exemplo-02.jpg",
+    "assets/fotos/direcao/1-exemplo-01.jpg",
+    "assets/fotos/direcao/1-exemplo-02.jpg",
+    "assets/fotos/direcao/1-exemplo-03.jpg",
+    "assets/fotos/direcao/2-exemplo-03.jpg"
+   ]
   ]
  },
  "sigbg": {
@@ -190,5 +200,25 @@ window.OVERRIDES = {
    ],
    "label": ""
   }
- ]
+ ],
+ "filtros": {
+  "tratamento-04": {
+   "brilho": 15,
+   "contraste": 10,
+   "saturacao": 15,
+   "temperatura": 0,
+   "pb": 0,
+   "gradiente": null,
+   "intensidade": 100
+  },
+  "tratamento-05": {
+   "brilho": 15,
+   "contraste": 10,
+   "saturacao": 15,
+   "temperatura": 0,
+   "pb": 0,
+   "gradiente": null,
+   "intensidade": 100
+  }
+ }
 };
