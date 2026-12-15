@@ -388,10 +388,10 @@
           </figure>`; };
         const caps = (f) => (Array.isArray(f.exemplos) ? f.exemplos : Array(+f.exemplos || 0).fill(''));
         const FX = F.filter((f) => caps(f).length);
-        const blkEx = FX.length ? T.opt('grid-exemplos', 'Grid · Exemplos por formato', `<div class="box flow gr-exbox">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">${T.lbl('Exemplos por formato')}<button type="button" class="btn gr-tg" data-gr-toggle aria-pressed="false">Mostrar grid</button></div>
+        const blkEx = FX.length ? T.opt('grid-exemplos', 'Grid · Exemplos por formato', `<div class="box flow gr-exbox gr-on">
+            ${T.lbl('Exemplos por formato')}
             ${G.exemplosTexto ? T.body(G.exemplosTexto) : ''}
-            ${FX.map((f) => `<div class="flow"><div class="gr-fmt">${f.nome} · ${T.grid.ratio(f)}</div><div class="grid cols-${f.w / f.h >= 3 ? 2 : 3}" data-zoom>${caps(f).map((cp, i) => ex(f, i, cp)).join('')}</div></div>`).join('')}
+            ${FX.map((f) => `<div class="flow"><div class="gr-fmtrow"><div class="gr-fmt">${f.nome} · ${T.grid.ratio(f)}</div><button type="button" class="btn gr-tg" data-gr-toggle aria-pressed="true">Ocultar grid</button></div><div class="grid cols-${f.w / f.h >= 3 ? 2 : 3}" data-zoom>${caps(f).map((cp, i) => ex(f, i, cp)).join('')}</div></div>`).join('')}
           </div>`) : '';
         /* 3. aplicações a evitar (4:5) */
         const card = (kind, i, cap) => { const file = `layout-${kind === 'ok' ? 'correto' : 'indevido'}-${n2(i)}.svg`; return `<figure class="dd ${kind} flow el-card" style="margin:0">

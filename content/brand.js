@@ -256,7 +256,11 @@ window.BRAND = {
       { id: 'horizontal', nome: 'Horizontal', w: 1920, h: 1080, uso: 'slides, vídeos e capas', exemplos: 3 },
       { id: 'banner', nome: 'Banner', w: 1584, h: 396, uso: 'capa de LinkedIn e banners de site', exemplos: 2 },
     ],
-    indevidos: { texto: '', itens: Array(3).fill('') },
+    indevidos: { texto: '', itens: [
+      'Não aplique títulos longos com quebras e texto com a capitular vazia ao mesmo tempo.',
+      'Não crie espaços entre as linhas do título.',
+      'Não componha títulos com mais de 5 linhas e/ou crie composições com mais de dois eixos de alinhamento.',
+    ] },
     proporcao: { itens: [] },
   },
 

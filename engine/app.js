@@ -418,6 +418,11 @@
     const t = thumbs[i], row = t.parentElement;
     row.scrollTo({ left: t.offsetLeft - row.clientWidth / 2 + t.clientWidth / 2, behavior: 'smooth' });
   }
+  /* grid para layouts: liga/desliga o grid de todo o bloco (os botões de cada formato andam juntos) */
+  function grSet(bx, on) {
+    if (!bx) return; bx.classList.toggle('gr-on', on);
+    bx.querySelectorAll('[data-gr-toggle]').forEach((b) => { b.setAttribute('aria-pressed', on); b.textContent = on ? 'Ocultar grid' : 'Mostrar grid'; });
+  }
   /* ---------- ampliar imagens: clique numa imagem de um grupo [data-zoom] abre em tela cheia; ← → passam, Esc fecha (fora do modo edição) ---------- */
   (function zoom() {
     let list = [], idx = 0, box = null;
@@ -434,9 +439,11 @@
       const dd = img.closest('.dd'), kind = dd ? (dd.classList.contains('no') ? 'no' : dd.classList.contains('ok') ? 'ok' : '') : '';
       const tag = box.querySelector('.zm-tag'); tag.hidden = !kind; tag.className = 'zm-tag ' + kind; tag.textContent = kind === 'no' ? '✕ Evite' : '✓ Correto';
       box.querySelector('.zm-img').className = 'zm-img ' + kind;
-      /* grid para layouts: com o grid ligado, a camada também aparece ampliada */
-      const gov = img.closest('.gr-on') && img.parentElement.querySelector('.gr-ov');
+      /* grid para layouts: a camada também aparece ampliada, com botão próprio de ligar/desligar */
+      const gov = img.closest('.gr-pic') && img.parentElement.querySelector('.gr-ov'), gon = !!img.closest('.gr-on');
       box.querySelector('.zm-ov').innerHTML = gov ? gov.outerHTML : '';
+      box.querySelector('.zm-ov').hidden = !gon;
+      const zg = box.querySelector('.zm-grid'); zg.hidden = !gov; zg.textContent = gon ? 'Ocultar grid' : 'Mostrar grid'; zg.setAttribute('aria-pressed', gon);
       box.querySelector('.zm-n').textContent = list.length > 1 ? `${idx + 1} / ${list.length}` : '';
       box.querySelectorAll('.zm-prev, .zm-next').forEach((b) => { b.hidden = list.length < 2; });
     };
@@ -444,6 +451,7 @@
     const go = (d) => { idx = (idx + d + list.length) % list.length; show(); };
     document.addEventListener('click', (e) => {
       if (box) {
+        if (e.target.closest('.zm-grid')) { const im = list[idx], bx = im && im.closest('.gr-exbox'); grSet(bx, !(bx && bx.classList.contains('gr-on'))); return show(); }
         if (e.target.closest('.zm-prev')) return go(-1);
         if (e.target.closest('.zm-next')) return go(1);
         if (e.target.closest('.zm-close') || !e.target.closest('.zm-img')) return close();
@@ -455,7 +463,7 @@
       list = [...grp.querySelectorAll('[data-zoom] img')].filter((x) => !x.closest('.imgph') && x.naturalWidth);
       idx = Math.max(0, list.indexOf(img));
       box = document.createElement('div'); box.className = 'zm';
-      box.innerHTML = '<button type="button" class="zm-close" aria-label="Fechar">✕</button><button type="button" class="zm-prev" aria-label="Anterior">‹</button><figure><div class="zm-ttl"></div><span class="zm-tag" hidden></span><div class="zm-wrap"><img class="zm-img" alt=""><span class="zm-ov"></span></div><figcaption class="zm-cap"></figcaption><div class="zm-n"></div></figure><button type="button" class="zm-next" aria-label="Próxima">›</button>';
+      box.innerHTML = '<button type="button" class="zm-close" aria-label="Fechar">✕</button><button type="button" class="zm-prev" aria-label="Anterior">‹</button><figure><div class="zm-ttl"></div><button type="button" class="btn gr-tg zm-grid" hidden></button><span class="zm-tag" hidden></span><div class="zm-wrap"><img class="zm-img" alt=""><span class="zm-ov"></span></div><figcaption class="zm-cap"></figcaption><div class="zm-n"></div></figure><button type="button" class="zm-next" aria-label="Próxima">›</button>';
       document.body.appendChild(box); document.body.style.overflow = 'hidden'; show();
     });
     document.addEventListener('keydown', (e) => {
@@ -473,7 +481,7 @@
   /* ---------- interações (delegadas, montadas uma vez) ---------- */
   document.addEventListener('click', (e) => {
     const grt = e.target.closest('[data-gr-toggle]');
-    if (grt) { const on = grt.getAttribute('aria-pressed') !== 'true', bx = grt.closest('.gr-exbox'); grt.setAttribute('aria-pressed', on); grt.textContent = on ? 'Ocultar grid' : 'Mostrar grid'; if (bx) bx.classList.toggle('gr-on', on); return; }
+    if (grt) { grSet(grt.closest('.gr-exbox'), grt.getAttribute('aria-pressed') !== 'true'); return; }
 
     const goto = e.target.closest('[data-goto]');
     if (goto) { if (goto.classList.contains('off') && !document.body.classList.contains('adm')) return; go(goto.dataset.goto); return; }
