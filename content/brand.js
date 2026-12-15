@@ -195,6 +195,7 @@ window.BRAND = {
       },
       {
         nome: 'Mascote com pernas',
+        uso: 'Os mascotes apresentam duas variações: com pernas e sem pernas.',
         corretos: { texto: 'Os mascotes com pernas devem ser aplicados seguindo os exemplos abaixo:', itens: [
           'Eles devem sempre estar com os pés em algum plano (recurso gráfico ou borda do layout).',
           'Sangrado no layout.',
@@ -208,6 +209,7 @@ window.BRAND = {
       },
       {
         nome: 'Mascote sem pernas',
+        uso: 'Os mascotes apresentam duas variações: com pernas e sem pernas.',
         corretos: { texto: 'Os mascotes sem pernas devem ser aplicados seguindo os exemplos abaixo:', itens: [
           'Acompanhando o título.',
           'Sangrado no layout, como se o mascote estivesse "espiando".',
@@ -221,7 +223,8 @@ window.BRAND = {
       },
       {
         nome: 'Padrão',
-        corretos: { texto: 'Os padrões criados a partir da repetição do logotipo devem ser aplicados de forma pontual, em layouts de grande impacto e sempre nas cores preto e branco. Abaixo, alguns exemplos devidos:', itens: [
+        uso: 'Os padrões criados a partir da repetição do logotipo devem ser aplicados de forma pontual, em layouts de grande impacto e sempre nas cores preto e branco.',
+        corretos: { texto: 'Abaixo, alguns exemplos devidos:', itens: [
           'Fundo para aplicação de imagens na máscara redonda.',
           'Aplicação em negativo.',
           'Aplicação em metade da página.',

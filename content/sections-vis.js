@@ -330,7 +330,7 @@
         const C = E.composicao || {};
         return `<div class="flow">
         ${ITENS.length ? box('Os elementos', `${TXT ? T.body(TXT) : ''}${grid(ITENS.map((g, i) => card('', `elemento-${n2(i)}.svg`, g.nome || `Elemento ${i + 1}`)).join(''), Math.min(ITENS.length, 4))}`) : ''}
-        ${ITENS.map((g, i) => box(g.nome || `Elemento ${i + 1}`, exs(g.corretos, 'ok', `elemento-${n2(i)}-`) + exs(g.indevidos, 'no', `elemento-${n2(i)}-`))).join('')}
+        ${ITENS.map((g, i) => { const ex = exs(g.corretos, 'ok', `elemento-${n2(i)}-`) + exs(g.indevidos, 'no', `elemento-${n2(i)}-`); return ex || g.uso ? box(g.nome || `Elemento ${i + 1}`, (g.uso ? T.body(g.uso) : '') + ex) : ''; }).join('')}
         ${C.itens && C.itens.length ? box('Composição', `${C.texto ? T.body(C.texto) : ''}${grid(C.itens.map((c, i) => card('ok', `composicao-${n2(i)}.svg`, c.titulo || 'Composição', c.desc)).join(''))}`) : ''}
         ${box('Aplicações corretas', exs(E.corretos, 'ok', ''))}
         ${box('Aplicações a evitar', exs(E.indevidos, 'no', ''))}
