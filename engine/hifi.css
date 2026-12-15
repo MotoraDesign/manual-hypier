@@ -772,3 +772,4 @@ body.side-collapsed .nav-open{ display:flex; }
 .box.ed > .flow + .flow{ margin-top:36px; }
 .ed-h{ margin-bottom:12px; }
 .ed-h + .copytext{ margin-top:0 !important; }
+.flow > .acc-list + *, .flow > .box.ed:has(> .acc-list:last-child) + *{ margin-top:48px; }
