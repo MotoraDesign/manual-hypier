@@ -4,7 +4,10 @@ window.OVERRIDES = {
  "titles": {},
  "subs": {},
  "images": {},
- "removed": [],
+ "removed": [
+  "imagens|b|3",
+  "imagens|b|5"
+ ],
  "added": {
   "pos-tomdevoz": [],
   "usos-indevidos": [
@@ -87,10 +90,9 @@ window.OVERRIDES = {
    [
     "assets/fotos/direcao/2-exemplo-01.jpg",
     "assets/fotos/direcao/2-exemplo-02.jpg",
+    "assets/fotos/direcao/2-exemplo-03.jpg",
     "assets/fotos/direcao/1-exemplo-01.jpg",
-    "assets/fotos/direcao/1-exemplo-02.jpg",
-    "assets/fotos/direcao/1-exemplo-03.jpg",
-    "assets/fotos/direcao/2-exemplo-03.jpg"
+    "assets/fotos/direcao/1-exemplo-02.jpg"
    ]
   ]
  },
@@ -212,6 +214,15 @@ window.OVERRIDES = {
    "intensidade": 100
   },
   "tratamento-05": {
+   "brilho": 15,
+   "contraste": 10,
+   "saturacao": 15,
+   "temperatura": 0,
+   "pb": 0,
+   "gradiente": null,
+   "intensidade": 100
+  },
+  "tratamento-06": {
    "brilho": 15,
    "contraste": 10,
    "saturacao": 15,
