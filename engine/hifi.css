@@ -359,6 +359,8 @@ body.adm [data-zoom] img{ cursor:default; }
 .im-fxbar{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
 .adm-fx{ display:flex; flex-direction:column; gap:6px; }
 .adm-fxrow{ display:grid !important; grid-template-columns:120px 1fr 44px; gap:10px; align-items:center; font-size:13px; }
+.adm-fxgrow{ grid-template-columns:30px 70px 1fr 44px !important; }
+.adm-fxgrow input[type=color]{ width:44px; height:30px; padding:0; border:1px solid var(--line); border-radius:8px; background:none; }
 .adm-fxrow output{ text-align:right; font-variant-numeric:tabular-nums; }
 .fx-tool{ position:fixed; inset:0; z-index:9998; background:rgba(0,0,0,.75); display:flex; align-items:center; justify-content:center; padding:24px; }
 .fx-card{ position:relative; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:var(--radius); padding:24px; width:min(720px, 100%); max-height:calc(100vh - 48px); overflow:auto; }

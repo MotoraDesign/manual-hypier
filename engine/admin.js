@@ -867,7 +867,9 @@
   function fxEditor(fig) {
     const key = fig.dataset.fxkey, img = fig.querySelector('.im-pic img'), FX = T.fx, pal = T.ffPalette();
     const cur = Object.assign({ brilho: 0, contraste: 0, saturacao: 0, temperatura: 0, pb: 0, gradiente: null, intensidade: 100 }, JSON.parse(JSON.stringify(FX.of(fig) || {})));
-    const csel = (i, h) => `<select data-g="${i}">${pal.map((c) => `<option value="${c.hex}"${String(h).toUpperCase() === c.hex.toUpperCase() ? ' selected' : ''}>${esc(c.name)} · ${c.hex}</option>`).join('')}</select>`;
+    /* cores da paleta em destaque + "Outra cor" (seletor livre) */
+    const inPal = (h) => pal.some((c) => c.hex.toUpperCase() === String(h).toUpperCase());
+    const csel = (i, h) => `<select data-g="${i}"><optgroup label="Paleta da marca">${pal.map((c) => `<option value="${c.hex}"${String(h).toUpperCase() === c.hex.toUpperCase() ? ' selected' : ''}>${esc(c.name)} · ${c.hex}</option>`).join('')}</optgroup><option value="custom"${inPal(h) ? '' : ' selected'}>Outra cor…</option></select><input type="color" data-gc="${i}" value="${/^#[0-9a-f]{6}$/i.test(h) ? h : '#888888'}"${inPal(h) ? ' hidden' : ''}>`;
     const m = modal(`<h3>Editar tratamento</h3>
       <p class="hint">A foto do exemplo deve ser a original, sem tratamento. Os ajustes aparecem na hora na foto da página.</p>
       <div class="adm-fx">${FX.keys.map(([k, lb, mn, mx]) => `<label class="adm-fxrow"><span>${lb}</span><input type="range" min="${mn}" max="${mx}" value="${cur[k] || 0}" data-k="${k}"><output>${cur[k] || 0}</output></label>`).join('')}</div>
@@ -879,15 +881,22 @@
       </div>
       <div class="adm-row"><button type="button" data-reset style="margin-right:auto">Sem tratamento</button><button type="button" data-close>Cancelar</button><button type="button" class="pri" data-save>Salvar</button></div>`);
     const gbox = m.querySelector('[data-gbox]'), gsel = m.querySelector('[data-gsel]');
-    const drawG = () => { const g = cur.gradiente || []; gsel.innerHTML = g.map((h, i) => `<div class="adm-ffrow adm-ffrow2"><i style="background:${h}"></i><span>${i === 0 ? 'Sombras' : i === g.length - 1 ? 'Luzes' : 'Meios-tons'}</span>${csel(i, h)}</div>`).join(''); m.querySelector('[data-g3]').hidden = g.length >= 3; };
+    const drawG = () => { const g = cur.gradiente || []; gsel.innerHTML = g.map((h, i) => `<div class="adm-ffrow adm-ffrow2 adm-fxgrow"><i style="background:${h}"></i><span>${i === 0 ? 'Sombras' : i === g.length - 1 ? 'Luzes' : 'Meios-tons'}</span>${csel(i, h)}</div>`).join(''); m.querySelector('[data-g3]').hidden = g.length >= 3; };
     let t = 0; const preview = () => { clearTimeout(t); t = setTimeout(() => {
       if (!img || !img.dataset.fxOrig) return; const o = new Image();
       o.onload = () => { try { img.dataset.fxBusy = 1; img.src = FX.render(o, cur, 1000).toDataURL('image/jpeg', 0.85); } catch (e) {} };
       o.src = img.dataset.fxOrig; }, 120); };
-    m.addEventListener('input', (e) => { const k = e.target.dataset.k; if (k) { cur[k] = +e.target.value; e.target.nextElementSibling.value = e.target.value; preview(); } });
+    m.addEventListener('input', (e) => {
+      if (e.target.dataset.gc !== undefined) { cur.gradiente[+e.target.dataset.gc] = e.target.value; const sw = e.target.parentElement.querySelector('i'); if (sw) sw.style.background = e.target.value; preview(); return; }
+      const k = e.target.dataset.k; if (k) { cur[k] = +e.target.value; e.target.nextElementSibling.value = e.target.value; preview(); } });
     m.addEventListener('change', (e) => {
       if (e.target.matches('[data-gon]')) { cur.gradiente = e.target.checked ? [pal[0] ? pal[0].hex : '#000000', (pal[pal.length - 1] || {}).hex || '#FFFFFF'] : null; gbox.hidden = !e.target.checked; drawG(); preview(); }
-      if (e.target.dataset.g !== undefined) { cur.gradiente[+e.target.dataset.g] = e.target.value; drawG(); preview(); }
+      if (e.target.dataset.g !== undefined) {
+        const i = +e.target.dataset.g;
+        if (e.target.value === 'custom') { const ci = e.target.parentElement.querySelector(`[data-gc="${i}"]`); ci.hidden = false; cur.gradiente[i] = ci.value; preview(); try { ci.showPicker ? ci.showPicker() : ci.click(); } catch (x) {} return; }
+        cur.gradiente[i] = e.target.value;
+        drawG(); preview();
+      }
     });
     m.querySelector('[data-g3]').addEventListener('click', () => { const g = cur.gradiente; g.splice(1, 0, (pal[1] || pal[0] || { hex: '#888888' }).hex); drawG(); preview(); });
     const done = (val) => { commit((d) => { d.filtros = Object.assign({}, d.filtros, { [key]: val }); }); window.__FXD = D; T.fx.refresh(fig); m.remove(); };
