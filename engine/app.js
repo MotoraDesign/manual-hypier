@@ -480,6 +480,9 @@
   });
   /* ---------- interações (delegadas, montadas uma vez) ---------- */
   document.addEventListener('click', (e) => {
+    const exf = e.target.closest('[data-ex-filter]');
+    if (exf) { const pg = exf.closest('.panel') || document, v = exf.dataset.exFilter; pg.querySelectorAll('[data-ex-filter]').forEach((b) => b.classList.toggle('on', b === exf)); pg.querySelectorAll('[data-ex-group]').forEach((g) => { g.hidden = !!v && g.dataset.exGroup !== v; }); return; }
+
     const grt = e.target.closest('[data-gr-toggle]');
     if (grt) { grSet(grt.closest('.gr-exbox'), grt.getAttribute('aria-pressed') !== 'true'); return; }
 

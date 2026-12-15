@@ -204,13 +204,11 @@ O grid **não é imagem**: o manual desenha os diagramas a partir de `brand.js �
 
 ---
 
-## 5. Exemplos de layouts · `assets/events/`
+## 5. Exemplos de layouts
 
-As peças aplicadas que aparecem no carrossel de Exemplos.
-```
-exemplo-01.png   exemplo-02.png   …   exemplo-08.png
-```
-O manual mostra quantos arquivos existirem nessa sequência, até o número definido no conteúdo (8 no template). Para ter mais, continue a numeração e avise quem edita o conteúdo. Pode ser JPG em vez de PNG, desde que o conteúdo também seja ajustado. O mais simples é manter PNG.
+A página Exemplos se monta sozinha: reúne, por formato e com botão de baixar, os exemplos de **Grid para layouts**, os exemplos corretos de **Figura e fundo** e os exemplos corretos de **Elementos gráficos** (sem repetir arquivos). Não há arquivo próprio para subir. Peças extras, que não aparecem em outra página, entram em `brand.js → exemplos.extras = [{ src, w, h }]`.
+
+**Mockups** · `assets/mockups/mockup-01.webp`, `02`... (só aparecem nessa página, em carrossel). Uma legenda por imagem em `brand.js → exemplos.mockups`. WebP com cerca de 1600 px de largura, proporção livre, sem anotações de prancheta. Dá para ir adicionando ao longo do tempo.
 
 ---
 

@@ -503,6 +503,8 @@
         (root || document).querySelectorAll('.gr-pic[data-gf]').forEach((p) => { const f = F.find((x) => x.id === p.dataset.gf); const o = p.querySelector('.gr-ov'); if (f && o) o.outerHTML = T.grid.svg(f, c, 'ov'); });
       },
     },
+    /* Exemplos: o botão de baixar aponta para o arquivo que carregou de fato (.webp, .svg...) */
+    exDl(img) { const a = img.closest('figure') && img.closest('figure').querySelector('.ex-dl'); if (!a) return; const u = img.currentSrc || img.src; a.href = u; a.download = decodeURIComponent(u.split('?')[0].split('/').pop()); },
     /* arquivo ainda não enviado → mostra o placeholder com o caminho esperado */
     /* assinatura sem arquivo nesta versão de cor: avisa no quadro e desativa o download (sem destruir o quadro) */
     __sigMissing(img) {

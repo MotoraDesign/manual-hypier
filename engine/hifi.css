@@ -680,3 +680,11 @@ body.adm .dd .hd .badge{ cursor:pointer; }
 .zm-wrap{ position:relative; display:inline-block; line-height:0; }
 .zm-wrap .gr-ov{ position:absolute; inset:0; pointer-events:none; }
 .zm-wrap .zm-img{ max-width:min(1100px, calc(100vw - 140px)); }
+/* Exemplos: galeria por formato com download */
+.ex-filter{ display:flex; flex-wrap:wrap; gap:8px; }
+.ex-filter .btn{ padding:6px 16px; font-size:13px; }
+.ex-filter .btn.on{ background:var(--accent); color:#fff; border-color:transparent; }
+.ex-row{ display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+.ex-row .hint{ margin:0; }
+.ex-dl{ padding:5px 12px; font-size:12px; }
+.gr-pic{ outline:1px solid var(--line, rgba(127,127,127,.25)); outline-offset:0; }

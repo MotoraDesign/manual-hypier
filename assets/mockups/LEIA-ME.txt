@@ -1,0 +1,7 @@
+Mockups e fotos de aplicação (Layouts → Exemplos, carrossel "Mockups"). Aparecem só nessa página.
+
+mockup-01.webp, mockup-02.webp ...   uma imagem por legenda de brand.js → exemplos.mockups
+  · .webp, cerca de 1600 px de largura, proporção livre (o carrossel mostra a imagem inteira)
+  · para incluir mais: adicione o arquivo seguindo a numeração e uma legenda nova na lista
+  · sem textos de prancheta ou anotações na imagem
+Lista vazia oculta o carrossel; também dá para ocultar em Módulos do projeto → "Exemplos · Mockups".

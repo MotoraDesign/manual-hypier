@@ -264,6 +264,12 @@ window.BRAND = {
     proporcao: { itens: [] },
   },
 
+  /* ---- Exemplos: layouts automáticos + mockups em assets/mockups/mockup-NN.webp ---- */
+  exemplos: {
+    mockups: ['Capa do Facebook', 'Apresentação institucional', 'Stories', 'Papel timbrado', 'Post no Instagram', 'Crachá', 'Caixa', 'Caixa aberta'],
+    extras: [],
+  },
+
   fonts: {
     /* download: arquivo ou .zip em assets/fonts/ · license: arquivo de licença ou URL do site da fundição. Vazio = botão desativado.
        importante: aviso em destaque (vazio oculta; também dá pra ocultar em Módulos do projeto) · weightNames: { 800: 'Black' } (padrão: Regular, Bold...)

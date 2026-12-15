@@ -416,12 +416,38 @@
     {
       id: 'exemplos', label: 'Exemplos', group: '04 · Layouts',
       crumb: 'Layouts', title: 'Exemplos',
-      sub: 'Peças reais aplicando o sistema visual.',
-      /* adicione/remova itens à vontade: arquivos em assets/events/exemplo-NN.png (sem acento, sem espaço) */
-      render: () => T.carousel([1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({
-        src: `assets/events/exemplo-${String(i).padStart(2, '0')}.png`,
-        cap: `Exemplo ${i} · [preencher: nome da peça e formato]`,
-      }))),
+      sub: 'Os layouts do manual reunidos por formato, para ampliar e baixar, e a marca aplicada em mockups.',
+      render: () => {
+        /* galeria automática: junta os exemplos de Grid para layouts, Figura e fundo (corretos) e Elementos gráficos (corretos),
+           sem repetir arquivos. Peças extras: brand.js → exemplos.extras = [{ src, w, h }] */
+        const F = T.grid.formatos(), n2 = (i) => String(i + 1).padStart(2, '0'), items = [];
+        const add = (it) => { if (!items.some((x) => (x.src || x.base) === (it.src || it.base))) items.push(it); };
+        const cnt = (v) => (Array.isArray(v) ? v.length : +v || 0);
+        F.forEach((f) => { for (let i = 0; i < cnt(f.exemplos); i++) add({ base: `assets/diagramas/layouts/layout-${f.id}-${n2(i)}`, w: f.w, h: f.h }); });
+        ((((B.colors || {}).figuraFundo || {}).exemplos || {}).ok || []).forEach((c, i) => add({ src: `assets/diagramas/figura-fundo/correto-0${i + 1}.svg`, w: 800, h: 1000 }));
+        const E = B.elementos || {}, gd = 'assets/diagramas/grafismos';
+        (E.itens || []).forEach((g, i) => ((g.corretos || {}).itens || []).forEach((c, k) => add({ src: `${gd}/elemento-${n2(i)}-correto-${n2(k)}.svg`, w: 800, h: 1000 })));
+        ((E.corretos || {}).itens || []).forEach((c, k) => add({ src: `${gd}/correto-${n2(k)}.svg`, w: 800, h: 1000 }));
+        ((B.exemplos || {}).extras || []).forEach((x) => add({ src: x.src, w: +x.w || 1080, h: +x.h || 1080 }));
+        /* agrupa pelo formato (proporção) */
+        const fmtOf = (it) => F.find((f) => Math.abs(f.w / f.h - it.w / it.h) < 0.01) || { id: `r${it.w}x${it.h}`, nome: 'Outros', w: it.w, h: it.h };
+        const groups = [];
+        items.forEach((it) => { const f = fmtOf(it); let g = groups.find((x) => x.f.id === f.id); if (!g) groups.push(g = { f, list: [] }); g.list.push(it); });
+        groups.sort((a, b) => { const ia = F.indexOf(a.f), ib = F.indexOf(b.f); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
+        /* mockups e fotos de aplicação: só aparecem aqui. brand.js → exemplos.mockups = ['legenda', ...] · assets/mockups/mockup-NN.webp */
+        const MK = (B.exemplos || {}).mockups || [];
+        const blkMk = MK.length ? T.opt('ex-mockups', 'Exemplos · Mockups', `<div class="box flow">${T.lbl('Mockups')}${T.carousel(MK.map((c, i) => ({ src: `assets/mockups/mockup-${n2(i)}.webp`, cap: c || '' })))}</div>`) : '';
+        if (!groups.length) return `<div class="flow">${T.hint('Nenhum layout ainda: os exemplos de Grid para layouts, Figura e fundo e Elementos gráficos aparecem aqui sozinhos.')}${blkMk}</div>`;
+        const fig = (it, f) => { const src = it.src || `${it.base}.webp`, nm = src.split('/').pop(); return `<figure class="flow ex-it" style="margin:0">
+            <div class="gr-pic" style="aspect-ratio:${it.w} / ${it.h}"><img src="${src}"${it.base ? ` data-gbase="${it.base}"` : ''} alt="exemplo ${f.nome.toLowerCase()}" data-ph="${nm}" onload="T.exDl(this)" onerror="${it.base ? 'T.grid.ext(this)' : 'T.__missing(this, 260)'}"></div>
+            <div class="ex-row"><span class="hint">${f.nome} · ${T.grid.ratio(f)}</span><a class="btn ex-dl" href="${src}" download="${nm}">↓ Baixar</a></div>
+          </figure>`; };
+        return `<div class="flow">${T.opt('ex-layouts', 'Exemplos · Layouts', `<div class="flow">
+          ${T.lbl('Layouts')}
+          <div class="ex-filter" role="group" aria-label="Filtrar por formato"><button type="button" class="btn on" data-ex-filter="">Todos</button>${groups.map((g) => `<button type="button" class="btn" data-ex-filter="${g.f.id}">${g.f.nome}</button>`).join('')}</div>
+          ${groups.map((g) => `<div class="box flow" data-ex-group="${g.f.id}">${T.lbl(`${g.f.nome} · ${T.grid.ratio(g.f)}`)}<div class="grid cols-${g.f.w / g.f.h >= 3 ? 2 : g.f.w / g.f.h < 0.7 ? 4 : 3}" data-zoom>${g.list.map((it) => fig(it, g.f)).join('')}</div></div>`).join('')}
+        </div>`)}${blkMk}</div>`;
+      },
     },
 
     /* ---------- Recursos ---------- */
