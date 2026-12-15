@@ -368,9 +368,20 @@
     {
       id: 'aplicacao-layout', label: 'Aplicação em layouts', group: '04 · Layouts',
       crumb: 'Layouts', title: 'Aplicação da marca em layouts',
-      sub: 'Nas composições, a marca é alinhada e posicionada de forma proporcional aos outros elementos como textos, ícones e outros símbolos. Abaixo, confira algumas regras que delimitam essa relação.',
-      render: () => `<div class="grid cols-2">${[1, 2, 3, 4].map((i) => `
-        <div class="box flow" style="padding:16px">${T.lbl(`Composição ${i}`)}${T.pic(`assets/diagramas/layout-0${i}.svg`, 'diagrama de proporção', 110)}${T.hint(`${P} regra de proporção`)}</div>`).join('')}</div>`,
+      sub: (B.layouts || {}).sub || 'Nas composições, a marca é alinhada e posicionada de forma proporcional aos outros elementos como textos, ícones e outros símbolos. Abaixo, confira algumas regras que delimitam essa relação.',
+      render: () => {
+        /* brand.js → layouts: { sub, corretos: { texto, itens: ['legenda', ...] }, indevidos: { texto, itens } }.
+           Imagens 4:5 (800 × 1000) em assets/diagramas/layouts/: layout-correto-01.svg, layout-indevido-01.svg... Lista vazia oculta o grupo. */
+        const L = B.layouts || {}, dir = 'assets/diagramas/layouts';
+        const n2 = (i) => String(i + 1).padStart(2, '0');
+        const card = (kind, i, cap) => { const file = `layout-${kind === 'ok' ? 'correto' : 'indevido'}-${n2(i)}.svg`; return `<figure class="dd ${kind} flow el-card" style="margin:0">
+          <div class="hd" style="margin:0; font-size:15px"><span class="badge" style="width:20px; height:20px; font-size:11px">${kind === 'ok' ? '✓' : '✕'}</span> <span class="dd-t">${kind === 'ok' ? 'Correto' : 'Evite'}</span></div>
+          <div class="el-pic"><img src="${dir}/${file}" alt="exemplo de layout" data-ph="layout · ${file} · 800 × 1000 (4:5)" onerror="T.__missing(this, 320)"></div>
+          ${T.cap(`layouts|${file.replace(/\.svg$/, '')}`, cap || '')}
+        </figure>`; };
+        const grp = (label, G, kind) => (G && G.itens && G.itens.length ? `<div class="box flow">${T.lbl(label)}${G.texto ? T.body(G.texto) : ''}<div class="grid cols-2" data-zoom>${G.itens.map((c, i) => card(kind, i, c)).join('')}</div></div>` : '');
+        return `<div class="flow">${grp('Aplicações corretas', L.corretos, 'ok')}${grp('Aplicações a evitar', L.indevidos, 'no')}</div>`;
+      },
     },
     {
       id: 'grid-layout', label: 'Grid modular', group: '04 · Layouts',

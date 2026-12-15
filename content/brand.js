@@ -244,6 +244,12 @@ window.BRAND = {
     itens: [1, 2].flatMap((n) => [1, 2, 3].map((k) => ({ titulo: '', desc: '', src: `assets/fotos/direcao/${n}-exemplo-0${k}.jpg` }))),
   },
 
+  /* ---- Aplicação da marca em layouts: imagens em assets/diagramas/layouts/ (ver LEIA-ME) ---- */
+  layouts: {
+    corretos: { texto: '', itens: Array(9).fill('') },
+    indevidos: { texto: '', itens: Array(3).fill('') },
+  },
+
   fonts: {
     /* download: arquivo ou .zip em assets/fonts/ · license: arquivo de licença ou URL do site da fundição. Vazio = botão desativado.
        importante: aviso em destaque (vazio oculta; também dá pra ocultar em Módulos do projeto) · weightNames: { 800: 'Black' } (padrão: Regular, Bold...)

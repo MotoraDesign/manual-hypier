@@ -1,0 +1,9 @@
+Aplicação da marca em layouts (Layouts → Aplicação em layouts)
+
+FORMATO: SVG 4:5 vertical, 800 × 1000 px (o manual mostra a imagem inteira, sem cortar).
+NOMES:
+  layout-correto-01.svg, layout-correto-02.svg ...    exemplos corretos (um por legenda de brand.js → layouts.corretos.itens)
+  layout-indevido-01.svg ...                          exemplos a evitar (um por legenda de brand.js → layouts.indevidos.itens)
+Legenda '' = sem legenda (dá para adicionar no modo edição). Lista vazia oculta o grupo.
+No arquivo de placeholders (Figma/Illustrator): pranchetas com o nome exato do arquivo.
+Textos: doc de Expressão visual → 13. Aplicação em layouts.

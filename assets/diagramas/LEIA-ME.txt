@@ -7,5 +7,5 @@ alinhamento/ ................... Construção → Alinhamento (4 arquivos por as
 reducao/ ....................... Construção → Redução (1 arquivo por assinatura)
 figura-fundo/ .................. Cores → Figura e fundo (exemplos aplicados)
 grafismos/ ..................... Elementos → Elementos gráficos
-layout-01..04.svg .............. Layouts → Aplicação em layouts
+layouts/ ....................... Layouts → Aplicação em layouts (ver LEIA-ME da pasta)
 grid-modular.svg ............... Layouts → Grid modular
