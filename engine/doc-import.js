@@ -11,6 +11,8 @@
 (function () {
   const A = window.ADM; if (!A) return;
   const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  /* texto do rótulo sem o "i" de ajuda (.info) */
+  const own = (el) => { const c = el.cloneNode(true); c.querySelectorAll('.info, .badge').forEach((x) => x.remove()); return c.textContent; };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   /* título do doc → id da seção (por tipo de doc). Primeiro alias que aparecer no título vence. */
@@ -55,10 +57,10 @@
       ['exemplos', ['exemplos']],
     ],
   };
-  const PARTS = ['sumario', 'posicionamento', 'identidade de marca', 'identidade', 'estrutura', 'cultura', 'cultura corporativa', 'personalidade', 'experiencia', 'expressao visual', 'construcao', 'cores', 'elementos', 'layouts', 'textos brandbook posicionamento'];
+  const PARTS = ['sumario', 'estrategia', 'identidade da marca', 'recursos', 'posicionamento', 'identidade de marca', 'identidade', 'estrutura', 'cultura', 'cultura corporativa', 'personalidade', 'experiencia', 'expressao visual', 'construcao', 'cores', 'elementos', 'layouts', 'textos brandbook posicionamento'];
   /* rótulos do doc que equivalem a rótulos do manual */
   const LABEL_ALIAS = { 'palavras a evitar': 'palavras que evitamos', 'solucao de problemas': 'problemas', 'nosso proposito': 'nosso proposito', 'a voz da marca e': '', 'a voz da marca nao e': '', 'exemplos': '' };
-  const GENERIC = /^(\d+\s*[.·]\s*)?(pilar|valor|traco evitado|traco|territorio|arquetipo|qualidade|produto servico|composicao)\s*\d+$/;
+  const GENERIC = /^(\d+\s*[.·]\s*)?(pilar|valor|traco evitado|traco|territorio|arquetipo|qualidade|produto servico|composicao|elemento|filtro)\s*\d+$/;
 
   function parse(text, kind) {
     let t = String(text).replace(/\r/g, '');
@@ -71,6 +73,7 @@
       if (!l) { skip = false; continue; }
       if (/^(_{3,}|[—–-]{3,}.*)$/.test(l)) continue;
       if (/^(o que e esse texto|para que serve)/.test(norm(l))) { skip = true; continue; }
+      if (/^(como preencher|dica|atencao|painel|arquivo)\b/.test(norm(l))) continue;
       if (skip) continue;
       if (isHead(l)) {
         const title = l.replace(/^\d{1,2}\s*[.)]\s+/, '').replace(/\s+(finalizado|aprovado|em revisao|em revisão|revisado|rodada).*$/i, '').trim();
@@ -84,9 +87,10 @@
       const caps = l.length < 60 && l === l.toUpperCase() && /[A-ZÀ-Ý]/.test(l);
       const colon = /:$/.test(l) && l.length < 70;
       const nextList = /^[—–\-•·]/.test(next);
-      const short = !isList && !isPair && l.length <= 70 && (next.length > 70 || (nextList && !/[.!?…]$/.test(l))) && !/[!?…"”]$/.test(l);
+      const short = !isList && !isPair && l.length <= 70 && (next.length > 70 || (nextList && !/[.!?…]$/.test(l))) && !/[.!?…"”;]$/.test(l);
       if (caps || colon || (short && !/^["“]/.test(l))) { sec.blocks.push({ title: l.replace(/:$/, '').trim(), paras: [] }); continue; }
-      const p = l.replace(/^[—–\-•·]\s*/, '').replace(/^[❌✅✔✖]\s*/, '').replace(/^["“]\s*|\s*["”]$/g, '').trim();
+      const pm = isPair ? (/^[✅✔]/.test(l) ? '\u0001' : '\u0002') : '';
+      const p = pm + l.replace(/^[—–\-•·]\s*/, '').replace(/^[❌✅✔✖]\s*/, '').replace(/^["“]\s*|\s*["”]$/g, '').trim();
       if (p) sec.blocks[sec.blocks.length - 1].paras.push(p);
     }
     secs.forEach((s) => { s.blocks = s.blocks.filter((b) => b.paras.length || b.title); s.id = mapId(s.title, kind); });
@@ -106,42 +110,129 @@
   const hasTodo = (el) => /\[preencher/i.test(el.textContent);
   function plan(sec, kind, used) {
     const panel = document.querySelector(`#panels > .panel[data-id="${sec.id}"]`);
-    const out = { texts: {}, added: [], sub: null, filled: 0, extra: 0, notes: [] };
+    const out = { texts: {}, caps: {}, added: [], sub: null, filled: 0, extra: 0, notes: [] };
     if (!panel) return out;
     const all = [...panel.querySelectorAll('[data-kt]')].filter((el) => !el.closest('.adm-added'));
-    const labels = all.filter((el) => el.classList.contains('lbl') || el.classList.contains('dd-t'));
+    const labels = all.filter((el) => el.classList.contains('lbl') || el.classList.contains('dd-t') || el.classList.contains('acc-t') || el.classList.contains('sb-lbl'));
+    const tags = all.filter((el) => el.classList.contains('part-tag'));
+    /* cursor: rótulos genéricos (Pilar 1, Qualidade 2, Traço evitado 1…) são preenchidos depois do último rótulo usado */
+    let cursor = -1, cur = null;
+    const after = (el) => all.indexOf(el) > cursor;
     const free = (el) => !used.has(el.dataset.kt);
     const put = (el, html) => { out.texts[el.dataset.kt] = html; used.add(el.dataset.kt); out.filled++; };
+    /* linhas ✅/❌: vão para o próximo quadro "correto"/"evite" livre (frase de exemplo ou legenda da imagem) */
+    const placeMarked = (scope, paras) => {
+      const rest = [];
+      paras.forEach((p) => {
+        const m = p[0]; if (m !== '\u0001' && m !== '\u0002') { rest.push(p); return; }
+        const t = p.slice(1), dds = [...scope.querySelectorAll(m === '\u0001' ? '.dd.ok' : '.dd.no')].filter((d) => scope !== panel || all.indexOf(d.querySelector('[data-kt]')) > cursor);
+        for (const d of dds) {
+          const q = d.querySelector('.quote[data-kt]');
+          if (q) { if (free(q)) { put(q, `"${esc(t)}"`); return; } continue; }
+          const c = d.querySelector('[data-cap]');
+          if (c && !(c.dataset.cap in out.caps)) { out.caps[c.dataset.cap] = esc(t); out.filled++; return; }
+        }
+        rest.push(t);
+      });
+      return rest;
+    };
     const fillBox = (box, paras, labelEl) => {
-      let slots = [...box.querySelectorAll('[data-kt]')].filter((el) => el !== labelEl && !el.classList.contains('lbl') && free(el) && !el.closest('.adm-added'));
+      paras = placeMarked(box, paras); if (!paras.length) return [];
+      /* lista de palavras ("a, b, c") em etiquetas */
+      const chips = [...box.querySelectorAll('.chip[data-kt]')].filter(free);
+      if (chips.length && paras.length === 1 && /[,;]/.test(paras[0])) {
+        const ws = paras[0].split(/\s*[,;]\s*/).map((w) => w.replace(/[.]$/, '').trim()).filter(Boolean);
+        ws.slice(0, chips.length).forEach((w, i) => put(chips[i], esc(w)));
+        if (ws.length > chips.length) out.notes.push(`${ws.length - chips.length} palavra(s) não couberam em “${own(labelEl || box).trim().slice(0, 40)}”: ${ws.slice(chips.length).join(', ')}. Adicione no modo edição.`);
+        return [];
+      }
+      let slots = [...box.querySelectorAll('[data-kt]')].filter((el) => !el.hasAttribute('data-cap') && el !== labelEl && !el.classList.contains('lbl') && !el.classList.contains('acc-t') && !el.classList.contains('dd-t') && free(el) && !el.closest('.adm-added'));
+      /* só o trecho entre este rótulo e o próximo (caixas com vários rótulos) */
+      if (labelEl && labelEl.classList.contains('lbl')) {
+        const i0 = all.indexOf(labelEl), nx = labels.find((el) => all.indexOf(el) > i0 && !el.classList.contains('dd-t')), i1 = nx ? all.indexOf(nx) : Infinity;
+        const sub = slots.filter((el) => { const i = all.indexOf(el); return i > i0 && i < i1; });
+        if (sub.length) slots = sub;
+      }
       const todo = slots.filter(hasTodo); if (todo.length) slots = todo;
+      /* legendas de imagem livres (fora dos quadros ✓/✕) recebem as linhas que sobrarem */
+      const caps = [...box.querySelectorAll('[data-cap]')].filter((c) => !c.closest('.dd') && !(c.dataset.cap in out.caps));
+      if (caps.length && paras.length > slots.length) {
+        const extra = paras.splice(slots.length, Math.min(caps.length, paras.length - slots.length));
+        extra.forEach((t, i) => { out.caps[caps[i].dataset.cap] = esc(t); out.filled++; });
+      }
       if (!slots.length) return paras;
       paras.forEach((p, i) => { if (i < slots.length - 1 || i === paras.length - 1 || slots.length === 1) {} });
       const n = Math.min(slots.length, paras.length);
-      for (let i = 0; i < n; i++) put(slots[i], i === n - 1 ? paras.slice(i).map(esc).join('<br><br>') : esc(paras[i]));
+      for (let i = 0; i < n; i++) { const h = i === n - 1 ? paras.slice(i).map(esc).join('<br><br>') : esc(paras[i]); put(slots[i], slots[i].classList.contains('ap-note') ? `<b>IMPORTANTE!</b> ${h}` : h); }
       return [];
     };
-    const boxOf = (lb) => lb.closest('.box, .dd, .card, figure') || lb.parentElement;
+    const boxOf = (lb) => lb.closest('.acc, .box, .dd, .card, figure') || lb.parentElement;
+    const slotOK = (el) => free(el) && hasTodo(el) && !el.classList.contains('lbl') && !el.classList.contains('part-tag');
     sec.blocks.forEach((b, bi) => {
-      if (!b.paras.length) return;
+      if (b.title) {
+        /* subtítulo que é uma etiqueta da página ("A voz NÃO é"): só move o cursor */
+        const tg = tags.find((el) => { const t = norm(own(el)), k = norm(b.title); return t.length > 3 && (t === k || (t.includes(k) && k.length > 6) || (k.includes(t))); });
+        if (tg && !/^perfil/.test(norm(b.title))) { cursor = all.indexOf(tg); cur = null; if (!b.paras.length) return; }
+      }
+      if (!b.paras.length) {
+        /* subtítulo sem texto que é um rótulo da página ("Arejamento"): move o cursor para ele */
+        const k = b.title && norm(b.title), l2 = k && labels.find((el) => norm(own(el)) === k && after(el));
+        if (l2) { cursor = all.indexOf(l2); cur = null; }
+        return;
+      }
+      if (!b.title) b = { title: null, paras: placeMarked(panel, b.paras) };
+      /* perfil do cliente (etiqueta "Primário · idade") */
+      if (b.title && /^perfil/.test(norm(b.title))) {
+        const tg = tags.find((el) => free(el) && hasTodo(el));
+        if (tg) {
+          const pre = (tg.textContent.match(/^[^·]*·\s*/) || [''])[0]; put(tg, esc(pre + b.paras[0])); cursor = all.indexOf(tg);
+          const rest = b.paras.slice(1), slots = all.filter((el) => slotOK(el) && after(el) && !el.closest('.box:not(.ed)'));
+          const n = Math.min(slots.length, rest.length);
+          for (let i = 0; i < n; i++) put(slots[i], i === n - 1 ? rest.slice(i).map(esc).join('<br><br>') : esc(rest[i]));
+          if (n) cursor = all.indexOf(slots[n - 1]);
+        }
+        else { out.added.push(`<p><b>${esc(b.title)}</b><br>${b.paras.map(esc).join('<br><br>')}</p>`); out.extra++; }
+        return;
+      }
       if (!b.title && /slogan|tagline/.test(norm(sec.title)) && bi === 0) { out.notes.push('Slogan e tagline: atualize em Dados da marca (painel).'); return; }
       if (b.title && b.paras.length <= 1 && /slogan|tagline|company|companhia/.test(norm(b.title + ' ' + b.paras.join(' '))) && !/quem somos/.test(norm(b.title))) { out.notes.push('Slogan e tagline: atualize em Dados da marca (painel).'); return; }
       if (!b.title) {
-        if (kind === 'vis' && bi === 0 && out.sub == null) { out.sub = esc(b.paras[0]); b = { title: null, paras: b.paras.slice(1) }; if (!b.paras.length) return; }
-        const slots = all.filter((el) => free(el) && hasTodo(el) && !el.classList.contains('lbl'));
+        if (kind === 'vis' && bi === 0 && out.sub == null) {
+          /* texto padrão mantido no doc: não grava, para a descrição continuar acompanhando o nome da marca e as fontes */
+          const ds = (window.VIS_SECTIONS || []).find((x) => x.id === sec.id), same = !!(ds && ds.sub && norm(ds.sub) === norm(b.paras[0]));
+          out.sub = same ? null : esc(b.paras[0]); if (same) out.notes.push('descrição da página mantida (texto padrão)'); b = { title: null, paras: b.paras.slice(1) }; if (!b.paras.length) return; }
+        const slots = all.filter((el) => slotOK(el) && after(el));
         const n = Math.min(slots.length, b.paras.length);
         for (let i = 0; i < n; i++) put(slots[i], i === n - 1 ? b.paras.slice(i).map(esc).join('<br><br>') : esc(b.paras[i]));
+        if (n) cursor = all.indexOf(slots[n - 1]);
         if (b.paras.length > n && !n) { out.added.push(`<p>${b.paras.map(esc).join('<br><br>')}</p>`); out.extra++; }
         return;
       }
       let key = norm(b.title); if (LABEL_ALIAS[key] === '') key = null; else if (LABEL_ALIAS[key]) key = LABEL_ALIAS[key];
-      let lb = key && labels.find((el) => free(el) && norm(el.textContent) === key)
-        || key && labels.find((el) => free(el) && key.length > 3 && (norm(el.textContent).includes(key) || key.includes(norm(el.textContent))) && norm(el.textContent).length > 3);
-      if (!lb) { lb = labels.find((el) => free(el) && GENERIC.test(norm(el.textContent))); if (lb) { const pre = (lb.textContent.match(/^\s*\d+\s*[.·]\s*/) || [''])[0]; put(lb, esc(pre + b.title)); out.filled--; } }
-      if (lb) { used.add(lb.dataset.kt); const rest = fillBox(boxOf(lb), b.paras.slice(), lb); if (rest.length) { out.added.push(`<p><b>${esc(b.title)}</b><br>${rest.map(esc).join('<br><br>')}</p>`); out.extra++; } return; }
-      const slots = all.filter((el) => free(el) && hasTodo(el) && !el.classList.contains('lbl'));
+      /* "Exemplos" (sem rótulo próprio) dentro do último item aberto: preenche ali */
+      if (!key && cur) { const rest = fillBox(cur, b.paras.slice(), null); if (rest.length) { out.added.push(`<p><b>${esc(b.title)}</b><br>${rest.map(esc).join('<br><br>')}</p>`); out.extra++; } return; }
+      if (key && /melhor solucao/.test(key)) key = 'melhor solucao';
+      const exact = (el) => free(el) && norm(own(el)) === key;
+      const near = (el) => free(el) && key.length > 3 && (norm(own(el)).includes(key) || key.includes(norm(own(el)))) && norm(own(el)).length > 3;
+      let lb = key && (labels.find((el) => exact(el) && after(el)) || labels.find(exact) || labels.find((el) => near(el) && after(el)) || labels.find(near));
+      if (!lb) {
+        lb = labels.find((el) => free(el) && after(el) && GENERIC.test(norm(own(el)))) || labels.find((el) => free(el) && GENERIC.test(norm(own(el))));
+        if (lb) {
+          const orig = own(lb).trim(), pre = (orig.match(/^\s*\d+\s*[.·]\s*/) || [''])[0];
+          /* o mesmo rótulo genérico pode aparecer mais de uma vez (visão geral + detalhe): renomeia todos e preenche o que tem campos */
+          const twins = labels.filter((el) => free(el) && own(el).trim() === orig && all.indexOf(el) >= all.indexOf(lb));
+          twins.forEach((el) => { put(el, esc(pre + b.title)); out.filled--; });
+          lb = twins.find((el) => [...boxOf(el).querySelectorAll('[data-kt]')].some((x) => free(x) && hasTodo(x))) || lb;
+          /* o mesmo nome repetido numa lista de etiquetas (ex.: Territórios) */
+          const chip = all.find((el) => el.classList.contains('chip') && free(el) && own(el).trim() === orig); if (chip) { put(chip, esc(b.title)); out.filled--; }
+        }
+      }
+      if (lb) { used.add(lb.dataset.kt); cursor = all.indexOf(lb); cur = boxOf(lb); const rest = fillBox(boxOf(lb), b.paras.slice(), lb); if (rest.length) { out.added.push(`<p><b>${esc(b.title)}</b><br>${rest.map(esc).join('<br><br>')}</p>`); out.extra++; } return; }
+      b = { title: b.title, paras: placeMarked(panel, b.paras) };
+      const slots = all.filter((el) => slotOK(el) && after(el));
       if (slots.length) {
-        const ps = b.paras.map(esc); if (key) ps[0] = `<b>${esc(b.title)}</b><br>${ps[0]}`;
+        const ps = b.paras.map(esc);
+        if (slots[0].classList.contains('ap-note')) ps[0] = `<b>IMPORTANTE!</b> ${ps[0]}`; else if (key) ps[0] = `<b>${esc(b.title)}</b><br>${ps[0]}`;
         const n = Math.min(slots.length, ps.length);
         for (let i = 0; i < n; i++) put(slots[i], i === n - 1 ? ps.slice(i).join('<br><br>') : ps[i]);
         return;
@@ -165,7 +256,7 @@
     /* bloco cujo rótulo só existe em outra página do mesmo doc (ex.: "Emojis" dentro de Tom de voz) muda de página */
     const route = (secs, kind) => {
       const lab = {};
-      document.querySelectorAll('#panels > .panel').forEach((p) => p.querySelectorAll('.lbl').forEach((el) => { (lab[norm(el.textContent)] = lab[norm(el.textContent)] || []).push(p.dataset.id); }));
+      document.querySelectorAll('#panels > .panel').forEach((p) => p.querySelectorAll('.lbl, .dd-t, .acc-t, .sb-lbl').forEach((el) => { (lab[norm(own(el))] = lab[norm(own(el))] || []).push(p.dataset.id); }));
       const ids = new Set(secs.map((x) => x.id).filter(Boolean)), extra = {};
       secs.forEach((sec) => {
         if (!sec.id) return;
@@ -198,7 +289,7 @@
       const pick = [...m.querySelectorAll('.adm-imp-list input:checked')].map((x) => result[+x.dataset.i]);
       A.commit((d) => {
         pick.forEach(({ s, p }) => {
-          Object.assign(d.texts, p.texts);
+          Object.assign(d.texts, p.texts); d.caps = Object.assign(d.caps || {}, p.caps);
           if (p.sub != null) d.subs[s.id] = p.sub;
           if (p.added.length) { d.added[s.id] = d.added[s.id] || []; p.added.forEach((html, i) => d.added[s.id].push({ id: 'imp' + Date.now().toString(36) + i, type: 'text', html })); }
         });
